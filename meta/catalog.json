@@ -266,11 +266,17 @@
         "OTRAS_PRESTACIONES"
       ],
       "note": "Porcentaje de composición de la renta por fuente",
-      "updated": "2026-07-15"
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "renta-municipio",
+      "artifacts": [
+        "artifacts/clean/renta-municipio/2023/renta_municipio_2023_clean.parquet",
+        "artifacts/mart/renta-municipio/2023/mart_renta_municipio.parquet"
+      ]
     },
     "renta_secciones": {
       "source": "istac",
-      "id": "ISTAC/E30325A_000045",
+      "id": "ISTAC/E30325A_000014..000055",
       "title": "Distribución de la renta bruta media por persona según fuente de ingresos. Secciones censales",
       "granularity": "seccion censal",
       "years": "2015-2023",
@@ -282,7 +288,13 @@
         "OTRAS_PRESTACIONES"
       ],
       "note": "281 secciones en LPGC, 5 distritos. Mismas medidas que municipio",
-      "updated": "2026-07-15"
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "renta-secciones",
+      "artifacts": [
+        "artifacts/clean/renta-secciones/2023/renta_secciones_2023_clean.parquet",
+        "artifacts/mart/renta-secciones/2023/mart_renta_secciones.parquet"
+      ]
     },
     "geografia_distritos": {
       "source": "istac",

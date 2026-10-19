@@ -1,0 +1,116 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "renta_secciones"
+  source_id: "istac"
+  tags: [economia, renta, secciones-censales, istac, las-palmas]
+  category: economia
+  description: "Renta bruta media por seccion censal de Las Palmas de Gran Canaria (ISTAC E30325A, un cubo por ano)."
+  years: [2023]
+  time_coverage:
+    start_year: 2015
+    end_year: 2023
+
+# Un cubo ISTAC por ano; `year` se inyecta desde la fuente.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "renta_seccion_2015"
+      type: "http_file"
+      inject_column: {year: "2015"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000014/1.1.csv"
+        filename: "renta_seccion_2015.csv"
+      primary: true
+    - name: "renta_seccion_2016"
+      type: "http_file"
+      inject_column: {year: "2016"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000015/1.1.csv"
+        filename: "renta_seccion_2016.csv"
+    - name: "renta_seccion_2017"
+      type: "http_file"
+      inject_column: {year: "2017"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000016/1.1.csv"
+        filename: "renta_seccion_2017.csv"
+    - name: "renta_seccion_2018"
+      type: "http_file"
+      inject_column: {year: "2018"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000017/1.1.csv"
+        filename: "renta_seccion_2018.csv"
+    - name: "renta_seccion_2019"
+      type: "http_file"
+      inject_column: {year: "2019"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000018/1.1.csv"
+        filename: "renta_seccion_2019.csv"
+    - name: "renta_seccion_2020"
+      type: "http_file"
+      inject_column: {year: "2020"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000040/1.1.csv"
+        filename: "renta_seccion_2020.csv"
+    - name: "renta_seccion_2021"
+      type: "http_file"
+      inject_column: {year: "2021"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000045/1.1.csv"
+        filename: "renta_seccion_2021.csv"
+    - name: "renta_seccion_2022"
+      type: "http_file"
+      inject_column: {year: "2022"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000050/1.1.csv"
+        filename: "renta_seccion_2022.csv"
+    - name: "renta_seccion_2023"
+      type: "http_file"
+      inject_column: {year: "2023"}
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000055/1.0.csv"
+        filename: "renta_seccion_2023.csv"
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "all"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - year
+    - territorio
+    - territorio_code
+    - seccion_code
+    - medida
+    - medida_code
+    - valor
+    - confidencialidad_observacion
+    - confidencialidad_observacion_code
+    - estado_observacion
+    - unidad_medida
+    - multiplicador_unidad
+  validate:
+    primary_key: [year, seccion_code, medida_code]
+    not_null: [year, seccion_code, medida_code]
+    min_rows: 12000
+
+mart:
+  tables:
+    - name: "mart_renta_secciones"
+      sql: "sql/mart_renta_secciones.sql"
+  required_tables:
+    - "mart_renta_secciones"
+  validate:
+    table_rules:
+      mart_renta_secciones:
+        required_columns: [year, seccion_code, sueldos, pensiones, prest_desempleo, otras_prestaciones, otros_ingresos]
+        primary_key: [year, seccion_code]
+        not_null: [year, seccion_code]
+        min_rows: 2400
+
+validation:
+  fail_on_error: true

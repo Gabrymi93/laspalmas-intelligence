@@ -1,0 +1,67 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "renta_municipio"
+  source_id: "istac"
+  tags: [economia, renta, istac, las-palmas]
+  category: economia
+  description: "Renta bruta media por municipio de Las Palmas de Gran Canaria (ISTAC E30325A_000002)."
+  years: [2023]
+  time_coverage:
+    start_year: 2015
+    end_year: 2023
+
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_renta_municipio"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000002/2.3.csv"
+        filename: "istac_renta_municipio.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_renta_municipio.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - year
+    - territorio
+    - territorio_code
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+  validate:
+    primary_key: [year, medida_code]
+    not_null: [year, medida_code, valor]
+    min_rows: 40
+
+mart:
+  tables:
+    - name: "mart_renta_municipio"
+      sql: "sql/mart_renta_municipio.sql"
+  required_tables:
+    - "mart_renta_municipio"
+  validate:
+    table_rules:
+      mart_renta_municipio:
+        required_columns: [year, sueldos, pensiones, prest_desempleo, otras_prestaciones, otros_ingresos]
+        primary_key: [year]
+        not_null: [year]
+        min_rows: 9
+
+validation:
+  fail_on_error: true

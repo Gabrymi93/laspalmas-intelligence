@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-10-19T19:58:26.126944+00:00",
-  "git_commit": "7c1260f",
+  "generated_at": "2026-10-19T20:03:04.005913+00:00",
+  "git_commit": "7353982",
   "artifacts": [
     {
       "dataset": "atestados-accidentes",
@@ -427,6 +427,91 @@
       ],
       "bytes": 1211,
       "sha256": "7ff49162fedad97c7bcc5deda8cd0b045e4c280aaec8317f8a3cfb0ed860b139"
+    },
+    {
+      "dataset": "renta-municipio",
+      "name": "renta_municipio",
+      "layer": "clean",
+      "year": "2023",
+      "file": "artifacts/clean/renta-municipio/2023/renta_municipio_2023_clean.parquet",
+      "source_file": "clean/renta_municipio/2023/renta_municipio_2023_clean.parquet",
+      "rows": 45,
+      "columns": [
+        "year",
+        "territorio",
+        "territorio_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion"
+      ],
+      "bytes": 2081,
+      "sha256": "78336cc0bf510daabce934992148e4fc6648149081674972477d8b7b3b33cda4"
+    },
+    {
+      "dataset": "renta-municipio",
+      "name": "renta_municipio",
+      "layer": "mart",
+      "year": "2023",
+      "file": "artifacts/mart/renta-municipio/2023/mart_renta_municipio.parquet",
+      "source_file": "mart/renta_municipio/2023/mart_renta_municipio.parquet",
+      "rows": 9,
+      "columns": [
+        "year",
+        "sueldos",
+        "pensiones",
+        "prest_desempleo",
+        "otras_prestaciones",
+        "otros_ingresos"
+      ],
+      "bytes": 1156,
+      "sha256": "ccc234fa9a60e1ac860829148ce01ab00abc64e4b6bcbd0aed019fa5e2301e96"
+    },
+    {
+      "dataset": "renta-secciones",
+      "name": "renta_secciones",
+      "layer": "clean",
+      "year": "2023",
+      "file": "artifacts/clean/renta-secciones/2023/renta_secciones_2023_clean.parquet",
+      "source_file": "clean/renta_secciones/2023/renta_secciones_2023_clean.parquet",
+      "rows": 12395,
+      "columns": [
+        "year",
+        "territorio",
+        "territorio_code",
+        "seccion_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "confidencialidad_observacion",
+        "confidencialidad_observacion_code",
+        "estado_observacion",
+        "unidad_medida",
+        "multiplicador_unidad"
+      ],
+      "bytes": 36007,
+      "sha256": "88c826c5a9216368b7c20ef9ef9391dcbce20356d09c0c2235e0701dea70aef6"
+    },
+    {
+      "dataset": "renta-secciones",
+      "name": "renta_secciones",
+      "layer": "mart",
+      "year": "2023",
+      "file": "artifacts/mart/renta-secciones/2023/mart_renta_secciones.parquet",
+      "source_file": "mart/renta_secciones/2023/mart_renta_secciones.parquet",
+      "rows": 2479,
+      "columns": [
+        "year",
+        "seccion_code",
+        "sueldos",
+        "pensiones",
+        "prest_desempleo",
+        "otras_prestaciones",
+        "otros_ingresos"
+      ],
+      "bytes": 22297,
+      "sha256": "b316e8a22afca373e50ce1067b5002d52dd23779f1745debfe1764ed1244e9d6"
     },
     {
       "dataset": "turismo-ocupacion-hotel",
