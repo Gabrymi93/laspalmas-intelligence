@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-10-19T19:50:45.037752+00:00",
-  "git_commit": "871004c",
+  "generated_at": "2026-10-19T19:58:26.126944+00:00",
+  "git_commit": "7c1260f",
   "artifacts": [
     {
       "dataset": "atestados-accidentes",
@@ -474,6 +474,172 @@
       ],
       "bytes": 1569,
       "sha256": "4eb057644857f8428bd5d54b1aff878a1895dd8493745eee60fdb64b6ce07bac"
+    },
+    {
+      "dataset": "turismo-pernottamenti",
+      "name": "pernottamenti_gran_canaria",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/turismo-pernottamenti/2026/pernottamenti_gran_canaria_2026_clean.parquet",
+      "source_file": "clean/pernottamenti_gran_canaria/2026/pernottamenti_gran_canaria_2026_clean.parquet",
+      "rows": 197,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "territorio",
+        "territorio_code",
+        "tipo_code",
+        "nazionalita_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 3772,
+      "sha256": "7bd4cf7c1168bf51a210080e9cce58a7e58f23dcfb095a4eafd43276b27bf716"
+    },
+    {
+      "dataset": "turismo-pernottamenti",
+      "name": "pernottamenti_gran_canaria",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_annuale.parquet",
+      "source_file": "mart/pernottamenti_gran_canaria/2026/mart_pernottamenti_annuale.parquet",
+      "rows": 17,
+      "columns": [
+        "year",
+        "pernottamenti"
+      ],
+      "bytes": 499,
+      "sha256": "0dbafb8001c61bb0e9b451bf81e5d2b776bb748d5cafff01f3729e0f23046765"
+    },
+    {
+      "dataset": "turismo-pernottamenti",
+      "name": "pernottamenti_gran_canaria",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_mensile.parquet",
+      "source_file": "mart/pernottamenti_gran_canaria/2026/mart_pernottamenti_mensile.parquet",
+      "rows": 197,
+      "columns": [
+        "year",
+        "month",
+        "pernottamenti",
+        "observaciones"
+      ],
+      "bytes": 1753,
+      "sha256": "d5d7a17eac9bbbfab63402bd8e9fb573cf1086f767ce7180346e3461924b79d7"
+    },
+    {
+      "dataset": "turismo-spesa-paesi",
+      "name": "spesa_turistica_paesi",
+      "layer": "clean",
+      "year": "2017",
+      "file": "artifacts/clean/turismo-spesa-paesi/2017/spesa_turistica_paesi_2017_clean.parquet",
+      "source_file": "clean/spesa_turistica_paesi/2017/spesa_turistica_paesi_2017_clean.parquet",
+      "rows": 96,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "territorio",
+        "territorio_code",
+        "paese",
+        "paese_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 3623,
+      "sha256": "399133513b36084e1350272c2c058e924b3b6062d4b6d3749266e8d5720ce634"
+    },
+    {
+      "dataset": "turismo-spesa-paesi",
+      "name": "spesa_turistica_paesi",
+      "layer": "mart",
+      "year": "2017",
+      "file": "artifacts/mart/turismo-spesa-paesi/2017/mart_spesa_paesi.parquet",
+      "source_file": "mart/spesa_turistica_paesi/2017/mart_spesa_paesi.parquet",
+      "rows": 96,
+      "columns": [
+        "year",
+        "paese",
+        "paese_code",
+        "spesa"
+      ],
+      "bytes": 1969,
+      "sha256": "7088191989712a0aa554152db4787cd81b5b0ca4789030cf0632313b072d7904"
+    },
+    {
+      "dataset": "turismo-vivienda-vacacional",
+      "name": "vivienda_vacacional",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/turismo-vivienda-vacacional/2026/vivienda_vacacional_2026_clean.parquet",
+      "source_file": "clean/vivienda_vacacional/2026/vivienda_vacacional_2026_clean.parquet",
+      "rows": 540,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "intervalo",
+        "intervalo_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 5902,
+      "sha256": "2a7db4feaabf66763143e9ce8ef1126644f6bd48a8cdce2ba82586c604909396"
+    },
+    {
+      "dataset": "turismo-vivienda-vacacional",
+      "name": "vivienda_vacacional",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_estacional.parquet",
+      "source_file": "mart/vivienda_vacacional/2026/mart_vivienda_vacacional_estacional.parquet",
+      "rows": 12,
+      "columns": [
+        "month",
+        "mes_label",
+        "viviendas_media",
+        "reserva_media",
+        "ingresos_media"
+      ],
+      "bytes": 1056,
+      "sha256": "cc0106b51d2d29237cf4f67301a2ae05ba0ad57a88915b116b261552ae4c034b"
+    },
+    {
+      "dataset": "turismo-vivienda-vacacional",
+      "name": "vivienda_vacacional",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_mensile.parquet",
+      "source_file": "mart/vivienda_vacacional/2026/mart_vivienda_vacacional_mensile.parquet",
+      "rows": 90,
+      "columns": [
+        "year",
+        "month",
+        "viviendas_disp",
+        "viviendas_reserv",
+        "plazas_disp",
+        "estancia_media",
+        "ingresos",
+        "tasa_reserva"
+      ],
+      "bytes": 3026,
+      "sha256": "f38c1c2109f1462ce705811b585fa71d0b8def0fffbbc61f73d2e8bffa36e318"
     }
   ]
 }

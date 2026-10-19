@@ -1,0 +1,89 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "vivienda_vacacional"
+  source_id: "istac"
+  tags: [turismo, vivienda, alquiler-vacacional, istac, las-palmas]
+  category: turismo
+  description: "Viviendas vacacionales en Las Palmas de Gran Canaria (ISTAC C00065A_000061)."
+  years: [2026]
+  time_coverage:
+    start_year: 2019
+    end_year: 2026
+
+# Fuente: ISTAC, viviendas vacacionales por municipio (mensual).
+# Se filtra el municipio 35016; las medidas se pivotan en los MART.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_vivienda_vacacional"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000061/1.27.tsv"
+        filename: "istac_vivienda_vacacional.tsv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_vivienda_vacacional.tsv"
+    delim: "\t"
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - intervalo
+    - intervalo_code
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, intervalo_code, medida_code]
+    not_null: [periodo_code, year, month, intervalo_code, medida_code, valor]
+    min_rows: 500
+
+mart:
+  tables:
+    - name: "mart_vivienda_vacacional_mensile"
+      sql: "sql/mart_vivienda_vacacional_mensile.sql"
+    - name: "mart_vivienda_vacacional_estacional"
+      sql: "sql/mart_vivienda_vacacional_estacional.sql"
+  required_tables:
+    - "mart_vivienda_vacacional_mensile"
+    - "mart_vivienda_vacacional_estacional"
+  validate:
+    table_rules:
+      mart_vivienda_vacacional_mensile:
+        required_columns:
+          - year
+          - month
+          - viviendas_disp
+          - viviendas_reserv
+          - plazas_disp
+          - estancia_media
+          - ingresos
+          - tasa_reserva
+        primary_key: [year, month]
+        not_null: [year, month]
+        min_rows: 80
+      mart_vivienda_vacacional_estacional:
+        required_columns: [month, viviendas_media, reserva_media, ingresos_media]
+        primary_key: [month]
+        not_null: [month]
+        min_rows: 12
+
+validation:
+  fail_on_error: true

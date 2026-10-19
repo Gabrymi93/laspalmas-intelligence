@@ -4,7 +4,7 @@
   "codigo_ine": "35016",
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 25,
+  "total_datasets": 28,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -450,6 +450,67 @@
       ],
       "note": "540 registros (90 meses x 6 medidas). LPGC 35016.",
       "updated": "2026-08-31"
+    },
+    "turismo_pernottamenti": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000063",
+      "title": "Pernoctaciones mensuales en Gran Canaria",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000063/1.11.csv",
+      "granularity": "isla x mes",
+      "years": "2010-2026",
+      "measures": [
+        "pernottamenti"
+      ],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "turismo-pernottamenti",
+      "artifacts": [
+        "artifacts/clean/turismo-pernottamenti/2026/pernottamenti_gran_canaria_2026_clean.parquet",
+        "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_mensile.parquet",
+        "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_annuale.parquet"
+      ]
+    },
+    "turismo_spesa_paesi": {
+      "source": "istac",
+      "id": "ISTAC/C00028A_000382",
+      "title": "Gasto turistico en Canarias por pais de residencia",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00028A_000382/1.0.csv",
+      "granularity": "Canarias x ano x pais",
+      "years": "2010-2017",
+      "measures": [
+        "spesa"
+      ],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "turismo-spesa-paesi",
+      "artifacts": [
+        "artifacts/clean/turismo-spesa-paesi/2017/spesa_turistica_paesi_2017_clean.parquet",
+        "artifacts/mart/turismo-spesa-paesi/2017/mart_spesa_paesi.parquet"
+      ]
+    },
+    "turismo_vivienda_vacacional": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000061",
+      "title": "Viviendas vacacionales en Las Palmas de Gran Canaria",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000061/1.27.tsv",
+      "granularity": "municipio x mes x medida",
+      "years": "2019-2026",
+      "measures": [
+        "viviendas_disponibles",
+        "viviendas_reservadas",
+        "plazas",
+        "ingresos",
+        "estancia_media",
+        "tasa_reserva"
+      ],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "turismo-vivienda-vacacional",
+      "artifacts": [
+        "artifacts/clean/turismo-vivienda-vacacional/2026/vivienda_vacacional_2026_clean.parquet",
+        "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_mensile.parquet",
+        "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_estacional.parquet"
+      ]
     }
   }
 }
