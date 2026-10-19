@@ -1,7 +1,68 @@
 {
-  "generated_at": "2026-10-19T19:39:42.079330+00:00",
-  "git_commit": "ba45368",
+  "generated_at": "2026-10-19T19:50:45.037752+00:00",
+  "git_commit": "871004c",
   "artifacts": [
+    {
+      "dataset": "atestados-accidentes",
+      "name": "atestados_accidentes",
+      "layer": "clean",
+      "year": "2016",
+      "file": "artifacts/clean/atestados-accidentes/2016/atestados_accidentes_2016_clean.parquet",
+      "source_file": "clean/atestados_accidentes/2016/atestados_accidentes_2016_clean.parquet",
+      "rows": 76178,
+      "columns": [
+        "dilig",
+        "lugar",
+        "altura_de",
+        "fecha",
+        "hora",
+        "vehiculos",
+        "heridos",
+        "destino",
+        "colision",
+        "infr_cond",
+        "infr_peat",
+        "denuncias",
+        "year"
+      ],
+      "bytes": 931706,
+      "sha256": "850b207317a9389be470457c9656e832575663caf6eea89a66efcc2d362be153"
+    },
+    {
+      "dataset": "atestados-accidentes",
+      "name": "atestados_accidentes",
+      "layer": "mart",
+      "year": "2016",
+      "file": "artifacts/mart/atestados-accidentes/2016/mart_atestados_anual.parquet",
+      "source_file": "mart/atestados_accidentes/2016/mart_atestados_anual.parquet",
+      "rows": 19,
+      "columns": [
+        "year",
+        "accidentes",
+        "vehiculos",
+        "heridos",
+        "denuncias",
+        "media_heridos"
+      ],
+      "bytes": 1350,
+      "sha256": "cab66f505314e679cf6da2decda7252370100212b400b43afdacb6e905288fed"
+    },
+    {
+      "dataset": "atestados-accidentes",
+      "name": "atestados_accidentes",
+      "layer": "mart",
+      "year": "2016",
+      "file": "artifacts/mart/atestados-accidentes/2016/mart_atestados_hora.parquet",
+      "source_file": "mart/atestados_accidentes/2016/mart_atestados_hora.parquet",
+      "rows": 4,
+      "columns": [
+        "franja",
+        "accidentes",
+        "media_heridos"
+      ],
+      "bytes": 642,
+      "sha256": "ee20d298108a5731e1cdf39e3f70573e11666eb730a946c9aa92af52b3e7bcf9"
+    },
     {
       "dataset": "autonomos",
       "name": "autonomos",

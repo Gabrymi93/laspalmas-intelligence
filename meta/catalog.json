@@ -153,7 +153,9 @@
       "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.16.csv",
       "granularity": "municipio x periodo x categoria",
       "years": "2009-2023",
-      "measures": ["tasa_ocupacion_habitacion"],
+      "measures": [
+        "tasa_ocupacion_habitacion"
+      ],
       "updated": "2026-10-19",
       "migrated": true,
       "dataset_slug": "turismo-ocupacion-hotel",
@@ -177,7 +179,9 @@
       "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000008/1.59.csv",
       "granularity": "municipio x mes x sexo x edad",
       "years": "2008-2026",
-      "measures": ["paro"],
+      "measures": [
+        "paro"
+      ],
       "updated": "2026-10-19",
       "migrated": true,
       "dataset_slug": "paro-sexo-edad",
@@ -194,7 +198,9 @@
       "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.62.csv",
       "granularity": "municipio x periodo x estrato",
       "years": "2012-2026",
-      "measures": ["empresas"],
+      "measures": [
+        "empresas"
+      ],
       "updated": "2026-10-19",
       "migrated": true,
       "dataset_slug": "empresas-estrato",
@@ -210,7 +216,9 @@
       "title": "Trabajadores autonomos (afiliaciones + poblacion ocupada registrada)",
       "granularity": "municipio x periodo",
       "years": "2010-2026",
-      "measures": ["autonomos"],
+      "measures": [
+        "autonomos"
+      ],
       "updated": "2026-10-19",
       "migrated": true,
       "dataset_slug": "autonomos",
@@ -225,7 +233,9 @@
       "title": "Trabajadores autonomos por sector economico",
       "granularity": "municipio x periodo x sector",
       "years": "2010-2025",
-      "measures": ["autonomos"],
+      "measures": [
+        "autonomos"
+      ],
       "updated": "2026-10-19",
       "migrated": true,
       "dataset_slug": "autonomos-sectores",
@@ -365,8 +375,15 @@
         "DESTINO",
         "COLISION"
       ],
-      "note": "76.178 accidentes, 45.488 heridos, 148.650 vehículos. Vinculados por DILIG",
-      "updated": "2016"
+      "note": "76.178 accidentes, 45.465 heridos, 148.644 vehículos. Vinculados por DILIG",
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "atestados-accidentes",
+      "artifacts": [
+        "artifacts/clean/atestados-accidentes/2016/atestados_accidentes_2016_clean.parquet",
+        "artifacts/mart/atestados-accidentes/2016/mart_atestados_anual.parquet",
+        "artifacts/mart/atestados-accidentes/2016/mart_atestados_hora.parquet"
+      ]
     },
     "calidad_aire_gemelo": {
       "source": "comune",
