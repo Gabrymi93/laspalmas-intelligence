@@ -99,7 +99,13 @@
         "poblacion_nacida_canarias",
         "poblacion_nacida_extranjero"
       ],
-      "updated": "2023-03-16"
+      "updated": "2023-03-16",
+      "migrated": true,
+      "dataset_slug": "indicadores-demograficos",
+      "artifacts": [
+        "artifacts/clean/indicadores-demograficos/2022/indicadores_demograficos_2022_clean.parquet",
+        "artifacts/mart/indicadores-demograficos/2022/mart_indicadores_trend.parquet"
+      ]
     },
     "guaguas_gtfs": {
       "source": "comune",

@@ -34,6 +34,7 @@ make test                            # contract tests
 - `artifacts/` se commitea como artifact deliberado de publicacion.
 - `parquet/` sigue siendo el output legacy para dashboard y analisis no migrados.
 - Urbanismo, geografia, GTFS, callejero y calidad del aire quedan fuera de esta fase.
+- Dataset migrados: `poblacion-serie-historica`, `indicadores-demograficos`.
 
 ## Dashboard Streamlit
 
