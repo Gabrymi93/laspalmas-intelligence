@@ -4,7 +4,7 @@
   "codigo_ine": "35016",
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 24,
+  "total_datasets": 25,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -145,6 +145,22 @@
       "years": "2010-2025",
       "updated": "2026-06-10",
       "note": "Serie trimestrale. 40+ dataset sul portale CKAN."
+    },
+    "turismo_ocupacion_hotel": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000001",
+      "title": "Tasa de ocupacion por habitacion en establecimientos hoteleros",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.16.csv",
+      "granularity": "municipio x periodo x categoria",
+      "years": "2009-2023",
+      "measures": ["tasa_ocupacion_habitacion"],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "turismo-ocupacion-hotel",
+      "artifacts": [
+        "artifacts/clean/turismo-ocupacion-hotel/2026/ocupacion_hotel_2026_clean.parquet",
+        "artifacts/mart/turismo-ocupacion-hotel/2026/mart_ocupacion_hotel.parquet"
+      ]
     },
     "occupazione": {
       "source": "istac",

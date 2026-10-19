@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-10-19T19:33:39.865969+00:00",
-  "git_commit": "401dbd0",
+  "generated_at": "2026-10-19T19:39:42.079330+00:00",
+  "git_commit": "ba45368",
   "artifacts": [
     {
       "dataset": "autonomos",
@@ -366,6 +366,53 @@
       ],
       "bytes": 1211,
       "sha256": "7ff49162fedad97c7bcc5deda8cd0b045e4c280aaec8317f8a3cfb0ed860b139"
+    },
+    {
+      "dataset": "turismo-ocupacion-hotel",
+      "name": "ocupacion_hotel",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/turismo-ocupacion-hotel/2026/ocupacion_hotel_2026_clean.parquet",
+      "source_file": "clean/ocupacion_hotel/2026/ocupacion_hotel_2026_clean.parquet",
+      "rows": 1464,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "territorio",
+        "territorio_code",
+        "categoria",
+        "categoria_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "estado_observacion_code",
+        "confidencialidad_observacion",
+        "confidencialidad_observacion_code",
+        "notas_observacion"
+      ],
+      "bytes": 7736,
+      "sha256": "8c1a04a8ff33fd705f3a6884cc136592c4697b14d379bbde6ffe893c25b44188"
+    },
+    {
+      "dataset": "turismo-ocupacion-hotel",
+      "name": "ocupacion_hotel",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/turismo-ocupacion-hotel/2026/mart_ocupacion_hotel.parquet",
+      "source_file": "mart/ocupacion_hotel/2026/mart_ocupacion_hotel.parquet",
+      "rows": 45,
+      "columns": [
+        "year",
+        "categoria",
+        "categoria_code",
+        "ocupacion_pct",
+        "observaciones"
+      ],
+      "bytes": 1569,
+      "sha256": "4eb057644857f8428bd5d54b1aff878a1895dd8493745eee60fdb64b6ce07bac"
     }
   ]
 }
