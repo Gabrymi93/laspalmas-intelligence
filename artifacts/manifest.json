@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-10-19T16:38:45.381436+00:00",
+  "git_commit": "3ffd16b",
+  "artifacts": [
+    {
+      "dataset": "poblacion-serie-historica",
+      "name": "poblacion_serie_historica",
+      "layer": "clean",
+      "year": "2025",
+      "file": "artifacts/clean/poblacion-serie-historica/2025/poblacion_serie_historica_2025_clean.parquet",
+      "source_file": "clean/poblacion_serie_historica/2025/poblacion_serie_historica_2025_clean.parquet",
+      "rows": 114,
+      "columns": [
+        "year",
+        "measure_code",
+        "measure",
+        "value",
+        "territorio",
+        "territorio_code",
+        "estado_observacion",
+        "estado_observacion_code"
+      ],
+      "bytes": 2616,
+      "sha256": "360b35b4c49f0d375b1892bdaf0499ec67fac195dfd0cee1ee64718cbbcf4a1f"
+    },
+    {
+      "dataset": "poblacion-serie-historica",
+      "name": "poblacion_serie_historica",
+      "layer": "mart",
+      "year": "2025",
+      "file": "artifacts/mart/poblacion-serie-historica/2025/mart_poblacion_serie.parquet",
+      "source_file": "mart/poblacion_serie_historica/2025/mart_poblacion_serie.parquet",
+      "rows": 114,
+      "columns": [
+        "year",
+        "measure_code",
+        "measure",
+        "value",
+        "estado_observacion",
+        "estado_observacion_code"
+      ],
+      "bytes": 2136,
+      "sha256": "efeba5957004e1bfe5dda6b60bf4b37a29b4fd9eb9eae0e1a0e7daeedb7627f9"
+    },
+    {
+      "dataset": "poblacion-serie-historica",
+      "name": "poblacion_serie_historica",
+      "layer": "mart",
+      "year": "2025",
+      "file": "artifacts/mart/poblacion-serie-historica/2025/mart_poblacion_trend.parquet",
+      "source_file": "mart/poblacion_serie_historica/2025/mart_poblacion_trend.parquet",
+      "rows": 38,
+      "columns": [
+        "year",
+        "poblacion",
+        "variacion_anual",
+        "tasa_variacion_anual"
+      ],
+      "bytes": 1211,
+      "sha256": "7ff49162fedad97c7bcc5deda8cd0b045e4c280aaec8317f8a3cfb0ed860b139"
+    }
+  ]
+}

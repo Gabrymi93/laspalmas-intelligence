@@ -4,9 +4,12 @@
 
 ```
 laspalmas-intelligence/
-├── bin/                # utilidades (runner queries, status, validación, csv2parquet)
-├── ingest/             # scripts de descarga por fuente (ETL)
-├── parquet/            # datos limpios en Parquet
+├── datasets/           # datasets migrados (dataset.yml + sql/clean.sql + sql/mart_*.sql)
+├── artifacts/          # artifact de publicacion (clean + mart + manifest.json), committeado
+├── out/                # output de ejecucion toolkit (raw/clean/mart/run), gitignored
+├── bin/                # utilidades (runner queries, status, validación, csv2parquet, publish)
+├── ingest/             # scripts legacy de descarga por fuente (ETL)
+├── parquet/            # datos limpios legacy en Parquet (dashboard/analisis no migrados)
 │   ├── poblacion/      # población + indicadores + secciones
 │   ├── empleo/         # paro registrado sexo/edad + sexo/ocupación
 │   ├── economia/       # renta bruta, empresas, autónomos
@@ -15,14 +18,16 @@ laspalmas-intelligence/
 │   ├── urbanismo/      # PGO + planes parciales (GeoParquet)
 │   ├── ambiente/       # calidad del aire (Gemelo Digital)
 │   └── geografia/      # distritos, barrios, secciones, callejero
-├── sql/                # 44 consultas DuckDB (#001-#044)
+├── sql/                # 46 consultas DuckDB legacy (#001-#046)
+├── tests/              # contract tests de datasets y artifacts
 ├── meta/
 │   ├── catalog.json    # inventario completo de fuentes y datasets
 │   └── next-session.md # plan para próxima sesión
 ├── docs/               # documentación
 ├── explore/            # informes de análisis
 ├── .venv/              # entorno virtual Python
-├── requirements.txt    # dependencias
+├── pyproject.toml      # dependencias y extras (pipeline, dashboard, dev)
+├── requirements.txt    # dependencias legacy
 ├── requirements.lock   # versiones precisas
 └── Makefile            # automatización
 ```
@@ -32,11 +37,17 @@ laspalmas-intelligence/
 | Comando | Acción |
 |---------|--------|
 | `make venv` | Crear .venv e instalar dependencias |
-| `make refresh` | Descargar y actualizar todos los datasets |
-| `make validate` | Validar integridad de datasets (rows, año) |
-| `make queries` | Ejecutar las 41 consultas SQL |
-| `make status` | Resumen de datasets y filas |
+| `make refresh` | Descargar y actualizar todos los datasets legacy |
+| `make validate` | Validar integridad de datasets legacy (rows, año) |
+| `make queries` | Ejecutar las consultas SQL legacy |
+| `make status` | Resumen de datasets legacy y filas |
 | `make all` | venv + refresh + validate + queries + status |
+| `make run/<slug>` | Pipeline toolkit raw → clean → mart de un dataset migrado |
+| `make check/<slug>` | Estado + readiness del dataset migrado |
+| `make run-all` | Pipeline toolkit de todos los datasets migrados |
+| `make publish` | Copiar clean/mart a `artifacts/` + manifest |
+| `make verify-artifacts` | Verificar sha256 y filas del manifest |
+| `make test` | Contract tests de datasets y artifacts |
 
 Cada dataset tiene su propio target (e.g. `make population`, `make empresas`, `make callejero`).
 
@@ -48,6 +59,26 @@ Cada dataset tiene su propio target (e.g. `make population`, `make empresas`, `m
   ST_Transform(ST_FlipCoordinates(geom), 'EPSG:4326', 'EPSG:32628')
   ```
 - El CLI `duckdb` del sistema puede estar en otra versión. Usar siempre `.venv/bin/python3`.
+
+## Migracion a toolkit (en curso)
+
+El nucleo tabular se esta migrando al estandar DataCivicLab:
+
+```
+datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<slug>/
+        │                                        │
+        │  sql/clean.sql + mart_*.sql            ↓
+        └────────────────────→  artifacts/ (clean + mart + manifest.json)
+```
+
+- `out/` esta en `.gitignore`: es output de ejecucion, no se commitea.
+- `artifacts/` se commitea **deliberadamente** como artifact de publicacion:
+  solo `clean` + `mart`, con `manifest.json` (sha256, filas, columnas, commit).
+- `make publish` copia los outputs y regenera el manifest.
+- `make verify-artifacts` comprueba integridad.
+- `parquet/` sigue siendo el output legacy para dashboard y analisis no migrados.
+- Urbanismo, geografia, GTFS, callejero y calidad del aire quedan fuera de esta
+  fase: el toolkit no soporta spatial y varias fuentes requieren script custom.
 
 ## CI/CD
 

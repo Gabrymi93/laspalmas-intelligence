@@ -17,6 +17,24 @@ make all           # todo lo anterior
 make dashboard     # lanzar dashboard Streamlit
 ```
 
+## Pipeline estandar (migracion en curso)
+
+El nucleo tabular se esta migrando al estandar DataCivicLab: `dataset.yml` +
+`sql/clean.sql` + `sql/mart_*.sql`, ejecutado por `toolkit`.
+
+```bash
+pip install -e ".[pipeline,dev]"     # toolkit + tests (o toolkit en PATH)
+make run/poblacion-serie-historica   # raw -> clean -> mart
+make publish                         # clean/mart -> artifacts/ + manifest
+make verify-artifacts                # integridad sha256 + filas
+make test                            # contract tests
+```
+
+- `out/` no se commitea (output de ejecucion).
+- `artifacts/` se commitea como artifact deliberado de publicacion.
+- `parquet/` sigue siendo el output legacy para dashboard y analisis no migrados.
+- Urbanismo, geografia, GTFS, callejero y calidad del aire quedan fuera de esta fase.
+
 ## Dashboard Streamlit
 
 Dashboard interactiva con 8 páginas que exploran los datos de LPGC:

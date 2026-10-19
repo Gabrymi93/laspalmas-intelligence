@@ -1,10 +1,13 @@
 .PHONY: all refresh population employment urbanismo tourism gtfs \
         renta atestados geografia poblacion_secciones sitycleta gtfs_stops \
         empresas autonomos callejero aire vivienda \
-        queries status validate venv dashboard
+        queries status validate venv dashboard \
+        run-all publish verify-artifacts test dev
 
 VENV = .venv
 PYTHON = $(VENV)/bin/python3
+TOOLKIT ?= $(VENV)/bin/toolkit
+DATASETS = datasets
 
 all: venv refresh validate queries status
 
@@ -14,6 +17,35 @@ $(VENV):
 	$(PYTHON) -m pip install -r requirements.txt -q
 
 venv: $(VENV)
+
+# --- Pipeline toolkit (migracion al estandar DataCivicLab) ---
+# make dev              instala toolkit + dev deps desde pyproject
+# make run/<slug>       ejecuta raw -> clean -> mart de un dataset
+# make run-all          ejecuta todos los datasets migrados
+# make check/<slug>     estado + readiness
+# make publish          copia clean/mart a artifacts/ + manifest
+# make verify-artifacts verifica integridad del manifest
+# make test             contract tests
+dev: venv
+	$(PYTHON) -m pip install -q --disable-pip-version-check -e ".[pipeline,dev]"
+
+run/%: dev
+	$(TOOLKIT) run --config $(DATASETS)/$*/dataset.yml
+
+run-all: dev
+	$(TOOLKIT) run --config $(DATASETS)
+
+check/%: dev
+	$(TOOLKIT) inspect --config $(DATASETS)/$*/dataset.yml
+
+publish: dev
+	$(PYTHON) bin/publish_artifacts.py
+
+verify-artifacts: dev
+	$(PYTHON) bin/verify_artifacts.py
+
+test: dev
+	$(PYTHON) -m pytest tests/ -q
 
 # ETL targets — each downloads raw data and converts to Parquet
 # Failures propagate: if a dataset is broken, validate catches it

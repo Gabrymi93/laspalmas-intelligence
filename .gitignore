@@ -10,6 +10,9 @@ parquet/**/*.csv
 tmp/
 /tmp/
 
+# Output pipeline toolkit (raw/clean/mart, run record)
+out/
+
 # Note interne
 _local/
 

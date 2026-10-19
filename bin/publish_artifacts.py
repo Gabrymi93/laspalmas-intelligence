@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Publica los outputs del toolkit como artefactos versionados.
+
+El estandar del Lab mantiene `out/` fuera de git. En este repo personal se
+publica deliberadamente solo `clean` + `mart` en `artifacts/`, con un manifest
+que permite verificar integridad y procedencia.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import duckdb
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "out" / "data"
+ARTIFACTS = ROOT / "artifacts"
+MANIFEST = ARTIFACTS / "manifest.json"
+
+
+def git_commit() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def dataset_configs() -> list[tuple[str, dict]]:
+    configs = []
+    for cfg_path in sorted((ROOT / "datasets").glob("*/dataset.yml")):
+        configs.append((cfg_path.parent.name, yaml.safe_load(cfg_path.read_text())))
+    return configs
+
+
+def layer_files(name: str, layer: str) -> list[Path]:
+    layer_dir = OUT / layer / name
+    if not layer_dir.exists():
+        return []
+    return sorted(p for p in layer_dir.rglob("*.parquet") if "_run" not in p.parts)
+
+
+def publish() -> int:
+    if not OUT.exists():
+        print(f"ERROR: no existe {OUT}. Ejecuta antes el toolkit.", file=sys.stderr)
+        return 1
+
+    con = duckdb.connect()
+    entries = []
+    published = 0
+
+    for slug, cfg in dataset_configs():
+        name = (cfg.get("dataset") or {}).get("name")
+        if not name:
+            print(f"WARN: {slug} sin dataset.name, se omite", file=sys.stderr)
+            continue
+
+        for layer in ("clean", "mart"):
+            files = layer_files(name, layer)
+            if not files:
+                continue
+
+            target_root = ARTIFACTS / layer / slug
+            if target_root.exists():
+                shutil.rmtree(target_root)
+            target_root.mkdir(parents=True, exist_ok=True)
+
+            for src in files:
+                rel = src.relative_to(OUT)
+                dest = ARTIFACTS / layer / slug / rel.relative_to(Path(layer) / name)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dest)
+
+                rows = con.execute(
+                    f"SELECT count(*) FROM read_parquet('{src.as_posix()}')"
+                ).fetchone()[0]
+                columns = [
+                    r[0]
+                    for r in con.execute(
+                        f"DESCRIBE SELECT * FROM read_parquet('{src.as_posix()}')"
+                    ).fetchall()
+                ]
+                entries.append(
+                    {
+                        "dataset": slug,
+                        "name": name,
+                        "layer": layer,
+                        "year": src.parent.name,
+                        "file": dest.relative_to(ROOT).as_posix(),
+                        "source_file": rel.as_posix(),
+                        "rows": rows,
+                        "columns": columns,
+                        "bytes": dest.stat().st_size,
+                        "sha256": sha256(dest),
+                    }
+                )
+                published += 1
+
+    con.close()
+
+    manifest = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "git_commit": git_commit(),
+        "artifacts": sorted(entries, key=lambda e: (e["dataset"], e["layer"], e["file"])),
+    }
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+
+    print(f"Publicados {published} parquet de {len({e['dataset'] for e in entries})} dataset.")
+    print(f"Manifest: {MANIFEST.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(publish())

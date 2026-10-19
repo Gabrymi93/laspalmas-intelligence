@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laspalmas-intelligence"
+version = "0.2.0"
+description = "Datos abiertos de Las Palmas de Gran Canaria con pipeline estandar DataCivicLab"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+
+dependencies = [
+    "duckdb>=1.0,<2",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+pipeline = [
+    "dataciviclab-toolkit @ git+https://github.com/dataciviclab/toolkit.git",
+]
+dashboard = [
+    "streamlit>=1.38",
+    "plotly>=5.24",
+    "folium>=0.17",
+    "streamlit-folium>=0.20",
+]
+dev = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+    "ruff>=0.5",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

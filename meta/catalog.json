@@ -66,16 +66,20 @@
       "title": "Población según padrones. Municipios por islas de Canarias y años",
       "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.4.csv",
       "granularity": "municipio",
-      "years": "1986-2026",
+      "years": "1986-2025",
       "measures": [
         "POBLACION",
-        "POBLACION_HOMBRES",
-        "POBLACION_MUJERES",
-        "POBLACION_NACIONAL",
-        "POBLACION_EXTRANJERA",
-        "POBLACION_VA"
+        "POBLACION_VA",
+        "POBLACION_TVA"
       ],
-      "updated": "2026-07-15"
+      "updated": "2026-07-15",
+      "migrated": true,
+      "dataset_slug": "poblacion-serie-historica",
+      "artifacts": [
+        "artifacts/clean/poblacion-serie-historica/2025/poblacion_serie_historica_2025_clean.parquet",
+        "artifacts/mart/poblacion-serie-historica/2025/mart_poblacion_trend.parquet",
+        "artifacts/mart/poblacion-serie-historica/2025/mart_poblacion_serie.parquet"
+      ]
     },
     "indicatori_demografici": {
       "source": "istac",
