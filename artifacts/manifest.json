@@ -1,7 +1,90 @@
 {
-  "generated_at": "2026-10-19T17:57:50.647263+00:00",
-  "git_commit": "ec2e404",
+  "generated_at": "2026-10-19T19:33:39.865969+00:00",
+  "git_commit": "401dbd0",
   "artifacts": [
+    {
+      "dataset": "autonomos",
+      "name": "autonomos",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/autonomos/2026/autonomos_2026_clean.parquet",
+      "source_file": "clean/autonomos/2026/autonomos_2026_clean.parquet",
+      "rows": 114,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "quarter",
+        "valor",
+        "fuente",
+        "tipo",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 2741,
+      "sha256": "8e96a961f9d3bdb34f18454033027c4d82d8adeb498a7c91118f8b1f35931904"
+    },
+    {
+      "dataset": "autonomos",
+      "name": "autonomos",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/autonomos/2026/mart_autonomos_trend.parquet",
+      "source_file": "mart/autonomos/2026/mart_autonomos_trend.parquet",
+      "rows": 17,
+      "columns": [
+        "year",
+        "autonomos",
+        "observaciones"
+      ],
+      "bytes": 633,
+      "sha256": "0a5cf9ed06cf96cf30d416ee43587005b09cef908473f06f2935a2b6797de59b"
+    },
+    {
+      "dataset": "autonomos-sectores",
+      "name": "autonomos_sectores",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/autonomos-sectores/2026/autonomos_sectores_2026_clean.parquet",
+      "source_file": "clean/autonomos_sectores/2026/autonomos_sectores_2026_clean.parquet",
+      "rows": 2398,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "sector",
+        "sector_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 8468,
+      "sha256": "a1bda2bed98aab65173fc8a7c82a0371025745c3c055438ae4af491eac4dc2d0"
+    },
+    {
+      "dataset": "autonomos-sectores",
+      "name": "autonomos_sectores",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/autonomos-sectores/2026/mart_autonomos_sectores.parquet",
+      "source_file": "mart/autonomos_sectores/2026/mart_autonomos_sectores.parquet",
+      "rows": 352,
+      "columns": [
+        "year",
+        "sector_code",
+        "sector",
+        "media_anual",
+        "pct_sobre_total",
+        "total_autonomos",
+        "observaciones"
+      ],
+      "bytes": 3936,
+      "sha256": "49ef6955b13831cd7587b82bacdc27cadb223df8f797b7059c7a9803d99091af"
+    },
     {
       "dataset": "empresas-estrato",
       "name": "empresas_estrato",

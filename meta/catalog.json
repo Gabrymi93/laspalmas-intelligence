@@ -4,7 +4,7 @@
   "codigo_ine": "35016",
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 22,
+  "total_datasets": 24,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -186,6 +186,36 @@
         "artifacts/clean/empresas-estrato/2026/empresas_estrato_2026_clean.parquet",
         "artifacts/mart/empresas-estrato/2026/mart_empresas_total.parquet",
         "artifacts/mart/empresas-estrato/2026/mart_empresas_estrato.parquet"
+      ]
+    },
+    "autonomos": {
+      "source": "istac",
+      "id": "ISTAC/E58015B_000054 + ISTAC/C00069A_000005",
+      "title": "Trabajadores autonomos (afiliaciones + poblacion ocupada registrada)",
+      "granularity": "municipio x periodo",
+      "years": "2010-2026",
+      "measures": ["autonomos"],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "autonomos",
+      "artifacts": [
+        "artifacts/clean/autonomos/2026/autonomos_2026_clean.parquet",
+        "artifacts/mart/autonomos/2026/mart_autonomos_trend.parquet"
+      ]
+    },
+    "autonomos_sectores": {
+      "source": "istac",
+      "id": "ISTAC/E58015B_000054",
+      "title": "Trabajadores autonomos por sector economico",
+      "granularity": "municipio x periodo x sector",
+      "years": "2010-2025",
+      "measures": ["autonomos"],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "autonomos-sectores",
+      "artifacts": [
+        "artifacts/clean/autonomos-sectores/2026/autonomos_sectores_2026_clean.parquet",
+        "artifacts/mart/autonomos-sectores/2026/mart_autonomos_sectores.parquet"
       ]
     },
     "urbanistica_piani": {
