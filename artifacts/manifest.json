@@ -1,7 +1,71 @@
 {
-  "generated_at": "2026-10-19T17:37:10.972377+00:00",
-  "git_commit": "aac286c",
+  "generated_at": "2026-10-19T17:57:50.647263+00:00",
+  "git_commit": "ec2e404",
   "artifacts": [
+    {
+      "dataset": "empresas-estrato",
+      "name": "empresas_estrato",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/empresas-estrato/2026/empresas_estrato_2026_clean.parquet",
+      "source_file": "clean/empresas_estrato/2026/empresas_estrato_2026_clean.parquet",
+      "rows": 605,
+      "columns": [
+        "periodo_code",
+        "periodo",
+        "year",
+        "month",
+        "territorio",
+        "territorio_code",
+        "estrato",
+        "estrato_code",
+        "estrato_label",
+        "medida",
+        "medida_code",
+        "valor",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 6794,
+      "sha256": "91f20f904c00ff717811438cc82782039599cbb4e2e643ce6e2822ae2584b547"
+    },
+    {
+      "dataset": "empresas-estrato",
+      "name": "empresas_estrato",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/empresas-estrato/2026/mart_empresas_estrato.parquet",
+      "source_file": "mart/empresas_estrato/2026/mart_empresas_estrato.parquet",
+      "rows": 60,
+      "columns": [
+        "year",
+        "estrato_code",
+        "estrato_label",
+        "media_anual",
+        "pct_sobre_total",
+        "total_empresas",
+        "observaciones"
+      ],
+      "bytes": 1980,
+      "sha256": "15096aa5f4f64f8c22ea6976d7f8686f7d4ec7950bdf8bc28cfab1f197b5a45a"
+    },
+    {
+      "dataset": "empresas-estrato",
+      "name": "empresas_estrato",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/empresas-estrato/2026/mart_empresas_total.parquet",
+      "source_file": "mart/empresas_estrato/2026/mart_empresas_total.parquet",
+      "rows": 15,
+      "columns": [
+        "year",
+        "total_empresas",
+        "observaciones"
+      ],
+      "bytes": 619,
+      "sha256": "480bc87380e1f5c46dffa02501cfda7c4e4e1a1044ed7ad2bcfff9b557c64809"
+    },
     {
       "dataset": "indicadores-demograficos",
       "name": "indicadores_demograficos",

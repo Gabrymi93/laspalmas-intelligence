@@ -4,7 +4,7 @@
   "codigo_ine": "35016",
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 21,
+  "total_datasets": 22,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -169,6 +169,23 @@
         "artifacts/clean/paro-sexo-edad/2026/paro_sexo_edad_2026_clean.parquet",
         "artifacts/mart/paro-sexo-edad/2026/mart_paro_trend.parquet",
         "artifacts/mart/paro-sexo-edad/2026/mart_paro_edad.parquet"
+      ]
+    },
+    "empresas_estrato": {
+      "source": "istac",
+      "id": "ISTAC/E58028A_000005",
+      "title": "Empresas inscritas en la Seguridad Social por intervalo de asalariados",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.62.csv",
+      "granularity": "municipio x periodo x estrato",
+      "years": "2012-2026",
+      "measures": ["empresas"],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "empresas-estrato",
+      "artifacts": [
+        "artifacts/clean/empresas-estrato/2026/empresas_estrato_2026_clean.parquet",
+        "artifacts/mart/empresas-estrato/2026/mart_empresas_total.parquet",
+        "artifacts/mart/empresas-estrato/2026/mart_empresas_estrato.parquet"
       ]
     },
     "urbanistica_piani": {
