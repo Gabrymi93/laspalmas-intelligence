@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-10-19T16:44:24.413219+00:00",
-  "git_commit": "3607621",
+  "generated_at": "2026-10-19T17:37:10.972377+00:00",
+  "git_commit": "aac286c",
   "artifacts": [
     {
       "dataset": "indicadores-demograficos",
@@ -96,6 +96,72 @@
       ],
       "bytes": 5663,
       "sha256": "246a9a7436be51b33c7a3d9ca2ee953b5ae4da93d49728e111f90e96ef51974c"
+    },
+    {
+      "dataset": "paro-sexo-edad",
+      "name": "paro_sexo_edad",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/paro-sexo-edad/2026/paro_sexo_edad_2026_clean.parquet",
+      "source_file": "clean/paro_sexo_edad/2026/paro_sexo_edad_2026_clean.parquet",
+      "rows": 7260,
+      "columns": [
+        "periodo_code",
+        "periodo_label",
+        "year",
+        "month",
+        "territorio",
+        "territorio_code",
+        "sexo",
+        "sexo_code",
+        "edad",
+        "edad_code",
+        "paro",
+        "estado_observacion",
+        "confidencialidad_observacion",
+        "notas_observacion"
+      ],
+      "bytes": 21350,
+      "sha256": "29af0387fbe327f29e05762fdd4a0c694cd70a145e440457c4c745d330287ca5"
+    },
+    {
+      "dataset": "paro-sexo-edad",
+      "name": "paro_sexo_edad",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/paro-sexo-edad/2026/mart_paro_edad.parquet",
+      "source_file": "mart/paro_sexo_edad/2026/mart_paro_edad.parquet",
+      "rows": 190,
+      "columns": [
+        "year",
+        "edad_code",
+        "edad",
+        "paro_medio",
+        "paro_min",
+        "paro_max",
+        "meses"
+      ],
+      "bytes": 2964,
+      "sha256": "c9541608075e0b54cfb5f456cf3d9e495b6e7dcf9a350bdeaafd46d1491d1b9b"
+    },
+    {
+      "dataset": "paro-sexo-edad",
+      "name": "paro_sexo_edad",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/paro-sexo-edad/2026/mart_paro_trend.parquet",
+      "source_file": "mart/paro_sexo_edad/2026/mart_paro_trend.parquet",
+      "rows": 220,
+      "columns": [
+        "periodo_code",
+        "year",
+        "month",
+        "total",
+        "hombres",
+        "mujeres"
+      ],
+      "bytes": 2844,
+      "sha256": "8b56e75de3c9688edc36f7e05d9b282e2e2237e2f06738d63b06ebc6699a32a5"
     },
     {
       "dataset": "poblacion-serie-historica",

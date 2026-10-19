@@ -4,7 +4,7 @@
   "codigo_ine": "35016",
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 30,
+  "total_datasets": 21,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -153,6 +153,23 @@
       "years": "2024",
       "updated": "2026-06-10",
       "note": "Dati 2024 aggiornati. Formato mappe + cubi."
+    },
+    "paro_sexo_edad": {
+      "source": "istac",
+      "id": "ISTAC/E59021A_000008",
+      "title": "Paro registrado por sexo y grupo de edad. Municipios. Mensual",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000008/1.59.csv",
+      "granularity": "municipio x mes x sexo x edad",
+      "years": "2008-2026",
+      "measures": ["paro"],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "paro-sexo-edad",
+      "artifacts": [
+        "artifacts/clean/paro-sexo-edad/2026/paro_sexo_edad_2026_clean.parquet",
+        "artifacts/mart/paro-sexo-edad/2026/mart_paro_trend.parquet",
+        "artifacts/mart/paro-sexo-edad/2026/mart_paro_edad.parquet"
+      ]
     },
     "urbanistica_piani": {
       "source": "sitcan",
