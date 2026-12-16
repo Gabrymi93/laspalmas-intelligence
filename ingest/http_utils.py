@@ -66,12 +66,14 @@ def get_csv_df(url, max_retries=MAX_RETRIES, delay=BASE_DELAY, **kwargs):
     raise RuntimeError(f"Failed after {max_retries} retries: {url}")
 
 
-def fetch_bytes(url, max_retries=MAX_RETRIES, delay=BASE_DELAY, timeout=120, params=None):
+def fetch_bytes(url, max_retries=MAX_RETRIES, delay=BASE_DELAY, timeout=120, params=None,
+                headers=None):
     """Fetch URL and return raw bytes with retry on 429/5xx."""
     _throttle()
+    req_headers = {"User-Agent": "laspalmas-intelligence/1.0", **(headers or {})}
     for attempt in range(max_retries):
         try:
-            resp = requests.get(url, headers={"User-Agent": "laspalmas-intelligence/1.0"},
+            resp = requests.get(url, headers=req_headers,
                                 timeout=timeout, params=params)
             resp.raise_for_status()
             return resp.content

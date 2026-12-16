@@ -1,54 +1,55 @@
 """
-Fetch GTFS Guaguas Municipales via CKAN DataStore API (apidatosabiertos.laspalmasgc.es)
-Source: http://apidatosabiertos.laspalmasgc.es (CKAN DataStore API)
-Output: parquet/movilidad/gtfs_*.parquet
+Fetch GTFS Guaguas Municipales desde el feed oficial.
+
+Source: https://www.guaguas.com/transit/google_transit.zip
+Output:
+  parquet/movilidad/gtfs_routes.parquet
+  parquet/movilidad/gtfs_trips.parquet
+  parquet/movilidad/gtfs_stop_times.parquet
+  parquet/movilidad/gtfs_stops.parquet
+  parquet/movilidad/gtfs_calendar.parquet
+  parquet/movilidad/gtfs_calendar_exceptions.parquet
 """
-import time
+import io
 import os
-import pandas as pd
 import sys
+import zipfile
+
+import pandas as pd
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from http_utils import fetch_json
+from http_utils import fetch_bytes
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(BASE, "parquet", "movilidad")
 os.makedirs(OUT, exist_ok=True)
 
-CKAN = "http://apidatosabiertos.laspalmasgc.es/api/3/action"
+URL = "https://www.guaguas.com/transit/google_transit.zip"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-GTFS = {
-    "1fef4753-4749-4930-8b4f-e7e137729e29": "routes",
-    "f58eebdc-96c4-4c35-b1af-cf8efa8fa391": "calendar",
-    "494ad441-e208-4626-b67a-87999113f54f": "calendar_exceptions",
-    "699f0aa3-6d06-4452-b19e-cd81358b5eab": "trips",
-    "7be8d5b4-76b5-4da2-a9c1-60877100cc5f": "stop_times",
+MEMBERS = {
+    "routes.txt": "gtfs_routes.parquet",
+    "calendar.txt": "gtfs_calendar.parquet",
+    "calendar_dates.txt": "gtfs_calendar_exceptions.parquet",
+    "trips.txt": "gtfs_trips.parquet",
+    "stop_times.txt": "gtfs_stop_times.parquet",
 }
 
-def fetch_all(rid, name):
-    rows = []
-    offset = 0
-    limit = 32000
-    while True:
-        data = fetch_json(f"{CKAN}/datastore_search", params={
-            "resource_id": rid, "limit": limit, "offset": offset
-        }, timeout=30)["result"]
-        records = data.get("records", [])
-        if not records:
-            break
-        rows.extend(records)
-        offset += limit
-        print(f"  {name}: {len(rows)}/{data.get('total','?')}", end="\r")
-        if len(records) < limit:
-            break
-        time.sleep(0.3)
-    print(f"\n  -> {len(rows)} rows")
-    return pd.DataFrame(rows)
+print("[gtfs] Descargando feed oficial...")
+payload = fetch_bytes(URL, timeout=120, headers=HEADERS)
+print(f"  -> {len(payload)} bytes")
 
-for rid, name in GTFS.items():
-    print(f"[gtfs_{name}]")
-    df = fetch_all(rid, name)
-    if df is not None and len(df) > 0:
-        cols = [c for c in df.columns if not c.startswith("_")]
-        df[cols].to_parquet(os.path.join(OUT, f"gtfs_{name}.parquet"), index=False)
+with zipfile.ZipFile(io.BytesIO(payload)) as zf:
+    for member, outfile in MEMBERS.items():
+        with zf.open(member) as fh:
+            df = pd.read_csv(fh, encoding="utf-8-sig")
+        df.to_parquet(os.path.join(OUT, outfile), index=False)
+        print(f"  -> {outfile}: {len(df)} rows")
+
+    with zf.open("stops.txt") as fh:
+        stops = pd.read_csv(fh, encoding="utf-8-sig")
+    stops = stops[["stop_id", "stop_name", "stop_lat", "stop_lon"]]
+    stops.to_parquet(os.path.join(OUT, "gtfs_stops.parquet"), index=False)
+    print(f"  -> gtfs_stops.parquet: {len(stops)} rows")
 
 print("Done.")

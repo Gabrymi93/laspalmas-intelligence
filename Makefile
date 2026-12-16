@@ -1,5 +1,5 @@
 .PHONY: all refresh population employment urbanismo tourism gtfs \
-        renta atestados geografia poblacion_secciones sitycleta gtfs_stops \
+        renta atestados geografia poblacion_secciones sitycleta \
         empresas autonomos callejero aire vivienda \
         queries status validate venv dashboard \
         run-all publish verify-artifacts test dev \
@@ -59,7 +59,7 @@ test: dev
 
 # Refresh dividido: toolkit (artifacts) vs legacy (parquet)
 LEGACY_REFRESH_TARGETS = employment urbanismo geografia poblacion_secciones \
-                          gtfs sitycleta gtfs_stops callejero aire
+                          gtfs sitycleta callejero aire
 
 refresh-artifacts: dev
 	$(MAKE) run-all
@@ -73,7 +73,7 @@ refresh-legacy: venv
 # ETL targets — each downloads raw data and converts to Parquet
 # Failures propagate: if a dataset is broken, validate catches it
 refresh: population employment urbanismo tourism gtfs renta atestados \
-         geografia poblacion_secciones sitycleta gtfs_stops empresas autonomos callejero aire
+         geografia poblacion_secciones sitycleta empresas autonomos callejero aire
 
 population: venv
 	$(PYTHON) ingest/istac_population.py
@@ -106,9 +106,6 @@ poblacion_secciones: venv
 
 sitycleta: venv
 	$(PYTHON) ingest/fetch_sitycleta.py
-
-gtfs_stops: venv
-	$(PYTHON) ingest/fetch_gtfs_stops.py
 
 empresas: venv
 	$(PYTHON) ingest/istac_empresas.py

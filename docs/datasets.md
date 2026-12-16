@@ -7,10 +7,11 @@
 | Población | Por sección censal (edad, sexo, origen) | 275 | 2022 | sección | WFS ISTAC |
 | Empleo | Paro por sexo/edad | 7.260 | 2008-03 → 2026-06 | municipio, mensual | ISTAC |
 | Empleo | Paro por sexo/ocupación | 6.105 | 2011-02 → 2026-06 | municipio, mensual | ISTAC |
-| Transporte | GTFS rutas | 47 | 2026 | línea | Ayto LPGC |
-| Transporte | GTFS viajes | 6.250 | 2026 | viaje | Ayto LPGC |
-| Transporte | GTFS horarios | 151.551 | 2026 | parada/viaje | Ayto LPGC |
-| Transporte | GTFS calendario | 9 | 2015-2025 | servicio | Ayto LPGC |
+| Transporte | GTFS rutas | 46 | 2026 | línea | Guaguas Municipales |
+| Transporte | GTFS viajes | 7.009 | 2026 | viaje | Guaguas Municipales |
+| Transporte | GTFS horarios | 153.351 | 2026 | parada/viaje | Guaguas Municipales |
+| Transporte | GTFS calendario | 9 | 2015-2035 | servicio | Guaguas Municipales |
+| Transporte | GTFS paradas | 845 | 2026 | parada | Guaguas Municipales |
 | Transporte | Sitycleta bike stations | 11 | 2018 | estación | Ayto LPGC |
 | Turismo | Ocupación hotelera | 45 | 2009-2023 | LPGC + categoría | ISTAC |
 | Turismo | Pernoctaciones | 197 | 2010-2026 | Gran Canaria, mensual | ISTAC |

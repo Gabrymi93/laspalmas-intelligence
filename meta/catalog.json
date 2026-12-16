@@ -113,7 +113,8 @@
       "title": "Guaguas Municipales. Rutas (GTFS)",
       "granularity": "fermata/linea",
       "updated": "2026-06-30",
-      "note": "Formato GTFS standard. Percorso via viewer web."
+      "note": "Feed GTFS oficial de Guaguas Municipales (ZIP). Incluye rutas, viajes, horarios, paradas y calendario.",
+      "url_feed": "https://www.guaguas.com/transit/google_transit.zip"
     },
     "sensori_aria": {
       "source": "comune",

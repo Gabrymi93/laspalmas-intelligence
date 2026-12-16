@@ -18,6 +18,7 @@
 - **CKAN DataStore**: `http://apidatosabiertos.laspalmasgc.es/api/3/action`
 - **DCAT RDF**: `http://datosabiertos.laspalmasgc.es/proxyFileCKAN.php?catalog=http://datosabiertos.laspalmasgc.es/catalog.rdf`
 - **ArcGIS REST**: `https://sit.laspalmasgc.es/server/rest/services/opendata/{capa}/MapServer`
+- **GTFS Guaguas Municipales (feed oficial)**: `https://www.guaguas.com/transit/google_transit.zip`
 
 ### SITCAN
 - **CKAN**: `https://opendata.sitcan.es/api/3/action`
@@ -37,9 +38,8 @@ Cada script en `ingest/` descarga de una fuente y produce archivos Parquet en `p
 | `fetch_poblacion_secciones.py` | ISTAC WFS | Población por sección censal |
 | `fetch_geografia_wfs.py` | ISTAC WFS | Distritos, barrios, secciones |
 | `fetch_urbanismo_sitcan.py` | SITCAN | PGO, planeamiento |
-| `fetch_gtfs.py` | Ayto LPGC | GTFS (rutas, viajes, horarios) |
+| `fetch_gtfs.py` | Guaguas Municipales (ZIP GTFS oficial) | GTFS (rutas, viajes, horarios, paradas, calendario) |
 | `fetch_atestados.py` | Ayto LPGC | Atestados policía (accidentes) |
 | `fetch_sitycleta.py` | Ayto LPGC | Estaciones Sitycleta |
 | `fetch_callejero.py` | Ayto LPGC | Callejero municipal |
-| `fetch_gtfs_stops.py` | OSM / Overpass | Coordenadas de paradas GTFS |
 | `fetch_calidad_aire.py` | Ayto LPGC | Calidad del aire (Gemelo Digital: sensores propios + estaciones Gob. de Canarias) |
