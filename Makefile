@@ -2,7 +2,8 @@
         renta atestados geografia poblacion_secciones sitycleta gtfs_stops \
         empresas autonomos callejero aire vivienda \
         queries status validate venv dashboard \
-        run-all publish verify-artifacts test dev
+        run-all publish verify-artifacts test dev \
+        refresh-artifacts refresh-legacy
 
 VENV = .venv
 PYTHON = $(VENV)/bin/python3
@@ -51,6 +52,19 @@ verify-artifacts: dev
 
 test: dev
 	$(PYTHON) -m pytest tests/ -q
+
+# Refresh dividido: toolkit (artifacts) vs legacy (parquet)
+LEGACY_REFRESH_TARGETS = employment urbanismo geografia poblacion_secciones \
+                          gtfs sitycleta gtfs_stops callejero aire
+
+refresh-artifacts: dev
+	$(TOOLKIT) run --config $(DATASETS)
+	$(PYTHON) bin/publish_artifacts.py
+	$(PYTHON) bin/verify_artifacts.py
+	$(PYTHON) -m pytest tests/ -q
+
+refresh-legacy: venv
+	$(MAKE) $(LEGACY_REFRESH_TARGETS)
 
 # ETL targets — each downloads raw data and converts to Parquet
 # Failures propagate: if a dataset is broken, validate catches it

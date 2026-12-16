@@ -8,8 +8,12 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: refresh-main
+  cancel-in-progress: false
+
 jobs:
-  refresh:
+  refresh-artifacts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,47 +22,122 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
-
-      - name: Refresh estable (ISTAC, SITCAN, WFS)
-        run: make population employment renta urbanismo geografia poblacion_secciones
-        continue-on-error: true
-
-      - name: Refresh económico (empresas, autónomos)
-        run: make empresas autonomos
-        continue-on-error: true
-
-      - name: Refresh movilidad
-        run: make atestados gtfs sitycleta gtfs_stops
-        continue-on-error: true
-
-      - name: Refresh turismo
-        run: make tourism vivienda
-        continue-on-error: true
-
-      - name: Validar datasets
-        id: validate
         run: |
+          make venv
+          make dev
+
+      - name: Refresh artifacts (toolkit)
+        run: make refresh-artifacts
+
+      - name: Commit artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts
+          if git diff --cached --quiet; then
+            echo "Artifacts sin cambios"
+          else
+            git commit -m "chore: refresh artifacts $(date -u +%F)"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+
+  refresh-legacy:
+    needs: [refresh-artifacts]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias legacy
+        run: make venv
+
+      - name: Refresh y validación legacy
+        run: |
+          make refresh-legacy
           make validate
-          echo "valid=true" >> $GITHUB_OUTPUT
 
-      - name: Commit cambios
-        if: steps.validate.outputs.valid == 'true'
+      - name: Commit parquet legacy
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "chore: refresh $(date +%Y-%m-%d)"
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add parquet
+          if git diff --cached --quiet; then
+            echo "Parquet legacy sin cambios"
+          else
+            git commit -m "chore: refresh legacy $(date -u +%F)"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
 
-      - name: Notificar fallo
-        if: failure() || steps.validate.outputs.valid != 'true'
-        uses: actions/github-script@v7
+  notify:
+    needs: [refresh-artifacts, refresh-legacy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
         with:
           script: |
-            github.rest.issues.create({
+            const results = {
+              'refresh-artifacts': '${{ needs.refresh-artifacts.result }}',
+              'refresh-legacy': '${{ needs.refresh-legacy.result }}',
+            };
+            const failed = Object.values(results).some((result) => result !== 'success');
+            const prefix = '⚠️ Refresh fallido';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: '⚠️ Refresh fallido ' + new Date().toISOString().slice(0,10),
-              body: 'Revisar: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-            })
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = openIssues.filter(
+              (issue) => !issue.pull_request && issue.title.startsWith(prefix)
+            );
+            if (failed) {
+              const details = [
+                'Resultados:',
+                ...Object.entries(results).map(([job, result]) => `- ${job}: ${result}`),
+                '',
+                `Revisar: ${runUrl}`,
+              ].join('\n');
+              const latest = existing.sort((a, b) => b.number - a.number)[0];
+              if (latest) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: latest.number,
+                  body: details,
+                });
+              } else {
+                const date = new Date().toISOString().slice(0, 10);
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: `${prefix} ${date}`,
+                  body: details,
+                });
+              }
+            } else {
+              for (const issue of existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: `Resuelto en ${runUrl}; se cierra automáticamente.`,
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  state: 'closed',
+                });
+              }
+            }

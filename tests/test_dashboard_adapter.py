@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import duckdb
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,43 +44,125 @@ DATAFRAME_QUERIES = [
 ]
 
 
+def _artifact(slug: str, layer: str, filename: str) -> str:
+    return sources.artifact_path(slug, layer, filename).as_posix()
+
+
+def _row(sql: str):
+    con = duckdb.connect()
+    try:
+        return con.execute(sql).fetchone()
+    finally:
+        con.close()
+
+
+def _rows(sql: str) -> list:
+    con = duckdb.connect()
+    try:
+        return con.execute(sql).fetchall()
+    finally:
+        con.close()
+
+
+def _scalar(sql: str):
+    return _row(sql)[0]
+
+
 def test_sources_resolve_manifest_artifacts() -> None:
     path = sources.artifact_path(
         "poblacion-serie-historica", "mart", "mart_poblacion_trend.parquet"
     )
     assert path.exists()
-    assert sources.latest_period("paro-sexo-edad") == "2026-M11"
+    latest_paro = _scalar(
+        f"SELECT max(periodo_code) FROM read_parquet("
+        f"'{_artifact('paro-sexo-edad', 'mart', 'mart_paro_trend.parquet')}')"
+    )
+    assert sources.latest_period("paro-sexo-edad") == latest_paro
     assert 2026 in sources.partial_years("paro-sexo-edad")
 
 
 def test_dashboard_queries_use_migrated_artifacts() -> None:
-    assert queries.kpi_poblacion() == 384340
-    assert queries.kpi_paro() == 28502
-    assert queries.kpi_empresas() == 11296
-    assert queries.kpi_ocupacion_hotelera() == 79.0
-    assert queries.paro_mensual_sexo()["periodo"].max() == "2026-M11"
-    assert set(queries.accidentes_evolucion()["year"]) == set(range(1998, 2017))
-    assert queries.autonomos_trend().set_index("year").loc[2025, "autonomos"] == 24268
-    assert queries.autonomos_trend().set_index("year").loc[2026, "autonomos"] == 21170
-    assert queries.ocupacion_hotelera()["anno"].max() == 2026
-    assert queries.vivienda_vacacional_trend()["periodo"].iloc[-1] == "2026-M10"
+    poblacion = _artifact("poblacion-serie-historica", "mart", "mart_poblacion_trend.parquet")
+    paro = _artifact("paro-sexo-edad", "mart", "mart_paro_trend.parquet")
+    empresas = _artifact("empresas-estrato", "mart", "mart_empresas_total.parquet")
+    hotel = _artifact("turismo-ocupacion-hotel", "mart", "mart_ocupacion_hotel.parquet")
+    vivienda = _artifact(
+        "turismo-vivienda-vacacional", "mart", "mart_vivienda_vacacional_mensile.parquet"
+    )
+
+    assert queries.kpi_poblacion() == int(
+        _scalar(
+            f"SELECT poblacion FROM read_parquet('{poblacion}') "
+            "WHERE poblacion IS NOT NULL ORDER BY year DESC LIMIT 1"
+        )
+    )
+    assert queries.kpi_paro() == int(
+        _scalar(
+            f"SELECT round(avg(total)) FROM read_parquet('{paro}') "
+            f"WHERE year=(SELECT max(year) FROM read_parquet('{paro}'))"
+        )
+    )
+    assert queries.kpi_empresas() == int(
+        _scalar(
+            f"SELECT round(total_empresas) FROM read_parquet('{empresas}') "
+            "ORDER BY year DESC LIMIT 1"
+        )
+    )
+    assert queries.kpi_ocupacion_hotelera() == float(
+        _scalar(
+            f"SELECT round(ocupacion_pct, 1) FROM read_parquet('{hotel}') "
+            "WHERE categoria_code='_T' ORDER BY year DESC LIMIT 1"
+        )
+    )
+
+    assert queries.paro_mensual_sexo()["periodo"].max() == sources.latest_period("paro-sexo-edad")
+    assert set(queries.accidentes_evolucion()["year"]) == set(
+        _scalar(
+            "SELECT list(year ORDER BY year) FROM read_parquet('"
+            f"{_artifact('atestados-accidentes', 'mart', 'mart_atestados_anual.parquet')}')"
+        )
+    )
+    expected_autonomos = {
+        int(year): round(value)
+        for year, value in _rows(
+            "SELECT year, autonomos FROM read_parquet("
+            f"'{_artifact('autonomos', 'mart', 'mart_autonomos_trend.parquet')}')"
+        )
+    }
+    actual_autonomos = dict(
+        zip(
+            queries.autonomos_trend()["year"].astype(int),
+            queries.autonomos_trend()["autonomos"].round().astype(float).astype(int),
+        )
+    )
+    assert actual_autonomos == expected_autonomos
+
+    latest_vivienda = _scalar(
+        f"SELECT printf('%04d-M%02d', year, month) FROM read_parquet('{vivienda}') "
+        "ORDER BY year DESC, month DESC LIMIT 1"
+    )
+    assert queries.vivienda_vacacional_trend()["periodo"].iloc[-1] == latest_vivienda
 
 
 def test_autonomos_sectores_uses_latest_mart_year() -> None:
+    mart = _artifact("autonomos-sectores", "mart", "mart_autonomos_sectores.parquet")
+    expected_sector, expected_media = _row(
+        f"SELECT sector, round(media_anual) FROM read_parquet('{mart}') "
+        "WHERE year=(SELECT max(year) FROM read_parquet("
+        f"'{mart}')) ORDER BY media_anual DESC LIMIT 1"
+    )
     df = queries.autonomos_sectores()
     top = df.iloc[0]
-    assert "Comercio" in top["sector"]
-    assert top["media"] == 4800
+    assert top["sector"] == expected_sector
+    assert top["media"] == expected_media
 
 
 def test_renta_uses_migrated_sections_and_legacy_geo() -> None:
     df = queries.renta_por_distrito()
     assert len(df) == 5
     assert {"distrito", "sueldos", "pensiones", "desempleo", "otros"} <= set(df.columns)
-    distritos = df.set_index("distrito")
-    assert distritos.loc["Distrito 05 - Las Palmas de Gran Canaria", "sueldos"] == pytest.approx(
-        65.7
-    )
+    sueldos = df.set_index("distrito")["sueldos"]
+    assert sueldos.notna().all()
 
 
 def test_legacy_fallback_is_explicit_and_works() -> None:

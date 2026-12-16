@@ -46,6 +46,8 @@ laspalmas-intelligence/
 | `make run/<slug>` | Pipeline toolkit raw → clean → mart de un dataset migrado |
 | `make check/<slug>` | Estado + readiness del dataset migrado |
 | `make run-all` | Pipeline toolkit de todos los datasets migrados |
+| `make refresh-artifacts` | Toolkit run-all + publish + verify + tests |
+| `make refresh-legacy` | Refresh de los datasets que siguen legacy |
 | `make publish` | Copiar clean/mart a `artifacts/` + manifest |
 | `make verify-artifacts` | Verificar sha256 y filas del manifest |
 | `make test` | Contract tests de datasets y artifacts |
@@ -95,13 +97,17 @@ datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<s
 | Workflow | Trigger | Acción |
 |----------|---------|--------|
 | `ci.yml` | push/PR a main | make test + make verify-artifacts + make queries + make status |
-| `refresh.yml` | Lun 6:00 + manual | make refresh → make validate → make queries → commit si hay cambios |
+| `refresh.yml` | Lun 6:00 + manual | job artifacts (toolkit run → publish → verify/tests → commit `artifacts/`) y job legacy (refresh legacy → validate → commit `parquet/`); notify única con issue |
 
 ### Refresh semanal
-1. Descarga datos de ISTAC, SITCAN, Ayto LPGC
-2. Valida integridad (make validate)
-3. Ejecuta queries (make queries)
-4. Si hay cambios, commit automatico
-5. Si falla, crea issue de notificación
+Divide in due job indipendenti:
+1. `refresh-artifacts` (dataset migrati): `make refresh-artifacts` → commit solo
+   `artifacts/` se i dati sono cambiati.
+2. `refresh-legacy` (dataset non migrati): `make refresh-legacy` + `make validate`
+   → commit solo `parquet/` se la validazione passa.
+3. `notify`: una sola issue `⚠️ Refresh fallido` (aggiornata con commento, non
+   duplicata a ogni run) e chiusura automatica quando entrambi i job passano.
 
-Si algún target falla, el workflow falla (no `|| echo`). No hay commit parcial.
+Un fallimento legacy non blocca il commit degli artifact e viceversa. Il commit
+legacy fa `git pull --rebase` prima del push per ripartire dall'eventuale commit
+del job artifacts.
