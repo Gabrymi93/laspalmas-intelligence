@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T12:47:17.834283+00:00",
-  "git_commit": "98c4584",
+  "generated_at": "2026-12-16T13:17:44.227472+00:00",
+  "git_commit": "a4a2ff9",
   "git_dirty": false,
   "coverage": {
     "poblacion-serie-historica": {
@@ -147,7 +147,7 @@
         "year"
       ],
       "bytes": 931706,
-      "sha256": "850b207317a9389be470457c9656e832575663caf6eea89a66efcc2d362be153"
+      "sha256": "6a4e552c627f7e50a9831cfbff1555ee083567e0a0edaae4e06c173818089193"
     },
     {
       "dataset": "atestados-accidentes",
@@ -166,7 +166,7 @@
         "media_heridos"
       ],
       "bytes": 1350,
-      "sha256": "cab66f505314e679cf6da2decda7252370100212b400b43afdacb6e905288fed"
+      "sha256": "9f4b9eebfd18bce5d4651804ac3076eef943bd4819021a5569160cb595c1602c"
     },
     {
       "dataset": "atestados-accidentes",
@@ -182,7 +182,7 @@
         "media_heridos"
       ],
       "bytes": 642,
-      "sha256": "ee20d298108a5731e1cdf39e3f70573e11666eb730a946c9aa92af52b3e7bcf9"
+      "sha256": "dd697591e0e240b399ed6c27b16c045d192b8cadbb019f6522651ce561981519"
     },
     {
       "dataset": "autonomos",
@@ -206,7 +206,7 @@
         "notas_observacion"
       ],
       "bytes": 2711,
-      "sha256": "c89eddeb3dda18adb56fbd0beed153c8adce96e641f5e0d2ee3bbda0231d4135"
+      "sha256": "088c483721968e30806e825666527e9231e4d4553e3abadae1232f13cc3c2ce7"
     },
     {
       "dataset": "autonomos",
@@ -222,7 +222,7 @@
         "observaciones"
       ],
       "bytes": 629,
-      "sha256": "66dbbbb2679f9e5e7a86ddde6744b70537d776b4f162852192e5811eb738dfef"
+      "sha256": "77ba4aed62a2b390e52b4f84b573a1167d4a3901eb9bb89d35227807cc48bb08"
     },
     {
       "dataset": "autonomos-sectores",
@@ -245,7 +245,7 @@
         "notas_observacion"
       ],
       "bytes": 8468,
-      "sha256": "a1bda2bed98aab65173fc8a7c82a0371025745c3c055438ae4af491eac4dc2d0"
+      "sha256": "6784c4c5d51e65eec86bacb18c268ddb7fd9a1516fab25b7881a223cf30a9c4d"
     },
     {
       "dataset": "autonomos-sectores",
@@ -265,7 +265,7 @@
         "observaciones"
       ],
       "bytes": 3936,
-      "sha256": "49ef6955b13831cd7587b82bacdc27cadb223df8f797b7059c7a9803d99091af"
+      "sha256": "3069f1947fac7d3798f39bc276e7384621202215290437a17d03eefbc5f117cf"
     },
     {
       "dataset": "empresas-estrato",
@@ -292,8 +292,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 6654,
-      "sha256": "757743895742bf8ebb6ff4aba6530d39c1f6fe114fe60381187face2890dbe73"
+      "bytes": 6659,
+      "sha256": "58a49f9e1e726e9df79867837b532fb1fce52ebb5df9ab5ead8f594e2a621cff"
     },
     {
       "dataset": "empresas-estrato",
@@ -313,7 +313,7 @@
         "observaciones"
       ],
       "bytes": 1980,
-      "sha256": "35844ffa09a429556a875f8b6c8a01f26aca7e8d453da252e9e4052b7a09c189"
+      "sha256": "e224359599123934dbcd976c2dce2e67f252cbf48fe02d8d8252e910588dab41"
     },
     {
       "dataset": "empresas-estrato",
@@ -329,7 +329,7 @@
         "observaciones"
       ],
       "bytes": 619,
-      "sha256": "e513715fbe88344355fb7512b422eda847050666852822d3591db1d47e4fbc68"
+      "sha256": "622b484980bb55003f0076a38d372fbcad4779af5d7acab06c4aee7d15a50e0e"
     },
     {
       "dataset": "indicadores-demograficos",
@@ -388,7 +388,7 @@
         "poblacion_nacida_extranjero_pc"
       ],
       "bytes": 11019,
-      "sha256": "1a4fc875922c934ca7df5bebf24147c5dd1e513a90f13d159e8fea72945cad2a"
+      "sha256": "89852bb26cb4bd2cb03f576d8b3c2e66647ff44823526ddec424576e5e24c692"
     },
     {
       "dataset": "indicadores-demograficos",
@@ -424,7 +424,7 @@
         "poblacion_ds"
       ],
       "bytes": 5663,
-      "sha256": "246a9a7436be51b33c7a3d9ca2ee953b5ae4da93d49728e111f90e96ef51974c"
+      "sha256": "b4f387837eb3839958e4ab183cca5822ebcf77cee0c5c2461af2c198ac616ae6"
     },
     {
       "dataset": "paro-sexo-edad",
@@ -450,8 +450,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 21766,
-      "sha256": "e1806165068dea90f3dc9bd019da9c1401cdcbcae8c7272bb29d5ae027de1b42"
+      "bytes": 21748,
+      "sha256": "ad0134d76a33e79ab964e161fa66137c391776240b1dc1db7359730faf7b41dd"
     },
     {
       "dataset": "paro-sexo-edad",
@@ -471,7 +471,7 @@
         "meses"
       ],
       "bytes": 2963,
-      "sha256": "7ec660132b55d873e8b5f43018093e43774cd3ed4d6a04a6d6cc3bf7e39e595a"
+      "sha256": "d3a4bf994563f94d295d9e5f406bf316068813d4f31eb4bffa9cfb9b8593f734"
     },
     {
       "dataset": "paro-sexo-edad",
@@ -490,7 +490,7 @@
         "mujeres"
       ],
       "bytes": 2878,
-      "sha256": "eacb86c565f0c9f3f58f4d8436dd2586363bb44814a2bd5bd95e30ca0f1cefb5"
+      "sha256": "7354c034512d7f790675a84082abb18b612d77190fcfee154b01383d19fd6318"
     },
     {
       "dataset": "poblacion-serie-historica",
@@ -511,7 +511,7 @@
         "estado_observacion_code"
       ],
       "bytes": 2626,
-      "sha256": "1a9a2e1a9e552e837ec92af51b983b1d648713a1e04156ecde4c47f11df34813"
+      "sha256": "c8de80f9eff68cf952e0caf1c756b290d7043ac834431def5821929638f4153b"
     },
     {
       "dataset": "poblacion-serie-historica",
@@ -530,7 +530,7 @@
         "estado_observacion_code"
       ],
       "bytes": 2150,
-      "sha256": "0056b9316b96028864d0931616e1af81de29d207c1ec2124c854a68787f5d056"
+      "sha256": "78ee52ef531d8bdd5b98027dedf7f899abe18f50e9b6ddadbbcf8332157f54a3"
     },
     {
       "dataset": "poblacion-serie-historica",
@@ -547,7 +547,7 @@
         "tasa_variacion_anual"
       ],
       "bytes": 1229,
-      "sha256": "614d2a5faee57533d19c9a77ddbc29c9b6c470524fea5d5697cbc8ea6a543770"
+      "sha256": "382bdb463a32d8463198ced106a37eeef337ca0044b91fdd59a330b7acbc5e59"
     },
     {
       "dataset": "renta-municipio",
@@ -568,7 +568,7 @@
         "confidencialidad_observacion"
       ],
       "bytes": 2100,
-      "sha256": "56cb1e402f1994860002827c32603bc6ae1989214d01df1494da2a344b382647"
+      "sha256": "4d5992d7e5f85ef81217e2939948a857834efedc18484c1411e9b7520e5fc314"
     },
     {
       "dataset": "renta-municipio",
@@ -587,7 +587,7 @@
         "otros_ingresos"
       ],
       "bytes": 1185,
-      "sha256": "d7fdf550819848d29041042a744e3214eae42cc747b5914e9d6f4f7502cb3d08"
+      "sha256": "d7ddaafdbb91bd0443060317aaae391c7db310ea295113a9f9947062bb6e6895"
     },
     {
       "dataset": "renta-secciones",
@@ -612,7 +612,7 @@
         "multiplicador_unidad"
       ],
       "bytes": 36007,
-      "sha256": "88c826c5a9216368b7c20ef9ef9391dcbce20356d09c0c2235e0701dea70aef6"
+      "sha256": "2a97137c26934870dcc793c609954fa280b6809cb9349faf467461b083cef494"
     },
     {
       "dataset": "renta-secciones",
@@ -632,7 +632,7 @@
         "otros_ingresos"
       ],
       "bytes": 22297,
-      "sha256": "b316e8a22afca373e50ce1067b5002d52dd23779f1745debfe1764ed1244e9d6"
+      "sha256": "1f43102f9dab674db4aac21ca18c215ba92c3e97e114553c72e45d8c88a2a9dc"
     },
     {
       "dataset": "turismo-ocupacion-hotel",
@@ -660,8 +660,8 @@
         "confidencialidad_observacion_code",
         "notas_observacion"
       ],
-      "bytes": 7800,
-      "sha256": "1c878619cd0fb78509bf94f5f198b395266f1de5ffa85c252d8e47ff009acca1"
+      "bytes": 7812,
+      "sha256": "f33b05460157da16131c88ee9d0905a312b8bcff428a29b42f3d0989bf15372d"
     },
     {
       "dataset": "turismo-ocupacion-hotel",
@@ -679,7 +679,7 @@
         "observaciones"
       ],
       "bytes": 1480,
-      "sha256": "7bb291a90ee2a6b3c241f00be27daca5bb76c8717f298353832bd61a9e0f017f"
+      "sha256": "d886969a493378cf57c44da658e95a0d3bf71ecae92ed553980bba41f95d06f4"
     },
     {
       "dataset": "turismo-pernottamenti",
@@ -706,7 +706,7 @@
         "notas_observacion"
       ],
       "bytes": 3880,
-      "sha256": "4a8f4dbe728024fb2c8da8ee7a52faabcfc892466e6f13ea953e7e822b57c20a"
+      "sha256": "325abafc8384ab088eee6ea55abfad1dd4f495749104db1d23f24e1d3af4fe81"
     },
     {
       "dataset": "turismo-pernottamenti",
@@ -721,7 +721,7 @@
         "pernottamenti"
       ],
       "bytes": 499,
-      "sha256": "366d31148706242aa70d8c2cc3fa0784b82e9ac86484dbde6defabeabf6abb05"
+      "sha256": "2e1f19ab9d5bbb9d0f96a6afb3ad6ed7751a45f3064ef789c94e29d2e1eb91ca"
     },
     {
       "dataset": "turismo-pernottamenti",
@@ -738,7 +738,7 @@
         "observaciones"
       ],
       "bytes": 1766,
-      "sha256": "f75fb6685d741c2a22edc9c3972b3e0c7e9c51131aafea960b14fada4eae8727"
+      "sha256": "18ffb28e057c24597330d5adda800ef8da3df0c9f4b616368fc008c750bf49b7"
     },
     {
       "dataset": "turismo-spesa-paesi",
@@ -763,8 +763,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 3310,
-      "sha256": "7ccb83f6756d198109d70c6e01f8b764111aa1128bb4617a438a73233fb21607"
+      "bytes": 3304,
+      "sha256": "52087640c94f3eb68838e1567c2bd7fc4542473676f31418adbd3ccfd68cb0a9"
     },
     {
       "dataset": "turismo-spesa-paesi",
@@ -781,7 +781,7 @@
         "spesa"
       ],
       "bytes": 1637,
-      "sha256": "1a325844652cccb0e497707a818775f20f3cb1706be78149de164d77f585bd95"
+      "sha256": "e924ac363cc151acc07661870184f58ffcfe9e3dd0dd06ade7158b57a9980a28"
     },
     {
       "dataset": "turismo-vivienda-vacacional",
@@ -806,7 +806,7 @@
         "notas_observacion"
       ],
       "bytes": 5964,
-      "sha256": "2cd779fc9b905f874a2d6555ed234df310d0f51fc5ec99dfb9ff85e9363ccff9"
+      "sha256": "f8089d382ed52eab4e663559903799d6cd7108cfa3b00baef96455e54e80f2f3"
     },
     {
       "dataset": "turismo-vivienda-vacacional",
@@ -824,7 +824,7 @@
         "ingresos_media"
       ],
       "bytes": 1061,
-      "sha256": "dfeb2672d034d63860c81599b81ce00e8ce88254ec68fb49e1f4d9e61af0495a"
+      "sha256": "8cea2d9473b9dd0d0be1c73a2a8a3a5bebb830396c1e95617f04d58fb04feb20"
     },
     {
       "dataset": "turismo-vivienda-vacacional",
@@ -845,7 +845,7 @@
         "tasa_reserva"
       ],
       "bytes": 3084,
-      "sha256": "5c80550c90ba2003984d060d92185da6ed896c64005b33bda1b4031af7d58c18"
+      "sha256": "eb6550208f71a3ad3754cb823addc4825e1a80bfba28cc340f95014f240abec0"
     }
   ]
 }
