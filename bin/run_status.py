@@ -49,9 +49,9 @@ for name, path in datasets:
 
 print()
 print("=== urbanismo ===")
-zuso = con.sql("SELECT count(*) FROM glob('" + P("parquet/urbanismo/*_ZUSO.parquet") + "')").fetchone()[0]
-pgo_z = con.sql("SELECT count(*) FROM '" + P("parquet/urbanismo/32ffdaab_ZUSO.parquet") + "'").fetchone()[0]
-pgo_c = con.sql("SELECT count(*) FROM '" + P("parquet/urbanismo/32ffdaab_CAT.parquet") + "'").fetchone()[0]
+zuso = con.execute("SELECT count(*) FROM glob('" + P("parquet/urbanismo/*_ZUSO.parquet") + "')").fetchall()[0][0]
+pgo_z = con.execute("SELECT count(*) FROM '" + P("parquet/urbanismo/32ffdaab_ZUSO.parquet") + "'").fetchall()[0][0]
+pgo_c = con.execute("SELECT count(*) FROM '" + P("parquet/urbanismo/32ffdaab_CAT.parquet") + "'").fetchall()[0][0]
 print(f"{'planes_ZUSO':<30} {zuso:>10}")
 print(f"{'PGO_ZUSO':<30} {pgo_z:>10}")
 print(f"{'PGO_CAT':<30} {pgo_c:>10}")
