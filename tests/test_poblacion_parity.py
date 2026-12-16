@@ -26,10 +26,6 @@ RAW = (
 )
 
 
-@pytest.mark.skipif(
-    not (LEGACY.exists() and NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_poblacion_values_match_legacy() -> None:
     con = duckdb.connect()
     mismatches = con.execute(
@@ -68,7 +64,6 @@ def test_dropped_raw_columns_are_empty() -> None:
     con.close()
 
 
-@pytest.mark.skipif(not NEW.exists(), reason="artifact no publicado")
 def test_estado_observacion_is_preserved() -> None:
     con = duckdb.connect()
     non_null = con.execute(

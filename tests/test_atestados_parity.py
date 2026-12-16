@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "parquet" / "movilidad" / "atestados_acc.parquet"
@@ -17,10 +16,6 @@ NEW = (
 )
 
 
-@pytest.mark.skipif(
-    not (LEGACY.exists() and NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_atestados_overlap_values_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -59,7 +54,6 @@ def test_atestados_overlap_values_match_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(not NEW.exists(), reason="artifact no publicado")
 def test_atestados_text_is_normalized() -> None:
     con = duckdb.connect()
     for column in ("colision", "infr_cond"):

@@ -11,7 +11,8 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "artifacts" / "manifest.json"
+ARTIFACTS = ROOT / "artifacts"
+MANIFEST = ARTIFACTS / "manifest.json"
 
 
 def sha256(path: Path) -> str:
@@ -30,6 +31,11 @@ def verify() -> int:
     manifest = json.loads(MANIFEST.read_text())
     con = duckdb.connect()
     errors = 0
+    manifest_files = {ROOT / entry["file"] for entry in manifest.get("artifacts", [])}
+    actual_files = {path for path in ARTIFACTS.rglob("*") if path.is_file() and path != MANIFEST}
+    for extra in sorted(actual_files - manifest_files):
+        print(f"ERROR: archivo extra en artifacts/: {extra.relative_to(ROOT)}", file=sys.stderr)
+        errors += 1
 
     for entry in manifest.get("artifacts", []):
         path = ROOT / entry["file"]

@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 pipeline = [
-    "dataciviclab-toolkit @ git+https://github.com/dataciviclab/toolkit.git",
+    "dataciviclab-toolkit @ git+https://github.com/dataciviclab/toolkit.git@70c901aa3b6234f8f83216f2f6a464a19a0521ed",
 ]
 dashboard = [
     "streamlit>=1.38",

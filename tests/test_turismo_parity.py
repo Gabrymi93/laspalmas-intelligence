@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,10 +40,6 @@ VIVIENDA_MART = (
 )
 
 
-@pytest.mark.skipif(
-    not (PERNO_LEGACY.exists() and PERNO_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_pernottamenti_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -70,10 +65,6 @@ def test_pernottamenti_match_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(
-    not (SPESA_LEGACY.exists() and SPESA_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_spesa_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -98,10 +89,6 @@ def test_spesa_match_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(
-    not (VIVIENDA_LEGACY.exists() and VIVIENDA_CLEAN.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_vivienda_clean_matches_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -132,10 +119,6 @@ def test_vivienda_clean_matches_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(
-    not (VIVIENDA_LEGACY.exists() and VIVIENDA_MART.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_vivienda_monthly_mart_matches_legacy_pivot() -> None:
     con = duckdb.connect()
     checks = con.execute(

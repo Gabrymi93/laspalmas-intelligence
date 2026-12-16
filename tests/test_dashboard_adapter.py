@@ -54,12 +54,22 @@ def test_sources_resolve_manifest_artifacts() -> None:
 
 def test_dashboard_queries_use_migrated_artifacts() -> None:
     assert queries.kpi_poblacion() == 384340
+    assert queries.kpi_paro() == 28502
+    assert queries.kpi_empresas() == 11296
+    assert queries.kpi_ocupacion_hotelera() == 79.0
     assert queries.paro_mensual_sexo()["periodo"].max() == "2026-M11"
     assert set(queries.accidentes_evolucion()["year"]) == set(range(1998, 2017))
     assert queries.autonomos_trend().set_index("year").loc[2025, "autonomos"] == 24268
     assert queries.autonomos_trend().set_index("year").loc[2026, "autonomos"] == 21170
     assert queries.ocupacion_hotelera()["anno"].max() == 2026
     assert queries.vivienda_vacacional_trend()["periodo"].iloc[-1] == "2026-M10"
+
+
+def test_autonomos_sectores_uses_latest_mart_year() -> None:
+    df = queries.autonomos_sectores()
+    top = df.iloc[0]
+    assert "Comercio" in top["sector"]
+    assert top["media"] == 4800
 
 
 def test_renta_uses_migrated_sections_and_legacy_geo() -> None:

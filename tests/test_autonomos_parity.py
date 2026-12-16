@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTONOMOS_LEGACY = ROOT / "parquet" / "economia" / "autonomos_lpgc.parquet"
@@ -19,10 +18,6 @@ SECTORES_NEW = (
 )
 
 
-@pytest.mark.skipif(
-    not (AUTONOMOS_LEGACY.exists() and AUTONOMOS_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_autonomos_values_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -57,7 +52,6 @@ def test_autonomos_values_match_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(not AUTONOMOS_NEW.exists(), reason="artifact no publicado")
 def test_autonomos_single_source_per_year() -> None:
     con = duckdb.connect()
     mixed = con.execute(
@@ -72,10 +66,6 @@ def test_autonomos_single_source_per_year() -> None:
     assert mixed == []
 
 
-@pytest.mark.skipif(
-    not (SECTORES_LEGACY.exists() and SECTORES_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_autonomos_sectores_values_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(

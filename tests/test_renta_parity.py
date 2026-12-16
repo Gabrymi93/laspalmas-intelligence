@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MUNI_LEGACY = ROOT / "parquet" / "economia" / "renta_municipio_lpgc.parquet"
@@ -14,10 +13,6 @@ SECCIONES_NEW = (
 )
 
 
-@pytest.mark.skipif(
-    not (MUNI_LEGACY.exists() and MUNI_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_renta_municipio_matches_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(
@@ -56,10 +51,6 @@ def test_renta_municipio_matches_legacy() -> None:
     assert sum(checks) == 0
 
 
-@pytest.mark.skipif(
-    not (SECCIONES_LEGACY.exists() and SECCIONES_NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_renta_secciones_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(

@@ -69,7 +69,7 @@ make venv          # crear .venv e instalar dependencias
 make refresh       # descargar datos (requiere internet)
 make run-all       # pipeline toolkit de los datasets migrados
 make test          # contract tests
-make queries       # validar queries legacy (35, 0 errores esperados)
+make queries       # validar queries legacy (46, 0 errores esperados)
 make status        # resumen de datasets legacy
 ```
 

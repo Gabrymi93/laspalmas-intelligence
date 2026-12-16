@@ -75,7 +75,9 @@ datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<s
 - `out/` esta en `.gitignore`: es output de ejecucion, no se commitea.
 - `artifacts/` se commitea **deliberadamente** como artifact de publicacion:
   solo `clean` + `mart`, con `manifest.json` (sha256, filas, columnas, commit,
-  `git_dirty` y `coverage`).
+  `git_dirty` y `coverage`). `git_commit` es el HEAD del sorgente al publicar
+  (puede ser el commit precedente al de los artifact) y `git_dirty` ignora
+  deliberadamente los cambios bajo `artifacts/`.
 - `make publish` copia los outputs y regenera el manifest.
 - `make verify-artifacts` comprueba integridad.
 - `meta/coverage.json` define por dataset `scope`, `grain`, `frequency`,
@@ -92,7 +94,7 @@ datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<s
 
 | Workflow | Trigger | Acción |
 |----------|---------|--------|
-| `ci.yml` | push/PR a main | make validate + make queries |
+| `ci.yml` | push/PR a main | make test + make verify-artifacts + make queries + make status |
 | `refresh.yml` | Lun 6:00 + manual | make refresh → make validate → make queries → commit si hay cambios |
 
 ### Refresh semanal

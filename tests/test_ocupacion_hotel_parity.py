@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "parquet" / "turismo" / "occupazione_hotel_lpgc.parquet"
@@ -17,10 +16,6 @@ NEW = (
 )
 
 
-@pytest.mark.skipif(
-    not (LEGACY.exists() and NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_ocupacion_hotel_values_match_legacy() -> None:
     con = duckdb.connect()
     checks = con.execute(

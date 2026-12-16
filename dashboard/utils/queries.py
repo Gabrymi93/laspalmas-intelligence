@@ -187,9 +187,11 @@ def demanda_coworking() -> pd.DataFrame:
 
 
 def autonomos_sectores() -> pd.DataFrame:
-    return query(f"""SELECT sector, round(avg(valor)) as media
-        FROM {_artifact("autonomos-sectores", "clean", "autonomos_sectores_2026_clean.parquet")}
-        GROUP BY sector ORDER BY media DESC LIMIT 15""")
+    mart = _artifact("autonomos-sectores", "mart", "mart_autonomos_sectores.parquet")
+    return query(f"""SELECT sector, round(media_anual) as media
+        FROM {mart}
+        WHERE year=(SELECT max(year) FROM {mart})
+        ORDER BY media_anual DESC LIMIT 15""")
 
 
 # ── Turismo ──────────────────────────────────────────────────────────────

@@ -36,9 +36,12 @@ def git_commit() -> str | None:
 
 
 def git_dirty() -> bool | None:
+    """True se il sorgente (fuori da artifacts/) ha modifiche non committate."""
     try:
         status = subprocess.check_output(
-            ["git", "status", "--porcelain"], cwd=ROOT, text=True
+            ["git", "status", "--porcelain", "--", ".", ":(exclude)artifacts"],
+            cwd=ROOT,
+            text=True,
         ).strip()
         return bool(status)
     except (OSError, subprocess.SubprocessError):
@@ -115,6 +118,23 @@ def publish() -> int:
         )
         return 1
 
+    missing_outputs = []
+    for slug, cfg in configs:
+        name = (cfg.get("dataset") or {}).get("name")
+        if not name:
+            continue
+        years = (cfg.get("dataset") or {}).get("years")
+        for layer in ("clean", "mart"):
+            if not layer_files(name, layer, years):
+                missing_outputs.append(f"{slug}/{layer}")
+    if missing_outputs:
+        print(
+            "ERROR: faltan outputs en out/ para: "
+            f"{', '.join(missing_outputs)}. Ejecuta antes el toolkit.",
+            file=sys.stderr,
+        )
+        return 1
+
     cleanup_orphan_dirs(known_slugs)
     con = duckdb.connect()
     entries = []
@@ -129,10 +149,12 @@ def publish() -> int:
         years = (cfg.get("dataset") or {}).get("years")
         for layer in ("clean", "mart"):
             files = layer_files(name, layer, years)
+            target_root = ARTIFACTS / layer / slug
             if not files:
+                if target_root.exists():
+                    shutil.rmtree(target_root)
                 continue
 
-            target_root = ARTIFACTS / layer / slug
             if target_root.exists():
                 shutil.rmtree(target_root)
             target_root.mkdir(parents=True, exist_ok=True)

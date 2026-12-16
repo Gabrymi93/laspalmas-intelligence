@@ -3,7 +3,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "parquet" / "economia" / "empresas_lpgc.parquet"
@@ -17,10 +16,6 @@ NEW = (
 )
 
 
-@pytest.mark.skipif(
-    not (LEGACY.exists() and NEW.exists()),
-    reason="paridad disponible solo durante la transicion legacy -> artifacts",
-)
 def test_empresas_values_match_legacy() -> None:
     con = duckdb.connect()
     mismatches = con.execute(
@@ -54,7 +49,6 @@ def test_empresas_values_match_legacy() -> None:
     assert sum(mismatches) == 0
 
 
-@pytest.mark.skipif(not NEW.exists(), reason="artifact no publicado")
 def test_estrato_labels_normalize_nbsp() -> None:
     con = duckdb.connect()
     bad = con.execute(

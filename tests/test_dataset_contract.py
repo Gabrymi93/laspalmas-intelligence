@@ -67,8 +67,7 @@ def test_coverage_contract() -> None:
 
 def test_published_manifest_is_consistent() -> None:
     manifest_path = ROOT / "artifacts" / "manifest.json"
-    if not manifest_path.exists():
-        pytest.skip("artifacts/manifest.json no generado todavia")
+    assert manifest_path.exists(), "falta artifacts/manifest.json"
 
     manifest = json.loads(manifest_path.read_text())
     assert manifest.get("artifacts"), "manifest sin artefactos"
