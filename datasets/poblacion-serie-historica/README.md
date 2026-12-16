@@ -6,7 +6,7 @@ desde 1986 hasta la ultima publicacion del ISTAC.
 ## Fuente
 
 - ISTAC, cubo `C00025A_000002`
-- Recurso CSV versionado: `.../datasets/ISTAC/C00025A_000002/1.4.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/C00025A_000002/1.5.csv`
 - Granularidad: municipio
 - Medidas: `POBLACION`, `POBLACION_VA` (variacion anual), `POBLACION_TVA`
   (tasa de variacion anual)
@@ -31,5 +31,5 @@ make publish
 - `NOTAS_OBSERVACION#es` y `CONFIDENCIALIDAD_OBSERVACION#es` estan vacias para
   el municipio: se descartan en `clean.sql`.
 - `ESTADO_OBSERVACION` se conserva porque identifica valores no disponibles.
-- La version `1.4` de la URL es parte del contrato: si ISTAC publica una version
+- La version `1.5` de la URL es parte del contrato: si ISTAC publica una version
   nueva, actualizarla y documentar el cambio.

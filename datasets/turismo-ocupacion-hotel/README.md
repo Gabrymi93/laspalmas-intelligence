@@ -1,12 +1,12 @@
 # turismo-ocupacion-hotel
 
 Tasa de ocupacion por habitacion en establecimientos hoteleros de
-**Las Palmas de Gran Canaria** (35016), serie 2009-2023.
+**Las Palmas de Gran Canaria** (35016), serie 2009-2026.
 
 ## Fuente
 
 - ISTAC, cubo `C00065A_000001`
-- Recurso CSV versionado: `.../datasets/ISTAC/C00065A_000001/1.16.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/C00065A_000001/1.73.csv`
 - Granularidad: municipio x periodo x categoria de alojamiento
 - Medida: `Tasa de ocupación por habitación`
 

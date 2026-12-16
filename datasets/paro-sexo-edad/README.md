@@ -6,7 +6,7 @@ Paro registrado por sexo y grupo de edad en **Las Palmas de Gran Canaria**
 ## Fuente
 
 - ISTAC, cubo `E59021A_000008`
-- Recurso CSV versionado: `.../datasets/ISTAC/E59021A_000008/1.59.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/E59021A_000008/1.64.csv`
 - Granularidad: municipio x mes x sexo x grupo de edad
 
 ## Capas

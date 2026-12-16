@@ -6,7 +6,7 @@ Empresas inscritas en la Seguridad Social por intervalo de asalariados en
 ## Fuente
 
 - ISTAC, cubo `E58028A_000005`
-- Recurso CSV versionado: `.../datasets/ISTAC/E58028A_000005/2.62.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/E58028A_000005/2.67.csv`
 - Granularidad: municipio x periodo x estrato de asalariados
 - Estratos: Total, 1-9, 10-49, 50-249, 250+
 

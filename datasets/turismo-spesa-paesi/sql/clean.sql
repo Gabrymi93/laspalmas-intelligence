@@ -11,7 +11,9 @@ SELECT
     normalize_string("PAIS_RESIDENCIA_CODE") AS paese_code,
     normalize_string("MEDIDAS#es") AS medida,
     normalize_string("MEDIDAS_CODE") AS medida_code,
-    cast_double(OBS_VALUE) AS valor,
+    -- La fuente 1.3 expresa el gasto en miles de euros (UNIT_MULT=3):
+    -- se normaliza a euros para mantener el contrato del dataset.
+    cast_double(OBS_VALUE) * 1000 AS valor,
     normalize_string("ESTADO_OBSERVACION#es") AS estado_observacion,
     normalize_string("CONFIDENCIALIDAD_OBSERVACION#es") AS confidencialidad_observacion,
     normalize_string("NOTAS_OBSERVACION#es") AS notas_observacion

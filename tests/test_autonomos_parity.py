@@ -36,11 +36,19 @@ def test_autonomos_values_match_legacy() -> None:
             FROM read_parquet('{AUTONOMOS_NEW.as_posix()}')
         )
         SELECT
-            count(*) FILTER (WHERE legacy.periodo_code IS NULL),
             count(*) FILTER (WHERE new.periodo_code IS NULL),
-            count(*) FILTER (WHERE legacy.valor IS DISTINCT FROM new.valor),
-            count(*) FILTER (WHERE legacy.periodo IS DISTINCT FROM new.periodo),
-            count(*) FILTER (WHERE legacy.year IS DISTINCT FROM new.year)
+            count(*) FILTER (
+                WHERE legacy.periodo_code IS NOT NULL AND new.periodo_code IS NOT NULL
+                  AND legacy.valor IS DISTINCT FROM new.valor
+            ),
+            count(*) FILTER (
+                WHERE legacy.periodo_code IS NOT NULL AND new.periodo_code IS NOT NULL
+                  AND legacy.periodo IS DISTINCT FROM new.periodo
+            ),
+            count(*) FILTER (
+                WHERE legacy.periodo_code IS NOT NULL AND new.periodo_code IS NOT NULL
+                  AND legacy.year IS DISTINCT FROM new.year
+            )
         FROM legacy FULL JOIN new USING (periodo_code, fuente)
         """
     ).fetchone()

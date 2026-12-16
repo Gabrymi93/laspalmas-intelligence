@@ -22,5 +22,5 @@
 ## Validaciones
 
 - PK `(periodo_code, estrato_code, medida_code)`.
-- `min_rows: 600` (actual: 605).
+- `min_rows: 600` (actual: 630; ultimo periodo 2026-M11).
 - `time_coverage: 2012-2026`.

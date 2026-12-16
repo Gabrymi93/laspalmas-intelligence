@@ -6,7 +6,7 @@ mensual 2019-2026.
 ## Fuente
 
 - ISTAC, cubo `C00065A_000061`
-- Recurso TSV versionado: `.../datasets/ISTAC/C00065A_000061/1.27.tsv`
+- Recurso TSV versionado: `.../datasets/ISTAC/C00065A_000061/1.32.tsv`
 - Medidas: viviendas disponibles/reservadas, plazas, estancia media,
   ingresos y tasa de reserva.
 

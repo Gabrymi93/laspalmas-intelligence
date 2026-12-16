@@ -5,7 +5,7 @@ Pernoctaciones mensuales en **Gran Canaria**, serie 2010-2026.
 ## Fuente
 
 - ISTAC, cubo `C00065A_000063`
-- Recurso CSV versionado: `.../datasets/ISTAC/C00065A_000063/1.11.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/C00065A_000063/1.16.csv`
 - Filtro: medida `PERNOCTACIONES`, territorio `Gran Canaria`
 - Dimensiones de tipo/nacionalidad: `_T` (total)
 

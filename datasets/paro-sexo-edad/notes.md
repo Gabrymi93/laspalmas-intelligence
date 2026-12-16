@@ -18,5 +18,5 @@
 ## Validaciones
 
 - PK `(periodo_code, sexo_code, edad_code)`.
-- `min_rows: 7000` (actual: 7.260).
+- `min_rows: 7000` (actual: 7.425; ultimo periodo 2026-M11).
 - `time_coverage: 2008-2026`.

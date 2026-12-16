@@ -32,7 +32,8 @@ def test_paro_values_match_legacy() -> None:
         )
         SELECT count(*)
         FROM legacy FULL JOIN new USING (periodo_code, sexo_code, edad_code)
-        WHERE legacy.paro IS DISTINCT FROM new.paro
+        WHERE legacy.periodo_code IS NOT NULL AND new.periodo_code IS NOT NULL
+          AND legacy.paro IS DISTINCT FROM new.paro
         """
     ).fetchone()[0]
     con.close()

@@ -49,11 +49,17 @@ def dataset_configs() -> list[tuple[str, dict]]:
     return configs
 
 
-def layer_files(name: str, layer: str) -> list[Path]:
+def layer_files(name: str, layer: str, years: list[object] | None) -> list[Path]:
     layer_dir = OUT / layer / name
     if not layer_dir.exists():
         return []
-    return sorted(p for p in layer_dir.rglob("*.parquet") if "_run" not in p.parts)
+    allowed_years = {str(y) for y in (years or [])}
+    files = [
+        p
+        for p in layer_dir.rglob("*.parquet")
+        if "_run" not in p.parts and (not allowed_years or p.parent.name in allowed_years)
+    ]
+    return sorted(files)
 
 
 def publish() -> int:
@@ -71,8 +77,9 @@ def publish() -> int:
             print(f"WARN: {slug} sin dataset.name, se omite", file=sys.stderr)
             continue
 
+        years = (cfg.get("dataset") or {}).get("years")
         for layer in ("clean", "mart"):
-            files = layer_files(name, layer)
+            files = layer_files(name, layer, years)
             if not files:
                 continue
 

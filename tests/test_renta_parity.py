@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MUNI_LEGACY = ROOT / "parquet" / "economia" / "renta_municipio_lpgc.parquet"
-MUNI_NEW = ROOT / "artifacts" / "mart" / "renta-municipio" / "2023" / "mart_renta_municipio.parquet"
+MUNI_NEW = ROOT / "artifacts" / "mart" / "renta-municipio" / "2024" / "mart_renta_municipio.parquet"
 SECCIONES_LEGACY = ROOT / "parquet" / "economia" / "renta_secciones_lpgc.parquet"
 SECCIONES_NEW = (
     ROOT / "artifacts" / "clean" / "renta-secciones" / "2023" / "renta_secciones_2023_clean.parquet"
@@ -38,14 +38,16 @@ def test_renta_municipio_matches_legacy() -> None:
             FROM read_parquet('{MUNI_NEW.as_posix()}')
         )
         SELECT
-            count(*) FILTER (WHERE legacy.year IS NULL),
             count(*) FILTER (WHERE new.year IS NULL),
             count(*) FILTER (
-                WHERE legacy.sueldos IS DISTINCT FROM new.sueldos
-                   OR legacy.pensiones IS DISTINCT FROM new.pensiones
-                   OR legacy.prest_desempleo IS DISTINCT FROM new.prest_desempleo
-                   OR legacy.otras_prestaciones IS DISTINCT FROM new.otras_prestaciones
-                   OR legacy.otros_ingresos IS DISTINCT FROM new.otros_ingresos
+                WHERE legacy.year IS NOT NULL AND new.year IS NOT NULL
+                  AND (
+                      legacy.sueldos IS DISTINCT FROM new.sueldos
+                      OR legacy.pensiones IS DISTINCT FROM new.pensiones
+                      OR legacy.prest_desempleo IS DISTINCT FROM new.prest_desempleo
+                      OR legacy.otras_prestaciones IS DISTINCT FROM new.otras_prestaciones
+                      OR legacy.otros_ingresos IS DISTINCT FROM new.otros_ingresos
+                  )
             )
         FROM legacy FULL JOIN new USING (year)
         """

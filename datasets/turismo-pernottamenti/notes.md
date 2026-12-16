@@ -12,5 +12,5 @@
 ## Validaciones
 
 - PK `(periodo_code, tipo_code, nazionalita_code, medida_code)`.
-- `min_rows: 190` (actual: 197).
+- `min_rows: 190` (actual: 202; ultimo periodo 2026-M10).
 - `time_coverage: 2010-2026`.

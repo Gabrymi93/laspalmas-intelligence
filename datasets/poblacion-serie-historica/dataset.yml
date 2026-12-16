@@ -7,13 +7,13 @@ dataset:
   tags: [poblacion, demografia, istac, las-palmas]
   category: poblacion
   description: "Serie historica de poblacion de Las Palmas de Gran Canaria (ISTAC C00025A_000002)."
-  years: [2025]
+  years: [2026]
   time_coverage:
     start_year: 1986
-    end_year: 2025
+    end_year: 2026
 
 # Fuente: ISTAC, recurso CSV del cubo C00025A_000002.
-# La version del recurso (1.4) forma parte del contrato de la URL: si ISTAC
+# La version del recurso (1.5) forma parte del contrato de la URL: si ISTAC
 # publica una version nueva, hay que actualizarla aqui y registrar el cambio.
 raw:
   output_policy: overwrite
@@ -24,7 +24,7 @@ raw:
         timeout: 120
         retries: 2
       args:
-        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.4.csv"
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.5.csv"
         filename: "istac_poblacion_municipios.csv"
       primary: true
 

@@ -1,11 +1,11 @@
 # renta-municipio
 
-Renta bruta media por municipio de **Las Palmas de Gran Canaria**, 2015-2023.
+Renta bruta media por municipio de **Las Palmas de Gran Canaria**, 2015-2024.
 
 ## Fuente
 
 - ISTAC, cubo `E30325A_000002`
-- Recurso CSV versionado: `.../datasets/ISTAC/E30325A_000002/2.3.csv`
+- Recurso CSV versionado: `.../datasets/ISTAC/E30325A_000002/2.4.csv`
 - Medidas: sueldos, pensiones, prestaciones de desempleo, otras prestaciones,
   otros ingresos.
 

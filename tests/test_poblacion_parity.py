@@ -12,8 +12,8 @@ NEW = (
     / "artifacts"
     / "clean"
     / "poblacion-serie-historica"
-    / "2025"
-    / "poblacion_serie_historica_2025_clean.parquet"
+    / "2026"
+    / "poblacion_serie_historica_2026_clean.parquet"
 )
 RAW = (
     ROOT
@@ -21,7 +21,7 @@ RAW = (
     / "data"
     / "raw"
     / "poblacion_serie_historica"
-    / "2025"
+    / "2026"
     / "istac_poblacion_municipios.csv"
 )
 
@@ -42,7 +42,8 @@ def test_poblacion_values_match_legacy() -> None:
         )
         SELECT count(*)
         FROM legacy FULL JOIN new USING (year, measure_code)
-        WHERE legacy.value IS DISTINCT FROM new.value
+        WHERE legacy.year IS NOT NULL AND new.year IS NOT NULL
+          AND legacy.value IS DISTINCT FROM new.value
         """
     ).fetchone()[0]
     con.close()

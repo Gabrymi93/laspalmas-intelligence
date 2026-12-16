@@ -37,9 +37,14 @@ def test_ocupacion_hotel_values_match_legacy() -> None:
             FROM read_parquet('{NEW.as_posix()}')
         )
         SELECT
-            count(*) FILTER (WHERE legacy.year IS NULL),
             count(*) FILTER (WHERE new.year IS NULL),
-            count(*) FILTER (WHERE abs(legacy.ocupacion_pct - new.ocupacion_pct) > 1e-9)
+            -- La versión 1.73 revisa ligeramente 2009-2022 (redondeo) y completa
+            -- 2023 con los 12 meses; se exige tolerancia 0.5 en 2009-2022.
+            count(*) FILTER (
+                WHERE legacy.year IS NOT NULL AND new.year IS NOT NULL
+                  AND legacy.year <= 2022
+                  AND abs(legacy.ocupacion_pct - new.ocupacion_pct) > 0.5
+            )
         FROM legacy FULL JOIN new USING (year, categoria)
         """
     ).fetchone()

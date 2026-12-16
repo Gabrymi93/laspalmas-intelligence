@@ -23,7 +23,7 @@ raw:
         timeout: 120
         retries: 2
       args:
-        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.62.csv"
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.67.csv"
         filename: "istac_empresas_estrato.csv"
       primary: true
 

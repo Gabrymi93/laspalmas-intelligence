@@ -10,7 +10,7 @@ dataset:
   years: [2026]
   time_coverage:
     start_year: 2009
-    end_year: 2023
+    end_year: 2026
 
 # Fuente: ISTAC, encuesta de alojamiento turistico.
 # Se conservan todas las categorias (incluidas las individuales) en CLEAN;
@@ -24,7 +24,7 @@ raw:
         timeout: 120
         retries: 2
       args:
-        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.16.csv"
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.73.csv"
         filename: "istac_ocupacion_hotel.csv"
       primary: true
 
@@ -38,6 +38,7 @@ clean:
     delim: ","
     encoding: "utf-8"
     header: true
+    quote: '"'
   required_columns:
     - periodo_code
     - periodo
