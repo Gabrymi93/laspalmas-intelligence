@@ -1,0 +1,74 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "spesa_turistica_paesi"
+  source_id: "istac"
+  tags: [turismo, spesa, istac, canarias]
+  category: turismo
+  description: "Gasto turistico en Canarias por pais de residencia (ISTAC C00028A_000382)."
+  years: [2017]
+  time_coverage:
+    start_year: 2010
+    end_year: 2017
+
+# Fuente: ISTAC, encuesta de gasto turistico.
+# Se filtra la medida GASTO y los periodos anuales (el legacy hacia lo mismo).
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_spesa_turistica"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00028A_000382/1.3.csv"
+        filename: "istac_spesa_turistica.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_spesa_turistica.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - territorio
+    - territorio_code
+    - paese
+    - paese_code
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, paese_code, medida_code]
+    not_null: [periodo_code, year, paese_code, medida_code, valor]
+    min_rows: 90
+
+mart:
+  tables:
+    - name: "mart_spesa_paesi"
+      sql: "sql/mart_spesa_paesi.sql"
+  required_tables:
+    - "mart_spesa_paesi"
+  validate:
+    table_rules:
+      mart_spesa_paesi:
+        required_columns: [year, paese, paese_code, spesa]
+        primary_key: [year, paese_code]
+        not_null: [year, paese_code, spesa]
+        min_rows: 90
+
+validation:
+  fail_on_error: true

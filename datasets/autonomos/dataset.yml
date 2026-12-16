@@ -1,0 +1,81 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "autonomos"
+  source_id: "istac"
+  tags: [economia, autonomos, empleo, istac, las-palmas]
+  category: economia
+  description: "Trabajadores autonomos en Las Palmas de Gran Canaria, combinando afiliaciones y poblacion ocupada registrada (ISTAC)."
+  years: [2026]
+  time_coverage:
+    start_year: 2010
+    end_year: 2026
+
+# Dos fuentes complementarias:
+# - E58015B_000054: afiliaciones por situacion de empleo (mensual, 2010-2025)
+# - C00069A_000005: poblacion ocupada registrada (trimestral, 2011-2026)
+# El clean.sql normaliza ambas a una serie unica y conserva `fuente`.
+# Corte por ano: E58015B hasta 2025 (12 meses completos); C00069A desde 2026.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_autonomos_afiliaciones"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58015B_000054/1.76.csv"
+        filename: "istac_autonomos_afiliaciones.csv"
+      primary: true
+    - name: "istac_autonomos_ocupados"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00069A_000005/1.14.csv"
+        filename: "istac_autonomos_ocupados.csv"
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "all"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - quarter
+    - valor
+    - fuente
+    - tipo
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, tipo]
+    not_null: [periodo_code, year, valor, fuente]
+    min_rows: 110
+
+mart:
+  tables:
+    - name: "mart_autonomos_trend"
+      sql: "sql/mart_autonomos_trend.sql"
+  required_tables:
+    - "mart_autonomos_trend"
+  validate:
+    table_rules:
+      mart_autonomos_trend:
+        required_columns: [year, autonomos, observaciones]
+        primary_key: [year]
+        not_null: [year, autonomos]
+        min_rows: 16
+
+validation:
+  fail_on_error: true

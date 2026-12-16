@@ -21,12 +21,31 @@ Gracias por tu interés en **laspalmas-intelligence**. Este es un proyecto OSINT
    - Sin columnas duplicadas ni SELECT *
 3. Verifica que funciona con `make queries`.
 
-### Añadir un dataset
+### Añadir un dataset (estandar DataCivicLab)
+
+1. Crea `datasets/<slug>/dataset.yml` con `raw.sources`, `clean` y `mart`.
+2. Escribe `sql/clean.sql` (solo desde `raw_input`) y `sql/mart_*.sql`
+   (solo desde `clean_input`).
+3. Verifica la pipeline:
+
+   ```bash
+   make run/<slug>
+   make check/<slug>
+   make publish
+   make test
+   ```
+
+4. Documenta la fuente y sus quirks en `datasets/<slug>/README.md` y `notes.md`.
+5. Actualiza `meta/catalog.json` y la tabla de datasets del README.
+
+### Añadir un dataset legacy (solo fuentes no soportadas)
+
+Solo para fuentes que el toolkit no cubre (spatial, GTFS, scripts custom):
+
 1. Crea el script de ingest en `ingest/` (ver ejemplos existentes).
 2. Los datos limpios van en `parquet/<dominio>/`.
-3. Actualiza `meta/catalog.json` con el nuevo dataset.
-4. Añade la query(ies) de análisis en `sql/`.
-5. Verifica con `make queries && make status`.
+3. Actualiza `meta/catalog.json` y añade la query en `sql/`.
+4. Verifica con `make queries && make status`.
 
 ### Modificar el pipeline
 - Los scripts en `ingest/` son ETL independientes para cada fuente.
@@ -48,8 +67,10 @@ Gracias por tu interés en **laspalmas-intelligence**. Este es un proyecto OSINT
 ```bash
 make venv          # crear .venv e instalar dependencias
 make refresh       # descargar datos (requiere internet)
-make queries       # validar queries (35, 0 errores esperados)
-make status        # resumen de datasets
+make run-all       # pipeline toolkit de los datasets migrados
+make test          # contract tests
+make queries       # validar queries legacy (46, 0 errores esperados)
+make status        # resumen de datasets legacy
 ```
 
 ## Licencia

@@ -1,0 +1,69 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "autonomos_sectores"
+  source_id: "istac"
+  tags: [economia, autonomos, sectores, istac, las-palmas]
+  category: economia
+  description: "Trabajadores autonomos por sector economico en Las Palmas de Gran Canaria (ISTAC E58015B_000054)."
+  years: [2026]
+  time_coverage:
+    start_year: 2010
+    end_year: 2025
+
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_autonomos_sectores"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58015B_000054/1.76.csv"
+        filename: "istac_autonomos_sectores.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_autonomos_sectores.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - sector
+    - sector_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, sector_code]
+    not_null: [periodo_code, year, sector_code]
+    min_rows: 2300
+
+mart:
+  tables:
+    - name: "mart_autonomos_sectores"
+      sql: "sql/mart_autonomos_sectores.sql"
+  required_tables:
+    - "mart_autonomos_sectores"
+  validate:
+    table_rules:
+      mart_autonomos_sectores:
+        required_columns: [year, sector_code, sector, media_anual, pct_sobre_total]
+        primary_key: [year, sector_code]
+        not_null: [year, sector_code, media_anual]
+        min_rows: 300
+
+validation:
+  fail_on_error: true

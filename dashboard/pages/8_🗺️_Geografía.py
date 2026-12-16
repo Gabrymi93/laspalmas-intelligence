@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.queries import (
     distritos_resumen, callejero_stats, query as dq,
 )
+from utils.sources import legacy_source
 
 st.set_page_config(page_title="Geografía — LPGC", page_icon="🗺️", layout="wide")
 st.title("🗺️ Geografía")
@@ -19,8 +20,8 @@ st.title("🗺️ Geografía")
 # ── Datos base ──────────────────────────────────────────────────────────
 df_dist = distritos_resumen()
 n_distritos = len(df_dist)
-n_barrios = int(dq("""SELECT count(*) as v FROM read_parquet('parquet/geografia/barrios_lpgc.parquet')""")["v"].iloc[0])
-n_secciones = int(dq("""SELECT count(*) as v FROM read_parquet('parquet/poblacion/poblacion_secciones.parquet')""")["v"].iloc[0])
+n_barrios = int(dq(f"""SELECT count(*) as v FROM {legacy_source('geografia/barrios_lpgc.parquet')}""")["v"].iloc[0])
+n_secciones = int(dq(f"""SELECT count(*) as v FROM {legacy_source('poblacion/poblacion_secciones.parquet')}""")["v"].iloc[0])
 df_calle = callejero_stats()
 n_calles = int(df_calle["vie"].sum())
 
@@ -36,9 +37,9 @@ st.divider()
 # ── Mapa distritos (choropleth via GeoJSON) ─────────────────────────────
 st.subheader("🏙️ Mapa de distritos — Tasa de paro")
 
-df_geo = dq("""SELECT label, tpar_t, pact_t, tsal_t,
+df_geo = dq(f"""SELECT label, tpar_t, pact_t, tsal_t,
     ST_AsGeoJSON(geometry) as geojson
-    FROM read_parquet('parquet/geografia/distritos_lpgc.parquet')""")
+    FROM {legacy_source('geografia/distritos_lpgc.parquet')}""")
 
 def get_color(tpar):
     if tpar > 24: return "#ef4444"

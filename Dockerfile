@@ -17,6 +17,7 @@ RUN python -c "import duckdb; c=duckdb.connect(); c.execute('INSTALL spatial')"
 # App code
 COPY dashboard/ ./dashboard/
 COPY parquet/ ./parquet/
+COPY artifacts/ ./artifacts/
 COPY sql/ ./sql/
 COPY meta/ ./meta/
 

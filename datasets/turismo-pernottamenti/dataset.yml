@@ -1,0 +1,83 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "pernottamenti_gran_canaria"
+  source_id: "istac"
+  tags: [turismo, pernottamenti, istac, gran-canaria]
+  category: turismo
+  description: "Pernoctaciones mensuales en Gran Canaria (ISTAC C00065A_000063)."
+  years: [2026]
+  time_coverage:
+    start_year: 2010
+    end_year: 2026
+
+# Fuente: ISTAC, encuesta de alojamiento turistico.
+# Se filtra la medida PERNOCTACIONES y la isla de Gran Canaria.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_pernottamenti"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000063/1.16.csv"
+        filename: "istac_pernottamenti.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_pernottamenti.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - territorio
+    - territorio_code
+    - tipo_code
+    - nazionalita_code
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, tipo_code, nazionalita_code, medida_code]
+    not_null: [periodo_code, year, month, medida_code]
+    min_rows: 190
+
+mart:
+  tables:
+    - name: "mart_pernottamenti_mensile"
+      sql: "sql/mart_pernottamenti_mensile.sql"
+    - name: "mart_pernottamenti_annuale"
+      sql: "sql/mart_pernottamenti_annuale.sql"
+  required_tables:
+    - "mart_pernottamenti_mensile"
+    - "mart_pernottamenti_annuale"
+  validate:
+    table_rules:
+      mart_pernottamenti_mensile:
+        required_columns: [year, month, pernottamenti]
+        primary_key: [year, month]
+        not_null: [year, month, pernottamenti]
+        min_rows: 190
+      mart_pernottamenti_annuale:
+        required_columns: [year, pernottamenti]
+        primary_key: [year]
+        not_null: [year, pernottamenti]
+        min_rows: 15
+
+validation:
+  fail_on_error: true

@@ -6,6 +6,7 @@ sql_dir = "sql"
 
 con = duckdb.connect()
 con.execute("INSTALL spatial; LOAD spatial;")
+con.execute("SET geometry_always_xy = true;")
 
 errors = 0
 for fn in sorted(os.listdir(sql_dir)):

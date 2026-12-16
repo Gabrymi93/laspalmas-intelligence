@@ -1,0 +1,83 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "paro_sexo_edad"
+  source_id: "istac"
+  tags: [empleo, paro, istac, las-palmas]
+  category: empleo
+  description: "Paro registrado por sexo y grupo de edad en Las Palmas de Gran Canaria (ISTAC E59021A_000008)."
+  years: [2026]
+  time_coverage:
+    start_year: 2008
+    end_year: 2026
+
+# Fuente: ISTAC, paro registrado por sexo y grupo de edad (mensual).
+# La version del recurso (1.64) forma parte del contrato de la URL.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_paro_sexo_edad"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000008/1.64.csv"
+        filename: "istac_paro_sexo_edad.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_paro_sexo_edad.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo_label
+    - year
+    - month
+    - territorio
+    - territorio_code
+    - sexo
+    - sexo_code
+    - edad
+    - edad_code
+    - paro
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, sexo_code, edad_code]
+    not_null: [periodo_code, year, month, sexo_code, edad_code, paro]
+    min_rows: 7000
+
+mart:
+  tables:
+    - name: "mart_paro_trend"
+      sql: "sql/mart_paro_trend.sql"
+    - name: "mart_paro_edad"
+      sql: "sql/mart_paro_edad.sql"
+  required_tables:
+    - "mart_paro_trend"
+    - "mart_paro_edad"
+  validate:
+    table_rules:
+      mart_paro_trend:
+        required_columns: [periodo_code, year, month, total, hombres, mujeres]
+        primary_key: [periodo_code]
+        not_null: [periodo_code, total]
+        min_rows: 200
+      mart_paro_edad:
+        required_columns: [year, edad_code, edad, paro_medio]
+        primary_key: [year, edad_code]
+        not_null: [year, edad_code, paro_medio]
+        min_rows: 150
+
+validation:
+  fail_on_error: true

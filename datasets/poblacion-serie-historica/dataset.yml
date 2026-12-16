@@ -1,0 +1,78 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "poblacion_serie_historica"
+  source_id: "istac"
+  tags: [poblacion, demografia, istac, las-palmas]
+  category: poblacion
+  description: "Serie historica de poblacion de Las Palmas de Gran Canaria (ISTAC C00025A_000002)."
+  years: [2026]
+  time_coverage:
+    start_year: 1986
+    end_year: 2026
+
+# Fuente: ISTAC, recurso CSV del cubo C00025A_000002.
+# La version del recurso (1.5) forma parte del contrato de la URL: si ISTAC
+# publica una version nueva, hay que actualizarla aqui y registrar el cambio.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_poblacion_municipios"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.5.csv"
+        filename: "istac_poblacion_municipios.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_poblacion_municipios.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - year
+    - measure_code
+    - measure
+    - value
+    - territorio
+    - territorio_code
+    - estado_observacion
+    - estado_observacion_code
+  validate:
+    primary_key: [year, measure_code]
+    not_null: [year, measure_code, territorio_code]
+    min_rows: 100
+
+mart:
+  tables:
+    - name: "mart_poblacion_trend"
+      sql: "sql/mart_poblacion_trend.sql"
+    - name: "mart_poblacion_serie"
+      sql: "sql/mart_poblacion_serie.sql"
+  required_tables:
+    - "mart_poblacion_trend"
+    - "mart_poblacion_serie"
+  validate:
+    table_rules:
+      mart_poblacion_trend:
+        required_columns: [year, poblacion, variacion_anual, tasa_variacion_anual]
+        primary_key: [year]
+        not_null: [year]
+        min_rows: 30
+      mart_poblacion_serie:
+        required_columns: [year, measure_code, measure, value]
+        primary_key: [year, measure_code]
+        not_null: [year, measure_code]
+        min_rows: 100
+
+validation:
+  fail_on_error: true

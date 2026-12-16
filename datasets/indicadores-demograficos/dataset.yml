@@ -1,0 +1,118 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "indicadores_demograficos"
+  source_id: "istac"
+  tags: [poblacion, demografia, istac, las-palmas]
+  category: poblacion
+  description: "Indicadores demograficos municipales de Las Palmas de Gran Canaria (ISTAC)."
+  years: [2022]
+  time_coverage:
+    start_year: 2008
+    end_year: 2022
+
+# Fuente: ISTAC, indicadores demograficos para municipios de Canarias.
+# El CSV contiene todos los municipios; el filtro a 35016 se hace en CLEAN.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_indicadores_demograficos"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/catalogos/estadisticas/dataset/d2fd1aef-2228-4072-917c-f511eeeadc80/resource/343a77f8-c987-43a1-b717-47248720358b/download/2008-2022_indicadores_demograficos_municipios_pmh.csv"
+        filename: "indicadores_demograficos_municipios.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "indicadores_demograficos_municipios.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - year
+    - date
+    - granularidad
+    - geocode
+    - gcd_isla
+    - gcd_gcomarca
+    - gcd_comarca
+    - poblacion
+    - poblacion_edad_media
+    - poblacion_hombres
+    - poblacion_mujeres
+    - poblacion_indice_feminidad
+    - poblacion_nacional
+    - poblacion_extranjera
+    - poblacion_extranjera_pc
+    - poblacion_00a14
+    - poblacion_15a64
+    - poblacion_65mas
+    - poblacion_65a74
+    - poblacion_75a84
+    - poblacion_85mas
+    - poblacion_00a14_pc
+    - poblacion_15a64_pc
+    - poblacion_65mas_pc
+    - poblacion_indice_dependencia
+    - poblacion_indice_dependencia_mayores
+    - poblacion_indice_dependencia_menores
+    - poblacion_indice_vejez
+    - poblacion_indice_juventud
+    - poblacion_indice_sobreenvejecimiento
+    - poblacion_indice_ancianidad
+    - superficie
+    - poblacion_ds
+    - poblacion_extranjera_ds
+    - poblacion_00a02
+    - poblacion_03a05
+    - poblacion_06a11
+    - poblacion_12a15
+    - poblacion_16a17
+    - poblacion_00a17
+    - poblacion_nacida_canarias
+    - poblacion_nacida_es_xcanarias
+    - poblacion_nacida_extranjero
+    - poblacion_nacida_canarias_pc
+    - poblacion_nacida_es_xcanarias_pc
+    - poblacion_nacida_extranjero_pc
+  validate:
+    primary_key: [geocode, year]
+    not_null: [year, geocode, poblacion]
+    min_rows: 15
+
+mart:
+  tables:
+    - name: "mart_indicadores_trend"
+      sql: "sql/mart_indicadores_trend.sql"
+  required_tables:
+    - "mart_indicadores_trend"
+  validate:
+    table_rules:
+      mart_indicadores_trend:
+        required_columns:
+          - year
+          - poblacion
+          - poblacion_edad_media
+          - poblacion_hombres
+          - poblacion_mujeres
+          - poblacion_extranjera
+          - poblacion_00a14
+          - poblacion_15a64
+          - poblacion_65mas
+          - poblacion_indice_dependencia
+          - poblacion_indice_vejez
+        primary_key: [year]
+        not_null: [year, poblacion]
+        min_rows: 15
+
+validation:
+  fail_on_error: true

@@ -1,0 +1,55 @@
+-- clean.sql — indicadores demograficos municipales (ISTAC)
+-- Se conserva solo el municipio 35016 (Las Palmas de Gran Canaria).
+-- La tabla es ancha: una fila por municipio y ano. No se agrega nada aqui.
+
+SELECT
+    cast_int(geocode) AS geocode,
+    CAST(date AS DATE) AS date,
+    year(CAST(date AS DATE)) AS year,
+    normalize_string(granularidad) AS granularidad,
+    normalize_string(gcd_isla) AS gcd_isla,
+    normalize_string(gcd_gcomarca) AS gcd_gcomarca,
+    normalize_string(gcd_comarca) AS gcd_comarca,
+    cast_bigint(poblacion) AS poblacion,
+    cast_double(poblacion_edad_media) AS poblacion_edad_media,
+    cast_bigint(poblacion_hombres) AS poblacion_hombres,
+    cast_bigint(poblacion_mujeres) AS poblacion_mujeres,
+    cast_double(poblacion_indice_feminidad) AS poblacion_indice_feminidad,
+    cast_bigint(poblacion_nacional) AS poblacion_nacional,
+    cast_bigint(poblacion_extranjera) AS poblacion_extranjera,
+    cast_double(poblacion_extranjera_pc) AS poblacion_extranjera_pc,
+    cast_bigint(poblacion_00a14) AS poblacion_00a14,
+    cast_bigint(poblacion_15a64) AS poblacion_15a64,
+    cast_bigint(poblacion_65mas) AS poblacion_65mas,
+    cast_bigint(poblacion_65a74) AS poblacion_65a74,
+    cast_bigint(poblacion_75a84) AS poblacion_75a84,
+    cast_bigint(poblacion_85mas) AS poblacion_85mas,
+    cast_double(poblacion_00a14_pc) AS poblacion_00a14_pc,
+    cast_double(poblacion_15a64_pc) AS poblacion_15a64_pc,
+    cast_double(poblacion_65mas_pc) AS poblacion_65mas_pc,
+    cast_double(poblacion_indice_dependencia) AS poblacion_indice_dependencia,
+    cast_double(poblacion_indice_dependencia_mayores) AS poblacion_indice_dependencia_mayores,
+    cast_double(poblacion_indice_dependencia_menores) AS poblacion_indice_dependencia_menores,
+    cast_double(poblacion_indice_vejez) AS poblacion_indice_vejez,
+    cast_double(poblacion_indice_juventud) AS poblacion_indice_juventud,
+    cast_double(poblacion_indice_sobreenvejecimiento) AS poblacion_indice_sobreenvejecimiento,
+    cast_double(poblacion_indice_ancianidad) AS poblacion_indice_ancianidad,
+    cast_double(superficie) AS superficie,
+    cast_double(poblacion_ds) AS poblacion_ds,
+    cast_double(poblacion_extranjera_ds) AS poblacion_extranjera_ds,
+    cast_bigint(poblacion_00a02) AS poblacion_00a02,
+    cast_bigint(poblacion_03a05) AS poblacion_03a05,
+    cast_bigint(poblacion_06a11) AS poblacion_06a11,
+    cast_bigint(poblacion_12a15) AS poblacion_12a15,
+    cast_bigint(poblacion_16a17) AS poblacion_16a17,
+    cast_bigint(poblacion_00a17) AS poblacion_00a17,
+    cast_bigint(poblacion_nacida_canarias) AS poblacion_nacida_canarias,
+    cast_bigint(poblacion_nacida_es_xcanarias) AS poblacion_nacida_es_xcanarias,
+    cast_bigint(poblacion_nacida_extranjero) AS poblacion_nacida_extranjero,
+    cast_double(poblacion_nacida_canarias_pc) AS poblacion_nacida_canarias_pc,
+    cast_double(poblacion_nacida_es_xcanarias_pc) AS poblacion_nacida_es_xcanarias_pc,
+    cast_double(poblacion_nacida_extranjero_pc) AS poblacion_nacida_extranjero_pc
+FROM raw_input
+WHERE
+    cast_int(geocode) = 35016
+    AND year(CAST(date AS DATE)) IS NOT NULL

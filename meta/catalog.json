@@ -3,8 +3,8 @@
   "municipio": "Las Palmas de Gran Canaria",
   "codigo_ine": "35016",
   "nuts3": "ES704",
-  "ultima_actualizacion": "2026-08-31",
-  "total_datasets": 30,
+  "ultima_actualizacion": "2026-12-16",
+  "total_datasets": 28,
   "total_queries": 46,
   "total_ingest_scripts": 15,
   "catalogos_api": {
@@ -64,18 +64,22 @@
       "source": "istac",
       "id": "ISTAC/C00025A_000002",
       "title": "Población según padrones. Municipios por islas de Canarias y años",
-      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.4.csv",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00025A_000002/1.5.csv",
       "granularity": "municipio",
       "years": "1986-2026",
       "measures": [
         "POBLACION",
-        "POBLACION_HOMBRES",
-        "POBLACION_MUJERES",
-        "POBLACION_NACIONAL",
-        "POBLACION_EXTRANJERA",
-        "POBLACION_VA"
+        "POBLACION_VA",
+        "POBLACION_TVA"
       ],
-      "updated": "2026-07-15"
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "poblacion-serie-historica",
+      "artifacts": [
+        "artifacts/clean/poblacion-serie-historica/2026/poblacion_serie_historica_2026_clean.parquet",
+        "artifacts/mart/poblacion-serie-historica/2026/mart_poblacion_trend.parquet",
+        "artifacts/mart/poblacion-serie-historica/2026/mart_poblacion_serie.parquet"
+      ]
     },
     "indicatori_demografici": {
       "source": "istac",
@@ -95,7 +99,13 @@
         "poblacion_nacida_canarias",
         "poblacion_nacida_extranjero"
       ],
-      "updated": "2023-03-16"
+      "updated": "2023-03-16",
+      "migrated": true,
+      "dataset_slug": "indicadores-demograficos",
+      "artifacts": [
+        "artifacts/clean/indicadores-demograficos/2022/indicadores_demograficos_2022_clean.parquet",
+        "artifacts/mart/indicadores-demograficos/2022/mart_indicadores_trend.parquet"
+      ]
     },
     "guaguas_gtfs": {
       "source": "comune",
@@ -136,6 +146,24 @@
       "updated": "2026-06-10",
       "note": "Serie trimestrale. 40+ dataset sul portale CKAN."
     },
+    "turismo_ocupacion_hotel": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000001",
+      "title": "Tasa de ocupacion por habitacion en establecimientos hoteleros",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.73.csv",
+      "granularity": "municipio x periodo x categoria",
+      "years": "2009-2026",
+      "measures": [
+        "tasa_ocupacion_habitacion"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "turismo-ocupacion-hotel",
+      "artifacts": [
+        "artifacts/clean/turismo-ocupacion-hotel/2026/ocupacion_hotel_2026_clean.parquet",
+        "artifacts/mart/turismo-ocupacion-hotel/2026/mart_ocupacion_hotel.parquet"
+      ]
+    },
     "occupazione": {
       "source": "istac",
       "title": "Población activa/parada/ocupada registrada. Municipios. 2024",
@@ -143,6 +171,78 @@
       "years": "2024",
       "updated": "2026-06-10",
       "note": "Dati 2024 aggiornati. Formato mappe + cubi."
+    },
+    "paro_sexo_edad": {
+      "source": "istac",
+      "id": "ISTAC/E59021A_000008",
+      "title": "Paro registrado por sexo y grupo de edad. Municipios. Mensual",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E59021A_000008/1.64.csv",
+      "granularity": "municipio x mes x sexo x edad",
+      "years": "2008-2026",
+      "measures": [
+        "paro"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "paro-sexo-edad",
+      "artifacts": [
+        "artifacts/clean/paro-sexo-edad/2026/paro_sexo_edad_2026_clean.parquet",
+        "artifacts/mart/paro-sexo-edad/2026/mart_paro_trend.parquet",
+        "artifacts/mart/paro-sexo-edad/2026/mart_paro_edad.parquet"
+      ]
+    },
+    "empresas_estrato": {
+      "source": "istac",
+      "id": "ISTAC/E58028A_000005",
+      "title": "Empresas inscritas en la Seguridad Social por intervalo de asalariados",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.67.csv",
+      "granularity": "municipio x periodo x estrato",
+      "years": "2012-2026",
+      "measures": [
+        "empresas"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "empresas-estrato",
+      "artifacts": [
+        "artifacts/clean/empresas-estrato/2026/empresas_estrato_2026_clean.parquet",
+        "artifacts/mart/empresas-estrato/2026/mart_empresas_total.parquet",
+        "artifacts/mart/empresas-estrato/2026/mart_empresas_estrato.parquet"
+      ]
+    },
+    "autonomos": {
+      "source": "istac",
+      "id": "ISTAC/E58015B_000054 + ISTAC/C00069A_000005",
+      "title": "Trabajadores autonomos (afiliaciones + poblacion ocupada registrada)",
+      "granularity": "municipio x periodo",
+      "years": "2010-2026",
+      "measures": [
+        "autonomos"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "autonomos",
+      "artifacts": [
+        "artifacts/clean/autonomos/2026/autonomos_2026_clean.parquet",
+        "artifacts/mart/autonomos/2026/mart_autonomos_trend.parquet"
+      ]
+    },
+    "autonomos_sectores": {
+      "source": "istac",
+      "id": "ISTAC/E58015B_000054",
+      "title": "Trabajadores autonomos por sector economico",
+      "granularity": "municipio x periodo x sector",
+      "years": "2010-2025",
+      "measures": [
+        "autonomos"
+      ],
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "autonomos-sectores",
+      "artifacts": [
+        "artifacts/clean/autonomos-sectores/2026/autonomos_sectores_2026_clean.parquet",
+        "artifacts/mart/autonomos-sectores/2026/mart_autonomos_sectores.parquet"
+      ]
     },
     "urbanistica_piani": {
       "source": "sitcan",
@@ -157,7 +257,7 @@
       "id": "ISTAC/E30325A_000002",
       "title": "Distribución de la renta bruta media por persona según fuente de ingresos. Municipios",
       "granularity": "municipio",
-      "years": "2015-2023",
+      "years": "2015-2024",
       "measures": [
         "SUELDOS_SALARIOS",
         "PENSIONES",
@@ -166,11 +266,17 @@
         "OTRAS_PRESTACIONES"
       ],
       "note": "Porcentaje de composición de la renta por fuente",
-      "updated": "2026-07-15"
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "renta-municipio",
+      "artifacts": [
+        "artifacts/clean/renta-municipio/2024/renta_municipio_2024_clean.parquet",
+        "artifacts/mart/renta-municipio/2024/mart_renta_municipio.parquet"
+      ]
     },
     "renta_secciones": {
       "source": "istac",
-      "id": "ISTAC/E30325A_000045",
+      "id": "ISTAC/E30325A_000014..000055",
       "title": "Distribución de la renta bruta media por persona según fuente de ingresos. Secciones censales",
       "granularity": "seccion censal",
       "years": "2015-2023",
@@ -182,7 +288,13 @@
         "OTRAS_PRESTACIONES"
       ],
       "note": "281 secciones en LPGC, 5 distritos. Mismas medidas que municipio",
-      "updated": "2026-07-15"
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "renta-secciones",
+      "artifacts": [
+        "artifacts/clean/renta-secciones/2023/renta_secciones_2023_clean.parquet",
+        "artifacts/mart/renta-secciones/2023/mart_renta_secciones.parquet"
+      ]
     },
     "geografia_distritos": {
       "source": "istac",
@@ -275,8 +387,15 @@
         "DESTINO",
         "COLISION"
       ],
-      "note": "76.178 accidentes, 45.488 heridos, 148.650 vehículos. Vinculados por DILIG",
-      "updated": "2016"
+      "note": "76.178 accidentes, 45.465 heridos, 148.644 vehículos. Vinculados por DILIG",
+      "updated": "2026-10-19",
+      "migrated": true,
+      "dataset_slug": "atestados-accidentes",
+      "artifacts": [
+        "artifacts/clean/atestados-accidentes/2016/atestados_accidentes_2016_clean.parquet",
+        "artifacts/mart/atestados-accidentes/2016/mart_atestados_anual.parquet",
+        "artifacts/mart/atestados-accidentes/2016/mart_atestados_hora.parquet"
+      ]
     },
     "calidad_aire_gemelo": {
       "source": "comune",
@@ -343,6 +462,68 @@
       ],
       "note": "540 registros (90 meses x 6 medidas). LPGC 35016.",
       "updated": "2026-08-31"
+    },
+    "turismo_pernottamenti": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000063",
+      "title": "Pernoctaciones mensuales en Gran Canaria",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000063/1.16.csv",
+      "granularity": "isla x mes",
+      "years": "2010-2026",
+      "measures": [
+        "pernottamenti"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "turismo-pernottamenti",
+      "artifacts": [
+        "artifacts/clean/turismo-pernottamenti/2026/pernottamenti_gran_canaria_2026_clean.parquet",
+        "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_mensile.parquet",
+        "artifacts/mart/turismo-pernottamenti/2026/mart_pernottamenti_annuale.parquet"
+      ]
+    },
+    "turismo_spesa_paesi": {
+      "source": "istac",
+      "id": "ISTAC/C00028A_000382",
+      "title": "Gasto turistico en Canarias por pais de residencia",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00028A_000382/1.3.csv",
+      "granularity": "Canarias x ano x pais",
+      "years": "2010-2017",
+      "measures": [
+        "spesa"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "turismo-spesa-paesi",
+      "artifacts": [
+        "artifacts/clean/turismo-spesa-paesi/2017/spesa_turistica_paesi_2017_clean.parquet",
+        "artifacts/mart/turismo-spesa-paesi/2017/mart_spesa_paesi.parquet"
+      ],
+      "note": "Gasto en euros (fuente 1.3 en miles de euros, normalizado x1000 en CLEAN)"
+    },
+    "turismo_vivienda_vacacional": {
+      "source": "istac",
+      "id": "ISTAC/C00065A_000061",
+      "title": "Viviendas vacacionales en Las Palmas de Gran Canaria",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000061/1.32.tsv",
+      "granularity": "municipio x mes x medida",
+      "years": "2019-2026",
+      "measures": [
+        "viviendas_disponibles",
+        "viviendas_reservadas",
+        "plazas",
+        "ingresos",
+        "estancia_media",
+        "tasa_reserva"
+      ],
+      "updated": "2026-12-16",
+      "migrated": true,
+      "dataset_slug": "turismo-vivienda-vacacional",
+      "artifacts": [
+        "artifacts/clean/turismo-vivienda-vacacional/2026/vivienda_vacacional_2026_clean.parquet",
+        "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_mensile.parquet",
+        "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_estacional.parquet"
+      ]
     }
   }
 }

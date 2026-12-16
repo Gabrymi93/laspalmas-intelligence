@@ -18,10 +18,17 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
+        run: |
+          make venv
+          make dev
 
-      - name: Validar queries (sin refresh)
+      - name: Tests y artefactos
+        run: |
+          make test
+          make verify-artifacts
+
+      - name: Validar queries legacy (sin refresh)
         run: make queries
 
-      - name: Resumen datasets
+      - name: Resumen datasets legacy
         run: make status

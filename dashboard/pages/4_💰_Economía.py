@@ -95,7 +95,7 @@ fig4.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=350,
 st.plotly_chart(fig4, width="stretch")
 
 # ── Top 15 sectores autónomos ───────────────────────────────────────────
-st.subheader("🏭 Principales sectores de autónomos")
+st.subheader("🏭 Principales sectores de autónomos (último año)")
 
 asect = autonomos_sectores()
 # Acortar nombres largos
@@ -113,5 +113,6 @@ st.plotly_chart(fig5, width="stretch")
 st.info("""
 💡 **Insight clave**: Las microempresas (1-9 asalariados) dominan con el **80%** del total.
 La demanda potencial de coworking ha crecido un **86.8 por cada 1.000 habitantes** en 2024.
-El sector comercio lidera los autónomos (5.093), seguido de actividades profesionales (2.912).
+El comercio lidera los autónomos del último año disponible, seguido de actividades
+profesionales, sanitarias y construcción.
 """)

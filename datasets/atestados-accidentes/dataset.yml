@@ -1,0 +1,202 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "atestados_accidentes"
+  source_id: "laspalmasgc"
+  tags: [movilidad, accidentes, atestados, las-palmas]
+  category: movilidad
+  description: "Atestados de accidentes de trafico de la Policia Local de Las Palmas de Gran Canaria (1998-2016)."
+  years: [2016]
+  time_coverage:
+    start_year: 1998
+    end_year: 2016
+
+# Fuente: portal de datos abiertos del Ayuntamiento de Las Palmas de GC.
+# Un CSV por ano; `year` se inyecta desde el nombre de la fuente.
+# Encoding UTF-8 (el pipeline legacy usaba latin1 y corrompia los acentos).
+# `columns` fija el esquema posicional: 2014+ tiene espacios en el header.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "atestados_acc_1998"
+      type: "http_file"
+      inject_column: {year: "1998"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_1998.csv"
+        filename: "DB_ACC_1998.csv"
+      primary: true
+    - name: "atestados_acc_1999"
+      type: "http_file"
+      inject_column: {year: "1999"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_1999.csv"
+        filename: "DB_ACC_1999.csv"
+    - name: "atestados_acc_2000"
+      type: "http_file"
+      inject_column: {year: "2000"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2000.csv"
+        filename: "DB_ACC_2000.csv"
+    - name: "atestados_acc_2001"
+      type: "http_file"
+      inject_column: {year: "2001"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2001.csv"
+        filename: "DB_ACC_2001.csv"
+    - name: "atestados_acc_2002"
+      type: "http_file"
+      inject_column: {year: "2002"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2002.csv"
+        filename: "DB_ACC_2002.csv"
+    - name: "atestados_acc_2003"
+      type: "http_file"
+      inject_column: {year: "2003"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2003.csv"
+        filename: "DB_ACC_2003.csv"
+    - name: "atestados_acc_2004"
+      type: "http_file"
+      inject_column: {year: "2004"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2004.csv"
+        filename: "DB_ACC_2004.csv"
+    - name: "atestados_acc_2005"
+      type: "http_file"
+      inject_column: {year: "2005"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2005.csv"
+        filename: "DB_ACC_2005.csv"
+    - name: "atestados_acc_2006"
+      type: "http_file"
+      inject_column: {year: "2006"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2006.csv"
+        filename: "DB_ACC_2006.csv"
+    - name: "atestados_acc_2007"
+      type: "http_file"
+      inject_column: {year: "2007"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2007.csv"
+        filename: "DB_ACC_2007.csv"
+    - name: "atestados_acc_2008"
+      type: "http_file"
+      inject_column: {year: "2008"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2008.csv"
+        filename: "DB_ACC_2008.csv"
+    - name: "atestados_acc_2009"
+      type: "http_file"
+      inject_column: {year: "2009"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2009.csv"
+        filename: "DB_ACC_2009.csv"
+    - name: "atestados_acc_2010"
+      type: "http_file"
+      inject_column: {year: "2010"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2010.csv"
+        filename: "DB_ACC_2010.csv"
+    - name: "atestados_acc_2011"
+      type: "http_file"
+      inject_column: {year: "2011"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2011.csv"
+        filename: "DB_ACC_2011.csv"
+    - name: "atestados_acc_2012"
+      type: "http_file"
+      inject_column: {year: "2012"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2012.csv"
+        filename: "DB_ACC_2012.csv"
+    - name: "atestados_acc_2013"
+      type: "http_file"
+      inject_column: {year: "2013"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2013.csv"
+        filename: "DB_ACC_2013.csv"
+    - name: "atestados_acc_2014"
+      type: "http_file"
+      inject_column: {year: "2014"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2014.csv"
+        filename: "DB_ACC_2014.csv"
+    - name: "atestados_acc_2015"
+      type: "http_file"
+      inject_column: {year: "2015"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2015.csv"
+        filename: "DB_ACC_2015.csv"
+    - name: "atestados_acc_2016"
+      type: "http_file"
+      inject_column: {year: "2016"}
+      args:
+        url: "http://datosabiertos.laspalmasgc.es/repositorio/policia/atestados/DB_ACC_2016.csv"
+        filename: "DB_ACC_2016.csv"
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "all"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+    strict_mode: false
+    columns:
+      DILIG: BIGINT
+      LUGAR: VARCHAR
+      ALTURA_DE: VARCHAR
+      FECHA: VARCHAR
+      HORA: VARCHAR
+      VEHICULOS: DOUBLE
+      HERIDOS: DOUBLE
+      DESTINO: VARCHAR
+      COLISION: VARCHAR
+      INFR_COND: VARCHAR
+      INFR_PEAT: VARCHAR
+      DENUNCIAS: DOUBLE
+  required_columns:
+    - dilig
+    - lugar
+    - altura_de
+    - fecha
+    - hora
+    - vehiculos
+    - heridos
+    - destino
+    - colision
+    - infr_cond
+    - infr_peat
+    - denuncias
+    - year
+  validate:
+    primary_key: [dilig, year]
+    not_null: [year, dilig]
+    min_rows: 50000
+
+mart:
+  tables:
+    - name: "mart_atestados_anual"
+      sql: "sql/mart_atestados_anual.sql"
+    - name: "mart_atestados_hora"
+      sql: "sql/mart_atestados_hora.sql"
+  required_tables:
+    - "mart_atestados_anual"
+    - "mart_atestados_hora"
+  validate:
+    table_rules:
+      mart_atestados_anual:
+        required_columns: [year, accidentes, vehiculos, heridos, denuncias]
+        primary_key: [year]
+        not_null: [year, accidentes]
+        min_rows: 15
+      mart_atestados_hora:
+        required_columns: [franja, accidentes, media_heridos]
+        primary_key: [franja]
+        not_null: [franja, accidentes]
+        min_rows: 4
+
+validation:
+  fail_on_error: true

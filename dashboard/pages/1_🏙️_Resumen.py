@@ -28,7 +28,7 @@ st.divider()
 col_a, col_b = st.columns(2)
 
 with col_a:
-    st.subheader("📈 Tendencia de población (1990 → 2025)")
+    st.subheader("📈 Tendencia de población (1990 → 2026)")
     df_pop = poblacion_trend()
     fig = px.area(df_pop, x="year", y="poblacion",
                   labels={"year": "Año", "poblacion": "Habitantes"},

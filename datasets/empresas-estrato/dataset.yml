@@ -1,0 +1,84 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "empresas_estrato"
+  source_id: "istac"
+  tags: [economia, empresas, istac, las-palmas]
+  category: economia
+  description: "Empresas inscritas en la Seguridad Social por intervalo de asalariados en Las Palmas de Gran Canaria (ISTAC E58028A_000005)."
+  years: [2026]
+  time_coverage:
+    start_year: 2012
+    end_year: 2026
+
+# Fuente: ISTAC, empresas por estrato de asalariados.
+# Serie mixta: anual, trimestral y mensual segun el periodo.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_empresas_estrato"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E58028A_000005/2.67.csv"
+        filename: "istac_empresas_estrato.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_empresas_estrato.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - territorio
+    - territorio_code
+    - estrato
+    - estrato_code
+    - estrato_label
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - confidencialidad_observacion
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, estrato_code, medida_code]
+    not_null: [periodo_code, year, estrato_code, medida_code]
+    min_rows: 600
+
+mart:
+  tables:
+    - name: "mart_empresas_total"
+      sql: "sql/mart_empresas_total.sql"
+    - name: "mart_empresas_estrato"
+      sql: "sql/mart_empresas_estrato.sql"
+  required_tables:
+    - "mart_empresas_total"
+    - "mart_empresas_estrato"
+  validate:
+    table_rules:
+      mart_empresas_total:
+        required_columns: [year, total_empresas, observaciones]
+        primary_key: [year]
+        not_null: [year, total_empresas]
+        min_rows: 15
+      mart_empresas_estrato:
+        required_columns: [year, estrato_code, estrato_label, media_anual, pct_sobre_total]
+        primary_key: [year, estrato_code]
+        not_null: [year, estrato_code, media_anual]
+        min_rows: 60
+
+validation:
+  fail_on_error: true

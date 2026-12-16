@@ -1,0 +1,79 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "ocupacion_hotel"
+  source_id: "istac"
+  tags: [turismo, hoteles, ocupacion, istac, las-palmas]
+  category: turismo
+  description: "Tasa de ocupacion por habitacion en establecimientos hoteleros de Las Palmas de Gran Canaria (ISTAC C00065A_000001)."
+  years: [2026]
+  time_coverage:
+    start_year: 2009
+    end_year: 2026
+
+# Fuente: ISTAC, encuesta de alojamiento turistico.
+# Se conservan todas las categorias (incluidas las individuales) en CLEAN;
+# el MART anual permite filtrar las agregadas que usa el dashboard.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istac_ocupacion_hotel"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/C00065A_000001/1.73.csv"
+        filename: "istac_ocupacion_hotel.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "istac_ocupacion_hotel.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+    quote: '"'
+  required_columns:
+    - periodo_code
+    - periodo
+    - year
+    - month
+    - territorio
+    - territorio_code
+    - categoria
+    - categoria_code
+    - medida
+    - medida_code
+    - valor
+    - estado_observacion
+    - estado_observacion_code
+    - confidencialidad_observacion
+    - confidencialidad_observacion_code
+    - notas_observacion
+  validate:
+    primary_key: [periodo_code, categoria_code, medida_code]
+    not_null: [periodo_code, year, categoria_code, medida_code]
+    min_rows: 1400
+
+mart:
+  tables:
+    - name: "mart_ocupacion_hotel"
+      sql: "sql/mart_ocupacion_hotel.sql"
+  required_tables:
+    - "mart_ocupacion_hotel"
+  validate:
+    table_rules:
+      mart_ocupacion_hotel:
+        required_columns: [year, categoria, categoria_code, ocupacion_pct, observaciones]
+        primary_key: [year, categoria_code]
+        not_null: [year, categoria_code, ocupacion_pct]
+        min_rows: 40
+
+validation:
+  fail_on_error: true
