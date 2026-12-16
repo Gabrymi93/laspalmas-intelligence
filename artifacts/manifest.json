@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T11:29:24.877881+00:00",
-  "git_commit": "5e8d422",
-  "git_dirty": true,
+  "generated_at": "2026-12-16T12:47:17.834283+00:00",
+  "git_commit": "98c4584",
+  "git_dirty": false,
   "coverage": {
     "poblacion-serie-historica": {
       "name": "poblacion_serie_historica",
