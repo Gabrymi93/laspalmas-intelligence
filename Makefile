@@ -39,7 +39,11 @@ run/%: dev
 	$(TOOLKIT) run --config $(DATASETS)/$*/dataset.yml
 
 run-all: dev
-	$(TOOLKIT) run --config $(DATASETS)
+	@set -e; \
+	for cfg in $(DATASETS)/*/dataset.yml; do \
+		echo "==> $$cfg"; \
+		$(TOOLKIT) run --config "$$cfg"; \
+	done
 
 check/%: dev
 	$(TOOLKIT) inspect --config $(DATASETS)/$*/dataset.yml
@@ -58,7 +62,7 @@ LEGACY_REFRESH_TARGETS = employment urbanismo geografia poblacion_secciones \
                           gtfs sitycleta gtfs_stops callejero aire
 
 refresh-artifacts: dev
-	$(TOOLKIT) run --config $(DATASETS)
+	$(MAKE) run-all
 	$(PYTHON) bin/publish_artifacts.py
 	$(PYTHON) bin/verify_artifacts.py
 	$(PYTHON) -m pytest tests/ -q
