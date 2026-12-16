@@ -81,6 +81,9 @@ datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<s
 - `meta/coverage.json` define por dataset `scope`, `grain`, `frequency`,
   `latest_period` y `partial_years`; se publica dentro del manifest para que
   dashboard/analisis no traten anos parciales como completos.
+- La dashboard usa `dashboard/utils/sources.py`: va a `artifacts/` para los
+  datasets migrados y mantiene un fallback explicitamente declarado a
+  `parquet/` para los que siguen legacy.
 - `parquet/` sigue siendo el output legacy para dashboard y analisis no migrados.
 - Urbanismo, geografia, GTFS, callejero y calidad del aire quedan fuera de esta
   fase: el toolkit no soporta spatial y varias fuentes requieren script custom.
