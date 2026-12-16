@@ -30,6 +30,7 @@ def test_autonomos_values_match_legacy() -> None:
         WITH legacy AS (
             SELECT periodo_code, fuente, periodo, valor, year
             FROM read_parquet('{AUTONOMOS_LEGACY.as_posix()}')
+            WHERE NOT (fuente = 'C00069A' AND year = 2025)
         ),
         new AS (
             SELECT periodo_code, fuente, periodo, valor, year
@@ -54,6 +55,21 @@ def test_autonomos_values_match_legacy() -> None:
     ).fetchone()
     con.close()
     assert sum(checks) == 0
+
+
+@pytest.mark.skipif(not AUTONOMOS_NEW.exists(), reason="artifact no publicado")
+def test_autonomos_single_source_per_year() -> None:
+    con = duckdb.connect()
+    mixed = con.execute(
+        f"""
+        SELECT year, count(DISTINCT fuente)
+        FROM read_parquet('{AUTONOMOS_NEW.as_posix()}')
+        GROUP BY year
+        HAVING count(DISTINCT fuente) > 1
+        """
+    ).fetchall()
+    con.close()
+    assert mixed == []
 
 
 @pytest.mark.skipif(

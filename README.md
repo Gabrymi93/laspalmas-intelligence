@@ -23,7 +23,7 @@ El nucleo tabular se esta migrando al estandar DataCivicLab: `dataset.yml` +
 `sql/clean.sql` + `sql/mart_*.sql`, ejecutado por `toolkit`.
 
 ```bash
-pip install -e ".[pipeline,dev]"     # toolkit + tests (o toolkit en PATH)
+make dev                             # toolkit + tests desde pyproject
 make run/poblacion-serie-historica   # raw -> clean -> mart
 make publish                         # clean/mart -> artifacts/ + manifest
 make verify-artifacts                # integridad sha256 + filas

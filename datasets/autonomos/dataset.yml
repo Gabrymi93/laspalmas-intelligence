@@ -16,6 +16,7 @@ dataset:
 # - E58015B_000054: afiliaciones por situacion de empleo (mensual, 2010-2025)
 # - C00069A_000005: poblacion ocupada registrada (trimestral, 2011-2026)
 # El clean.sql normaliza ambas a una serie unica y conserva `fuente`.
+# Corte por ano: E58015B hasta 2025 (12 meses completos); C00069A desde 2026.
 raw:
   output_policy: overwrite
   sources:

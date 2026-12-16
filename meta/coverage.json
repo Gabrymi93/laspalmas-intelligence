@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "poblacion-serie-historica": {
+      "name": "poblacion_serie_historica",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio",
+      "frequency": "annual",
+      "latest_period": "2026",
+      "partial_years": []
+    },
+    "indicadores-demograficos": {
+      "name": "indicadores_demograficos",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio",
+      "frequency": "annual",
+      "latest_period": "2022",
+      "partial_years": []
+    },
+    "paro-sexo-edad": {
+      "name": "paro_sexo_edad",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "mes x sexo x grupo de edad",
+      "frequency": "monthly",
+      "latest_period": "2026-M11",
+      "partial_years": [2026]
+    },
+    "empresas-estrato": {
+      "name": "empresas_estrato",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x estrato de asalariados",
+      "frequency": "mixed",
+      "latest_period": "2026-M11",
+      "partial_years": [2026]
+    },
+    "autonomos": {
+      "name": "autonomos",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo",
+      "frequency": "mixed",
+      "latest_period": "2026-Q3",
+      "partial_years": [2026]
+    },
+    "autonomos-sectores": {
+      "name": "autonomos_sectores",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x sector",
+      "frequency": "mixed",
+      "latest_period": "2025-M12",
+      "partial_years": []
+    },
+    "renta-municipio": {
+      "name": "renta_municipio",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio x fuente de ingreso",
+      "frequency": "annual",
+      "latest_period": "2024",
+      "partial_years": []
+    },
+    "renta-secciones": {
+      "name": "renta_secciones",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal x fuente de ingreso",
+      "frequency": "annual",
+      "latest_period": "2023",
+      "partial_years": []
+    },
+    "turismo-ocupacion-hotel": {
+      "name": "ocupacion_hotel",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x categoria de alojamiento",
+      "frequency": "mixed",
+      "latest_period": "2026-M10",
+      "partial_years": [2026]
+    },
+    "turismo-pernottamenti": {
+      "name": "pernottamenti_gran_canaria",
+      "scope": "Gran Canaria",
+      "grain": "mes",
+      "frequency": "monthly",
+      "latest_period": "2026-M10",
+      "partial_years": [2026]
+    },
+    "turismo-spesa-paesi": {
+      "name": "spesa_turistica_paesi",
+      "scope": "Canarias",
+      "grain": "anio x pais de residencia",
+      "frequency": "annual",
+      "latest_period": "2017",
+      "partial_years": []
+    },
+    "turismo-vivienda-vacacional": {
+      "name": "vivienda_vacacional",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "mes x medida",
+      "frequency": "monthly",
+      "latest_period": "2026-M10",
+      "partial_years": [2026]
+    },
+    "atestados-accidentes": {
+      "name": "atestados_accidentes",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "evento (accidente)",
+      "frequency": "annual",
+      "latest_period": "2016",
+      "partial_years": [2016]
+    }
+  }
+}

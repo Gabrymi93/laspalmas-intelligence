@@ -1,7 +1,8 @@
 -- clean.sql — autonomos (ISTAC E58015B + C00069A)
 -- Las dos fuentes tienen esquemas distintos y se unen por nombre en raw_input.
 -- `fuente` se deriva de la columna presente en cada fuente.
--- E58015B aporta 2010-2025; C00069A aporta 2025-2026 (trimestral).
+-- E58015B aporta 2010-2025 (mensual); C00069A aporta 2026 (trimestral).
+-- El corte es por ano para no mezclar dos fuentes en la media anual.
 
 WITH base AS (
     SELECT
@@ -46,7 +47,7 @@ normalized AS (
     FROM base
     WHERE
         (fuente = 'E58015B' AND cast_int(substr("TIME_PERIOD_CODE", 1, 4)) <= 2025)
-        OR (fuente = 'C00069A' AND cast_int(substr("TIME_PERIOD_CODE", 1, 4)) >= 2025)
+        OR (fuente = 'C00069A' AND cast_int(substr("TIME_PERIOD_CODE", 1, 4)) >= 2026)
 )
 SELECT
     periodo_code,

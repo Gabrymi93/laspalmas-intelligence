@@ -26,8 +26,13 @@ venv: $(VENV)
 # make publish          copia clean/mart a artifacts/ + manifest
 # make verify-artifacts verifica integridad del manifest
 # make test             contract tests
-dev: venv
+DEV_STAMP = $(VENV)/.dev-installed
+
+dev: $(DEV_STAMP)
+
+$(DEV_STAMP): pyproject.toml | $(VENV)
 	$(PYTHON) -m pip install -q --disable-pip-version-check -e ".[pipeline,dev]"
+	@touch $(DEV_STAMP)
 
 run/%: dev
 	$(TOOLKIT) run --config $(DATASETS)/$*/dataset.yml

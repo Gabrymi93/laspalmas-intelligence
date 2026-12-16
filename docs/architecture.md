@@ -42,6 +42,7 @@ laspalmas-intelligence/
 | `make queries` | Ejecutar las consultas SQL legacy |
 | `make status` | Resumen de datasets legacy y filas |
 | `make all` | venv + refresh + validate + queries + status |
+| `make dev` | Instalar toolkit + deps dev desde pyproject (stamp en .venv) |
 | `make run/<slug>` | Pipeline toolkit raw → clean → mart de un dataset migrado |
 | `make check/<slug>` | Estado + readiness del dataset migrado |
 | `make run-all` | Pipeline toolkit de todos los datasets migrados |
@@ -73,9 +74,13 @@ datasets/<slug>/dataset.yml  →  toolkit run  →  out/data/{raw,clean,mart}/<s
 
 - `out/` esta en `.gitignore`: es output de ejecucion, no se commitea.
 - `artifacts/` se commitea **deliberadamente** como artifact de publicacion:
-  solo `clean` + `mart`, con `manifest.json` (sha256, filas, columnas, commit).
+  solo `clean` + `mart`, con `manifest.json` (sha256, filas, columnas, commit,
+  `git_dirty` y `coverage`).
 - `make publish` copia los outputs y regenera el manifest.
 - `make verify-artifacts` comprueba integridad.
+- `meta/coverage.json` define por dataset `scope`, `grain`, `frequency`,
+  `latest_period` y `partial_years`; se publica dentro del manifest para que
+  dashboard/analisis no traten anos parciales como completos.
 - `parquet/` sigue siendo el output legacy para dashboard y analisis no migrados.
 - Urbanismo, geografia, GTFS, callejero y calidad del aire quedan fuera de esta
   fase: el toolkit no soporta spatial y varias fuentes requieren script custom.

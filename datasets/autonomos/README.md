@@ -12,6 +12,7 @@ Trabajadores autonomos en **Las Palmas de Gran Canaria** (35016), serie
 
 - E58015B: `EMPLEOS_CUENTA_PROPIA`, actividad total, sexo total.
 - C00069A: `SELF_REG`, sexo total.
+- Corte de la serie anual: E58015B hasta 2025; C00069A desde 2026.
 
 ## Capas
 

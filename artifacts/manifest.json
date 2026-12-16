@@ -1,6 +1,127 @@
 {
-  "generated_at": "2026-12-16T11:04:26.718240+00:00",
-  "git_commit": "1880f08",
+  "generated_at": "2026-12-16T11:29:24.877881+00:00",
+  "git_commit": "5e8d422",
+  "git_dirty": true,
+  "coverage": {
+    "poblacion-serie-historica": {
+      "name": "poblacion_serie_historica",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio",
+      "frequency": "annual",
+      "latest_period": "2026",
+      "partial_years": []
+    },
+    "indicadores-demograficos": {
+      "name": "indicadores_demograficos",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio",
+      "frequency": "annual",
+      "latest_period": "2022",
+      "partial_years": []
+    },
+    "paro-sexo-edad": {
+      "name": "paro_sexo_edad",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "mes x sexo x grupo de edad",
+      "frequency": "monthly",
+      "latest_period": "2026-M11",
+      "partial_years": [
+        2026
+      ]
+    },
+    "empresas-estrato": {
+      "name": "empresas_estrato",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x estrato de asalariados",
+      "frequency": "mixed",
+      "latest_period": "2026-M11",
+      "partial_years": [
+        2026
+      ]
+    },
+    "autonomos": {
+      "name": "autonomos",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo",
+      "frequency": "mixed",
+      "latest_period": "2026-Q3",
+      "partial_years": [
+        2026
+      ]
+    },
+    "autonomos-sectores": {
+      "name": "autonomos_sectores",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x sector",
+      "frequency": "mixed",
+      "latest_period": "2025-M12",
+      "partial_years": []
+    },
+    "renta-municipio": {
+      "name": "renta_municipio",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "anio x fuente de ingreso",
+      "frequency": "annual",
+      "latest_period": "2024",
+      "partial_years": []
+    },
+    "renta-secciones": {
+      "name": "renta_secciones",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal x fuente de ingreso",
+      "frequency": "annual",
+      "latest_period": "2023",
+      "partial_years": []
+    },
+    "turismo-ocupacion-hotel": {
+      "name": "ocupacion_hotel",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "periodo x categoria de alojamiento",
+      "frequency": "mixed",
+      "latest_period": "2026-M10",
+      "partial_years": [
+        2026
+      ]
+    },
+    "turismo-pernottamenti": {
+      "name": "pernottamenti_gran_canaria",
+      "scope": "Gran Canaria",
+      "grain": "mes",
+      "frequency": "monthly",
+      "latest_period": "2026-M10",
+      "partial_years": [
+        2026
+      ]
+    },
+    "turismo-spesa-paesi": {
+      "name": "spesa_turistica_paesi",
+      "scope": "Canarias",
+      "grain": "anio x pais de residencia",
+      "frequency": "annual",
+      "latest_period": "2017",
+      "partial_years": []
+    },
+    "turismo-vivienda-vacacional": {
+      "name": "vivienda_vacacional",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "mes x medida",
+      "frequency": "monthly",
+      "latest_period": "2026-M10",
+      "partial_years": [
+        2026
+      ]
+    },
+    "atestados-accidentes": {
+      "name": "atestados_accidentes",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "evento (accidente)",
+      "frequency": "annual",
+      "latest_period": "2016",
+      "partial_years": [
+        2016
+      ]
+    }
+  },
   "artifacts": [
     {
       "dataset": "atestados-accidentes",
@@ -70,7 +191,7 @@
       "year": "2026",
       "file": "artifacts/clean/autonomos/2026/autonomos_2026_clean.parquet",
       "source_file": "clean/autonomos/2026/autonomos_2026_clean.parquet",
-      "rows": 116,
+      "rows": 112,
       "columns": [
         "periodo_code",
         "periodo",
@@ -84,8 +205,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 2755,
-      "sha256": "09294c1fa8086f9712a91551bc3d6a896ff540e8d6a70936aa68be6e9e78140a"
+      "bytes": 2711,
+      "sha256": "c89eddeb3dda18adb56fbd0beed153c8adce96e641f5e0d2ee3bbda0231d4135"
     },
     {
       "dataset": "autonomos",
@@ -100,8 +221,8 @@
         "autonomos",
         "observaciones"
       ],
-      "bytes": 633,
-      "sha256": "8a7fb0974bce1bae3d98e6ad34136adf9970f683a50f988caef62e80b5f1fe7d"
+      "bytes": 629,
+      "sha256": "66dbbbb2679f9e5e7a86ddde6744b70537d776b4f162852192e5811eb738dfef"
     },
     {
       "dataset": "autonomos-sectores",
