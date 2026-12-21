@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T08:45:10.692910+00:00",
-  "git_commit": "4450af1",
+  "generated_at": "2026-12-21T14:47:10.072588+00:00",
+  "git_commit": "969437a",
   "git_dirty": false,
   "coverage": {
     "poblacion-serie-historica": {
@@ -450,8 +450,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 21766,
-      "sha256": "10461647c5e0013499e842985587f7123c1aa38cf6e9e65ab44e3998637e06a3"
+      "bytes": 21748,
+      "sha256": "ad0134d76a33e79ab964e161fa66137c391776240b1dc1db7359730faf7b41dd"
     },
     {
       "dataset": "paro-sexo-edad",
@@ -763,8 +763,8 @@
         "confidencialidad_observacion",
         "notas_observacion"
       ],
-      "bytes": 3310,
-      "sha256": "a76421390fa0294e1819854afd34d91d6ad73aa51c07457befde3893082d2e9c"
+      "bytes": 3304,
+      "sha256": "52087640c94f3eb68838e1567c2bd7fc4542473676f31418adbd3ccfd68cb0a9"
     },
     {
       "dataset": "turismo-spesa-paesi",
