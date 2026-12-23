@@ -6,13 +6,14 @@
   Se lee con `columns` en `VARCHAR` y se convierte con `normalize_italian_number`.
 - `geo` distingue `Nacional`, `Comunidad` y `Provincia`; `cod-ca=5` es
   Canarias y `cod-prv=35` es Las Palmas.
-- **Semántica temporal**: aunque el archivo se describe como trimestral, los
-  valores de `viv-num`/`viv-imp` parecen acumulados de los últimos doce meses
-  (coinciden con los "últimos doce meses" de la Estadística Registral
-  Inmobiliaria). Mantener la precaución al comparar con INE u otras fuentes
-  trimestrales.
-- `viv-imp` se conserva tal cual; no se usa para derivar precios medios sin
-  verificar unidad y periodo.
+- **Semántica temporal**: la ficha oficial describe la serie como compraventas
+  trimestrales y `viv-imp` como importe medio por operación. Sin embargo,
+  `viv-num` (698.684 compraventas en España en 2026-T2) coincide exactamente con
+  el dato de "últimos doce meses" de la Estadística Registral Inmobiliaria, por
+  lo que parece un acumulado móvil de doce meses. Confirmar con la fuente antes
+  de comparar con flujos trimestrales INE.
+- `viv-imp` es el **importe medio por operación (€)**, no un importe total; no
+  sumarlo ni tratarlo como flujo. Su periodo exacto de cálculo está por confirmar.
 
 ## Validaciones
 

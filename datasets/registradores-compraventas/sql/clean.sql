@@ -11,13 +11,13 @@ SELECT
     normalize_string(cod_prv) AS cod_prv,
     normalize_string(prv) AS prv,
     cast_int(viv_num) AS viviendas_num,
-    normalize_italian_number(viv_imp) AS viviendas_importe,
+    normalize_italian_number(viv_imp) AS viviendas_importe_medio,
     normalize_italian_number(viv_pm2) AS viviendas_precio_m2,
     cast_int(gar_num) AS garajes_num,
-    normalize_italian_number(gar_imp) AS garajes_importe,
+    normalize_italian_number(gar_imp) AS garajes_importe_medio,
     normalize_italian_number(gar_pm2) AS garajes_precio_m2,
     cast_int(tras_num) AS trasteros_num,
-    normalize_italian_number(tras_imp) AS trasteros_importe,
+    normalize_italian_number(tras_imp) AS trasteros_importe_medio,
     normalize_italian_number(tras_pm2) AS trasteros_precio_m2
 FROM raw_input
 WHERE

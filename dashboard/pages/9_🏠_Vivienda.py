@@ -135,7 +135,7 @@ fig4.update_layout(
 st.plotly_chart(fig4, width="stretch")
 st.caption(
     "Colegio de Registradores (open data). Precio declarado en escritura, no precio de oferta; "
-    "serie trimestral; en esta fuente los recuentos e importes parecen acumulados móviles de 12 meses."
+    "la ficha oficial habla de compraventas trimestrales, pero viviendas_num parece acumulado móvil de 12 meses (coincide con el informe ERI); confirmar con la fuente."
 )
 
 # ── Viviendas vacacionales registradas ──────────────────────────────────
