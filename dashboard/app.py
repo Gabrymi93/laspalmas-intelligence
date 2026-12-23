@@ -29,7 +29,7 @@ SITCAN, Eurostat.
 | 👥 **Demografía** | Población, envejecimiento, extranjeros |
 | 💼 **Empleo** | Paro por sexo/edad/barrio, brecha de género |
 | 💰 **Economía** | Renta por distrito, empresas, autónomos, coworking |
-| 🏠 **Vivienda** | Alquiler SERPAVI, compraventas, viviendas vacacionales |
+| 🏠 **Vivienda** | Alquiler SERPAVI, compraventas, VV y presión habitacional |
 | 🏨 **Turismo** | Ocupación hotelera, pernoctaciones, gasto por país |
 | 🚌 **Movilidad** | GTFS, Sitycleta, accidentes de tráfico |
 | 🌬️ **Ambiente** | Calidad del aire, sensores Gemelo Digital |
@@ -37,6 +37,6 @@ SITCAN, Eurostat.
 
 ### 📈 Datos actualizados
 - **32 datasets** en catálogo (~630K registros)
-- **51 consultas SQL** ejecutadas vía DuckDB
+- **53 consultas SQL** ejecutadas vía DuckDB
 - Refresh semanal automático vía GitHub Actions
 """)

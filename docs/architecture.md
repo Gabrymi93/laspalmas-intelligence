@@ -18,7 +18,7 @@ laspalmas-intelligence/
 │   ├── urbanismo/      # PGO + planes parciales (GeoParquet)
 │   ├── ambiente/       # calidad del aire (Gemelo Digital)
 │   └── geografia/      # distritos, barrios, secciones, callejero
-├── sql/                # 46 consultas DuckDB legacy (#001-#046)
+├── sql/                # 53 consultas DuckDB legacy (#001-#053)
 ├── tests/              # contract tests de datasets y artifacts
 ├── meta/
 │   ├── catalog.json    # inventario completo de fuentes y datasets
