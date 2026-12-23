@@ -1,6 +1,6 @@
 .PHONY: all refresh population employment urbanismo tourism gtfs \
         renta atestados geografia poblacion_secciones sitycleta \
-        empresas autonomos callejero aire vivienda \
+        empresas autonomos callejero aire vivienda geocode_vv \
         queries status validate venv dashboard \
         run-all publish verify-artifacts test dev \
         refresh-artifacts refresh-legacy
@@ -122,6 +122,9 @@ aire: venv
 vivienda: venv
 	$(PYTHON) ingest/istac_vivienda_vacacional.py
 	$(PYTHON) bin/csv2parquet.py
+
+geocode_vv: venv
+	$(PYTHON) ingest/geocode_viviendas_vacacionales.py
 
 # Analysis
 queries: venv

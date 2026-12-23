@@ -42,3 +42,5 @@
 **Total**: 36 filas de cobertura (32 datasets en el catálogo), ~630K registros.
 
 > Nota: los valores numéricos son lecturas crudas del sensor (sin factor de escala, pueden incluir negativos).
+>
+> Nota VV: `parquet/vivienda/viviendas_vacacionales_geocodificadas.parquet` es un enriquecimiento derivado del registro VV (coordenadas del registro + geocodificación CartoCiudad) usado por las consultas de presión habitacional y por la página `Vivienda`.

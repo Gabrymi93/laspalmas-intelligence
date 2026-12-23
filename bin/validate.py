@@ -37,6 +37,7 @@ checks = [
     ("parquet/ambiente/calidad_aire_gemelo.parquet", 5000, 2026, "aire_gemelo"),
     ("parquet/ambiente/calidad_aire_estaciones.parquet", 50000, 2026, "aire_estaciones"),
     ("parquet/ambiente/calidad_aire_estaciones_geo.parquet", 4, 2026, "aire_estaciones_geo"),
+    ("parquet/vivienda/viviendas_vacacionales_geocodificadas.parquet", 4500, 2026, "vv_geocodificadas"),
 ]
 
 print("=== Validación de datasets ===")

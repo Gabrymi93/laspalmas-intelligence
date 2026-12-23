@@ -54,6 +54,7 @@ VV_RESUMEN = (
     / "2026"
     / "mart_viviendas_vacacionales_resumen.parquet"
 )
+VV_GEOCOD = ROOT / "parquet" / "vivienda" / "viviendas_vacacionales_geocodificadas.parquet"
 HIERARCHY = ROOT / "parquet" / "geografia" / "dim_hierarchy.parquet"
 
 
@@ -170,3 +171,20 @@ def test_registro_vv_geocoding_flags() -> None:
     # Hay una cuota relevante de registros sin coordenadas utiles: el flag debe detectarla.
     assert sin_coord > 0
     assert fuera_gc >= sin_coord
+
+
+def test_geocoded_vv_artifact_integrity() -> None:
+    rows, clean_rows, con_coords, geocod, bad_precision = _row(
+        f"""
+        SELECT
+            (SELECT count(*) FROM read_parquet('{VV_GEOCOD.as_posix()}')),
+            (SELECT count(*) FROM read_parquet('{VV_CLEAN.as_posix()}')),
+            (SELECT count(*) FROM read_parquet('{VV_GEOCOD.as_posix()}') WHERE latitud_final IS NOT NULL),
+            (SELECT count(*) FROM read_parquet('{VV_GEOCOD.as_posix()}') WHERE origen_coordenada = 'geocodificada'),
+            (SELECT count(*) FROM read_parquet('{VV_GEOCOD.as_posix()}') WHERE precision_geocod IS NULL)
+        """
+    )
+    assert rows == clean_rows
+    assert con_coords > 3106
+    assert geocod > 0
+    assert bad_precision == 0

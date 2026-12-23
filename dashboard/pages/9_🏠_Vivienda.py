@@ -44,8 +44,10 @@ corte_vv = latest_period("registro-viviendas-vacacionales") or "último corte"
 anio_min = int(df_evol["year"].min())
 anio_max = int(df_evol["year"].max())
 vv_total = int(vv["viviendas"])
+vv_con_coords = int(vv["con_coordenadas"])
+vv_geocodificadas = int(vv["geocodificadas"])
 vv_en_gc = int(vv["coord_en_gran_canaria"])
-pct_en_gc = round(100.0 * vv_en_gc / vv_total, 1) if vv_total else 0.0
+pct_en_gc = float(vv["pct_en_gran_canaria"]) if vv["pct_en_gran_canaria"] is not None else 0.0
 
 
 def _fmt_int(valor: int) -> str:
@@ -67,7 +69,7 @@ c2.metric(
 c3.metric(
     "Viviendas vacacionales registradas",
     _fmt_int(vv_total),
-    help=f"Corte {corte_vv}; lat/lon válidas en {vv['pct_con_coordenadas']:.1f}% y dentro de Gran Canaria en {pct_en_gc:.1f}%.",
+    help=f"Corte {corte_vv}; coordenadas finales (registro o geocodificación) en {vv['pct_con_coordenadas']:.1f}% de las VV y dentro de Gran Canaria en {pct_en_gc:.1f}%.",
 )
 c4.metric("Plazas VV registradas", _fmt_int(int(vv["plazas"])))
 
@@ -227,9 +229,10 @@ st.caption(
     "Índice de presión (0–100): media de percentiles de esfuerzo de alquiler "
     "(SERPAVI 2023 × renta ISTAC 2023) y VV georreferenciadas por 1.000 habitantes "
     "(población 2022); las secciones sin ambos datos no tienen índice. "
-    f"De las {_fmt_int(vv_total)} VV del registro, {_fmt_int(vv_en_gc)} tienen coordenadas "
-    f"dentro de Gran Canaria y {_fmt_int(vv_asignadas)} se asignan a una sección de LPGC "
-    f"({pct_asignadas:.1f}% del total del registro); el resto no se reparte, así que la "
+    f"De las {_fmt_int(vv_total)} VV del registro, {_fmt_int(vv_con_coords)} tienen coordenadas "
+    f"finales (registro o geocodificación; {_fmt_int(vv_geocodificadas)} geocodificadas por dirección), "
+    f"{_fmt_int(vv_en_gc)} caen dentro de Gran Canaria y {_fmt_int(vv_asignadas)} se asignan a una "
+    f"sección de LPGC ({pct_asignadas:.1f}% del total del registro); el resto no se reparte, así que la "
     "densidad de VV georreferenciadas es un mínimo territorial."
 )
 
@@ -285,7 +288,7 @@ with col_bar:
 st.caption(
     f"Registro General Turístico de Canarias (corte {corte_vv}). "
     f"{_fmt_int(vv_total)} viviendas únicas, {_fmt_int(int(vv['plazas']))} plazas; "
-    f"{vv['pct_con_coordenadas']:.1f}% con lat/lon válidas y "
+    f"{vv['pct_con_coordenadas']:.1f}% con coordenadas finales y "
     f"{pct_en_gc:.1f}% dentro de Gran Canaria ({_fmt_int(vv_en_gc)}). "
     "Registrada ≠ activa: es stock autorizado, no anuncios activos."
 )
