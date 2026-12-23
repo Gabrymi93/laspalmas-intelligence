@@ -149,7 +149,7 @@ st.subheader("🗺️ Mapa de presión habitacional por sección censal")
 metricos = {
     "Índice de presión (0-100)": "indice_presion",
     "Esfuerzo de alquiler (%)": "esfuerzo_pct",
-    "VV georreferenciadas por 1.000 hab.": "vv_por_1000_hab",
+    "VV georreferenciadas por 1.000 hab.": "vv_georreferenciadas_por_1000_hab",
 }
 metric_label = st.selectbox("Indicador del mapa", list(metricos), index=0)
 metric_col = metricos[metric_label]
@@ -166,8 +166,8 @@ def _fmt_dato(valor, sufijo: str = "", decimales: int = 1) -> str:
 
 df_mapa["Distrito"] = df_mapa["distrito_label"].str.split(" - ").str[0]
 df_mapa["Población"] = df_mapa["poblacion"].map(lambda v: _fmt_int(int(v)))
-df_mapa["VV georreferenciadas"] = df_mapa["vv_registradas"].astype(int)
-df_mapa["VV / 1.000 hab."] = df_mapa["vv_por_1000_hab"].map(lambda v: _fmt_dato(v))
+df_mapa["VV georreferenciadas"] = df_mapa["vv_georreferenciadas"].astype(int)
+df_mapa["VV / 1.000 hab."] = df_mapa["vv_georreferenciadas_por_1000_hab"].map(lambda v: _fmt_dato(v))
 df_mapa["Alquiler mensual (€)"] = df_mapa["alquiler_mes_med"].map(lambda v: _fmt_dato(v, decimales=0))
 df_mapa["Esfuerzo (%)"] = df_mapa["esfuerzo_pct"].map(lambda v: _fmt_dato(v))
 df_mapa["Índice de presión"] = df_mapa["indice_presion"].map(lambda v: _fmt_dato(v))
@@ -213,16 +213,17 @@ fig_mapa.update_layout(
 )
 st.plotly_chart(fig_mapa, width="stretch")
 
-vv_asignadas = int(df_presion["vv_registradas"].sum())
+vv_asignadas = int(df_presion["vv_georreferenciadas"].sum())
 pct_asignadas = round(100.0 * vv_asignadas / vv_total, 1) if vv_total else 0.0
 st.caption(
     f"Se muestran {len(df_mapa)} de {len(df_presion)} secciones con dato para este indicador. "
     "Índice de presión (0–100): media de percentiles de esfuerzo de alquiler "
     "(SERPAVI 2023 × renta ISTAC 2023) y VV georreferenciadas por 1.000 habitantes "
     "(población 2022); las secciones sin ambos datos no tienen índice. "
-    f"Las VV asignadas por coordenadas a una sección son {_fmt_int(vv_asignadas)} de "
-    f"{_fmt_int(vv_total)} ({pct_asignadas:.1f}%); el resto no se reparte, así que la "
-    "densidad de VV es un mínimo territorial."
+    f"De las {_fmt_int(vv_total)} VV del registro, {_fmt_int(vv_en_gc)} tienen coordenadas "
+    f"dentro de Gran Canaria y {_fmt_int(vv_asignadas)} se asignan a una sección de LPGC "
+    f"({pct_asignadas:.1f}% del total del registro); el resto no se reparte, así que la "
+    "densidad de VV georreferenciadas es un mínimo territorial."
 )
 
 # ── Viviendas vacacionales registradas ──────────────────────────────────
@@ -254,12 +255,12 @@ with col_vv:
 
 with col_bar:
     st.markdown("**Top 10 barrios (VV georreferenciadas)**")
-    df_bar_plot = df_barrios_vv.head(10).sort_values("vv_registradas", ascending=True).copy()
+    df_bar_plot = df_barrios_vv.head(10).sort_values("vv_georreferenciadas", ascending=True).copy()
     fig6 = px.bar(
-        df_bar_plot, x="vv_registradas", y="barrio",
-        orientation="h", text_auto=True, color="vv_registradas",
+        df_bar_plot, x="vv_georreferenciadas", y="barrio",
+        orientation="h", text_auto=True, color="vv_georreferenciadas",
         color_continuous_scale=["#99f6e4", "#0f766e"],
-        labels={"vv_registradas": "VV georreferenciadas", "barrio": ""},
+        labels={"vv_georreferenciadas": "VV georreferenciadas", "barrio": ""},
     )
     fig6.update_traces(textposition="outside", cliponaxis=False)
     fig6.update_layout(

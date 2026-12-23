@@ -9,10 +9,10 @@ WITH vv_pts AS (
 )
 SELECT
     b.label AS barrio,
-    count(*) AS vv_registradas
+    count(*) AS vv_georreferenciadas
 FROM vv_pts p
 JOIN read_parquet('parquet/geografia/barrios_lpgc.parquet') b
     ON ST_Contains(b.geometry, p.geom)
 GROUP BY b.label
-ORDER BY vv_registradas DESC, barrio
+ORDER BY vv_georreferenciadas DESC, barrio
 LIMIT 15;

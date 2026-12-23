@@ -10,7 +10,7 @@ WITH vv_pts AS (
     WHERE tiene_coordenadas AND coord_en_gran_canaria
 ),
 vv_sec AS (
-    SELECT ds.seccion_code, count(*) AS vv_registradas
+    SELECT ds.seccion_code, count(*) AS vv_georreferenciadas
     FROM vv_pts p
     JOIN read_parquet('parquet/geografia/secciones_lpgc.parquet') g
         ON ST_Contains(g.geometry, p.geom)
@@ -33,8 +33,8 @@ perfil AS (
         ds.label AS seccion_label,
         h.distrito_label,
         p.poblacion,
-        COALESCE(v.vv_registradas, 0) AS vv_registradas,
-        round(1000.0 * COALESCE(v.vv_registradas, 0) / NULLIF(p.poblacion, 0), 1) AS vv_por_1000_hab,
+        COALESCE(v.vv_georreferenciadas, 0) AS vv_georreferenciadas,
+        round(1000.0 * COALESCE(v.vv_georreferenciadas, 0) / NULLIF(p.poblacion, 0), 1) AS vv_georreferenciadas_por_1000_hab,
         a.alquiler_mes_med,
         a.alquiler_m2_med,
         r.renta_neta_media_hogar,
@@ -52,17 +52,17 @@ scored AS (
     SELECT seccion_code,
         round(100.0 * (
             percent_rank() OVER (ORDER BY esfuerzo_pct)
-            + percent_rank() OVER (ORDER BY vv_por_1000_hab)
+            + percent_rank() OVER (ORDER BY vv_georreferenciadas_por_1000_hab)
         ) / 2.0, 1) AS indice_presion
     FROM perfil
-    WHERE esfuerzo_pct IS NOT NULL AND vv_por_1000_hab IS NOT NULL
+    WHERE esfuerzo_pct IS NOT NULL AND vv_georreferenciadas_por_1000_hab IS NOT NULL
 )
 SELECT p.seccion_code,
     p.seccion_label,
     p.distrito_label,
     p.poblacion,
-    p.vv_registradas,
-    p.vv_por_1000_hab,
+    p.vv_georreferenciadas,
+    p.vv_georreferenciadas_por_1000_hab,
     p.alquiler_mes_med,
     p.alquiler_m2_med,
     p.esfuerzo_pct,

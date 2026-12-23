@@ -175,14 +175,14 @@ def test_vivienda_queries_use_new_artifacts() -> None:
 
     presion = queries.presion_habitacional_secciones()
     assert len(presion) == 275
-    assert {"vv_registradas", "vv_por_1000_hab", "esfuerzo_pct", "indice_presion", "geojson"} <= set(presion.columns)
+    assert {"vv_georreferenciadas", "vv_georreferenciadas_por_1000_hab", "esfuerzo_pct", "indice_presion", "geojson"} <= set(presion.columns)
     assert presion["indice_presion"].notna().sum() >= 200
-    vv_asignadas = int(presion["vv_registradas"].sum())
+    vv_asignadas = int(presion["vv_georreferenciadas"].sum())
     assert 0 < vv_asignadas <= int(resumen["viviendas"].iloc[0])
 
     barrios = queries.viviendas_vacacionales_por_barrio()
     assert not barrios.empty
-    assert int(barrios["vv_registradas"].sum()) == vv_asignadas
+    assert int(barrios["vv_georreferenciadas"].sum()) == vv_asignadas
 
 
 def test_autonomos_sectores_uses_latest_mart_year() -> None:
@@ -212,6 +212,30 @@ def test_legacy_fallback_is_explicit_and_works() -> None:
     assert {"distrito", "tasa_paro"} <= set(df.columns)
     assert not queries.gtfs_paradas_map().empty
     assert len(queries.calidad_aire_gemelo()) == 4
+
+
+def test_presion_sql_matches_dashboard_queries(monkeypatch) -> None:
+    con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("SET geometry_always_xy = true;")
+    monkeypatch.chdir(ROOT)
+    try:
+        sql_sec = con.execute(
+            (ROOT / "sql" / "052_presion_habitacional_secciones.sql").read_text()
+        ).fetchdf()
+        dash_sec = queries.presion_habitacional_secciones().head(25)
+        assert sql_sec["seccion_code"].tolist() == dash_sec["seccion_code"].tolist()
+        for col in ["vv_georreferenciadas", "esfuerzo_pct", "indice_presion"]:
+            assert sql_sec[col].tolist() == dash_sec[col].tolist()
+
+        sql_bar = con.execute(
+            (ROOT / "sql" / "053_viviendas_vacacionales_por_barrio.sql").read_text()
+        ).fetchdf()
+        dash_bar = queries.viviendas_vacacionales_por_barrio().head(15)
+        assert sql_bar["barrio"].tolist() == dash_bar["barrio"].tolist()
+        assert sql_bar["vv_georreferenciadas"].tolist() == dash_bar["vv_georreferenciadas"].tolist()
+    finally:
+        con.close()
 
 
 @pytest.mark.parametrize("function_name", DATAFRAME_QUERIES)

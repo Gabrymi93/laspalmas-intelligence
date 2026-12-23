@@ -91,5 +91,5 @@ Todas las consultas están en `sql/` y se ejecutan con `make queries`.
 | 049 | `049_registradores_compraventas_precio.sql` | Precio €/m² de compraventa: Las Palmas vs Canarias vs España |
 | 050 | `050_viviendas_vacacionales_postal.sql` | Viviendas vacacionales registradas por código postal (top 15) |
 | 051 | `051_viviendas_vacacionales_resumen.sql` | Resumen del registro VV de LPGC (corte 2026-12-23) |
-| 052 | `052_presion_habitacional_secciones.sql` | Presión habitacional por sección censal (esfuerzo × VV/1.000 hab.; top 25) |
+| 052 | `052_presion_habitacional_secciones.sql` | Presión habitacional por sección censal (esfuerzo × VV georreferenciadas/1.000 hab.; top 25) |
 | 053 | `053_viviendas_vacacionales_por_barrio.sql` | Viviendas vacacionales georreferenciadas por barrio (top 15) |
