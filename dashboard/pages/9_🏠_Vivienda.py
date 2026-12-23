@@ -16,6 +16,7 @@ from utils.queries import (
     viviendas_vacacionales_postal,
     viviendas_vacacionales_resumen,
 )
+from utils.sources import latest_period
 
 st.set_page_config(page_title="Vivienda — LPGC", page_icon="🏠", layout="wide")
 st.title("🏠 Vivienda")
@@ -31,6 +32,17 @@ df_vv_res = viviendas_vacacionales_resumen()
 ultimo = df_evol.iloc[-1]
 esfuerzo_mediano = float(df_esfuerzo["esfuerzo_pct"].median())
 vv = df_vv_res.iloc[0]
+corte_vv = latest_period("registro-viviendas-vacacionales") or "último corte"
+anio_min = int(df_evol["year"].min())
+anio_max = int(df_evol["year"].max())
+vv_total = int(vv["viviendas"])
+vv_en_gc = int(vv["coord_en_gran_canaria"])
+pct_en_gc = round(100.0 * vv_en_gc / vv_total, 1) if vv_total else 0.0
+
+
+def _fmt_int(valor: int) -> str:
+    return f"{valor:,}".replace(",", ".")
+
 
 # ── KPIs ────────────────────────────────────────────────────────────────
 c1, c2, c3, c4 = st.columns(4)
@@ -44,13 +56,17 @@ c2.metric(
     f"{esfuerzo_mediano:.1f}%",
     help="Alquiler mensual mediano × 12 / renta neta media del hogar por sección (SERPAVI + ISTAC).",
 )
-c3.metric("Viviendas vacacionales registradas", f"{int(vv['viviendas']):,}".replace(",", "."))
-c4.metric("Plazas VV registradas", f"{int(vv['plazas']):,}".replace(",", "."))
+c3.metric(
+    "Viviendas vacacionales registradas",
+    _fmt_int(vv_total),
+    help=f"Corte {corte_vv}; lat/lon válidas en {vv['pct_con_coordenadas']:.1f}% y dentro de Gran Canaria en {pct_en_gc:.1f}%.",
+)
+c4.metric("Plazas VV registradas", _fmt_int(int(vv["plazas"])))
 
 st.divider()
 
 # ── Evolución del alquiler por secciones ────────────────────────────────
-st.subheader("📈 Alquiler declarado por secciones censales (2011-2024)")
+st.subheader(f"📈 Alquiler declarado por secciones censales ({anio_min}-{anio_max})")
 fig1 = px.line(
     df_evol, x="year", y="mediana_secciones", markers=True,
     labels={"year": "Año", "mediana_secciones": "€/m²/mes (mediana secciones)"},
@@ -146,10 +162,10 @@ fig5.update_layout(
 st.plotly_chart(fig5, width="stretch")
 
 st.caption(
-    "Registro General Turístico de Canarias (corte 2026-12-23). "
-    f"{int(vv['viviendas']):,}".replace(",", ".") + " viviendas únicas, "
-    f"{int(vv['plazas']):,}".replace(",", ".") + " plazas; "
-    f"{vv['pct_con_coordenadas']:.1f}% con coordenadas válidas. "
+    f"Registro General Turístico de Canarias (corte {corte_vv}). "
+    f"{_fmt_int(vv_total)} viviendas únicas, {_fmt_int(int(vv['plazas']))} plazas; "
+    f"{vv['pct_con_coordenadas']:.1f}% con lat/lon válidas y "
+    f"{pct_en_gc:.1f}% dentro de Gran Canaria ({_fmt_int(vv_en_gc)}). "
     "Registrada ≠ activa: es stock autorizado, no anuncios activos."
 )
 
