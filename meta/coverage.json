@@ -104,6 +104,38 @@
       "frequency": "annual",
       "latest_period": "2016",
       "partial_years": [2016]
+    },
+    "serpavi-alquiler": {
+      "name": "serpavi_alquiler",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal x tipo de vivienda",
+      "frequency": "annual",
+      "latest_period": "2024",
+      "partial_years": []
+    },
+    "renta-media-secciones": {
+      "name": "renta_media_secciones",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal",
+      "frequency": "annual",
+      "latest_period": "2023",
+      "partial_years": []
+    },
+    "registradores-compraventas": {
+      "name": "compraventas_residencial",
+      "scope": "Las Palmas (provincia), Canarias, Espana",
+      "grain": "trimestre x ambito",
+      "frequency": "quarterly",
+      "latest_period": "2026-Q2",
+      "partial_years": [2026]
+    },
+    "registro-viviendas-vacacionales": {
+      "name": "viviendas_vacacionales_registro",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "establecimiento",
+      "frequency": "snapshot",
+      "latest_period": "2026-12-23",
+      "partial_years": []
     }
   }
 }

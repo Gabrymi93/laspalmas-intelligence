@@ -29,13 +29,14 @@ SITCAN, Eurostat.
 | 👥 **Demografía** | Población, envejecimiento, extranjeros |
 | 💼 **Empleo** | Paro por sexo/edad/barrio, brecha de género |
 | 💰 **Economía** | Renta por distrito, empresas, autónomos, coworking |
+| 🏠 **Vivienda** | Alquiler SERPAVI, compraventas, viviendas vacacionales |
 | 🏨 **Turismo** | Ocupación hotelera, pernoctaciones, gasto por país |
 | 🚌 **Movilidad** | GTFS, Sitycleta, accidentes de tráfico |
 | 🌬️ **Ambiente** | Calidad del aire, sensores Gemelo Digital |
 | 🗺️ **Geografía** | Mapas interactivos, callejero |
 
 ### 📈 Datos actualizados
-- **29 datasets** en Parquet (~570K registros)
-- **44 consultas SQL** ejecutadas vía DuckDB
+- **32 datasets** en catálogo (~630K registros)
+- **51 consultas SQL** ejecutadas vía DuckDB
 - Refresh semanal automático vía GitHub Actions
 """)
