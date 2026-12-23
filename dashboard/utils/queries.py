@@ -14,6 +14,7 @@ from utils.sources import artifact_source, legacy_source
 def _connect() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
+    con.execute("SET geometry_always_xy = true;")
     return con
 
 
@@ -317,6 +318,112 @@ def viviendas_vacacionales_resumen() -> pd.DataFrame:
     return query(f"""SELECT viviendas, plazas, con_coordenadas,
         coord_en_gran_canaria, pct_con_coordenadas
         FROM {mart}""")
+
+
+def presion_habitacional_secciones() -> pd.DataFrame:
+    vv_clean = _artifact(
+        "registro-viviendas-vacacionales", "clean", "viviendas_vacacionales_registro_2026_clean.parquet"
+    )
+    alquiler = _artifact("serpavi-alquiler", "mart", "mart_serpavi_alquiler_secciones.parquet")
+    renta = _artifact("renta-media-secciones", "mart", "mart_renta_media_secciones.parquet")
+    secciones = legacy_source("geografia/secciones_lpgc.parquet")
+    dim_secciones = legacy_source("geografia/dim_secciones.parquet")
+    hierarchy = legacy_source("geografia/dim_hierarchy.parquet")
+    poblacion = legacy_source("poblacion/poblacion_secciones.parquet")
+    return query(f"""
+        WITH vv_pts AS (
+            SELECT establecimiento_id, ST_Point(longitud, latitud) AS geom
+            FROM {vv_clean}
+            WHERE tiene_coordenadas AND coord_en_gran_canaria
+        ),
+        vv_sec AS (
+            SELECT ds.seccion_code, count(*) AS vv_registradas
+            FROM vv_pts p
+            JOIN {secciones} g ON ST_Contains(g.geometry, p.geom)
+            JOIN {dim_secciones} ds ON g.geocode = ds.geocode
+            GROUP BY ds.seccion_code
+        ),
+        alquiler_2023 AS (
+            SELECT seccion_code, alquiler_mes_med, alquiler_m2_med
+            FROM {alquiler}
+            WHERE year = 2023 AND tipo_vivienda = 'VC'
+        ),
+        renta_2023 AS (
+            SELECT seccion_code, renta_neta_media_hogar
+            FROM {renta}
+            WHERE year = 2023
+        ),
+        perfil AS (
+            SELECT p.seccion_code,
+                p.geocode,
+                ds.label AS seccion_label,
+                h.distrito_label,
+                p.poblacion,
+                COALESCE(v.vv_registradas, 0) AS vv_registradas,
+                round(1000.0 * COALESCE(v.vv_registradas, 0) / NULLIF(p.poblacion, 0), 1) AS vv_por_1000_hab,
+                a.alquiler_mes_med,
+                a.alquiler_m2_med,
+                r.renta_neta_media_hogar,
+                round(100.0 * a.alquiler_mes_med * 12 / NULLIF(r.renta_neta_media_hogar, 0), 1) AS esfuerzo_pct
+            FROM {poblacion} p
+            JOIN {hierarchy} h ON p.seccion_code = h.seccion_code
+            JOIN {dim_secciones} ds ON p.geocode = ds.geocode
+            LEFT JOIN vv_sec v ON p.seccion_code = v.seccion_code
+            LEFT JOIN alquiler_2023 a ON p.seccion_code = a.seccion_code
+            LEFT JOIN renta_2023 r ON p.seccion_code = r.seccion_code
+        ),
+        scored AS (
+            SELECT seccion_code,
+                round(100.0 * (
+                    percent_rank() OVER (ORDER BY esfuerzo_pct)
+                    + percent_rank() OVER (ORDER BY vv_por_1000_hab)
+                ) / 2.0, 1) AS indice_presion
+            FROM perfil
+            WHERE esfuerzo_pct IS NOT NULL AND vv_por_1000_hab IS NOT NULL
+        )
+        SELECT p.seccion_code,
+            p.seccion_label,
+            p.distrito_label,
+            p.poblacion,
+            p.vv_registradas,
+            p.vv_por_1000_hab,
+            p.alquiler_mes_med,
+            p.alquiler_m2_med,
+            p.renta_neta_media_hogar,
+            p.esfuerzo_pct,
+            s.indice_presion,
+            ST_AsGeoJSON(ST_SimplifyPreserveTopology(g.geometry, 0.0001)) AS geojson
+        FROM perfil p
+        LEFT JOIN scored s ON p.seccion_code = s.seccion_code
+        JOIN {secciones} g ON p.geocode = g.geocode
+        ORDER BY s.indice_presion DESC NULLS LAST, p.seccion_code
+    """)
+
+
+def viviendas_vacacionales_por_barrio() -> pd.DataFrame:
+    vv_clean = _artifact(
+        "registro-viviendas-vacacionales", "clean", "viviendas_vacacionales_registro_2026_clean.parquet"
+    )
+    barrios = legacy_source("geografia/barrios_lpgc.parquet")
+    return query(f"""
+        WITH vv_pts AS (
+            SELECT establecimiento_id, ST_Point(longitud, latitud) AS geom
+            FROM {vv_clean}
+            WHERE tiene_coordenadas AND coord_en_gran_canaria
+        ),
+        barrio_counts AS (
+            SELECT b.geocode AS barrio_code, count(*) AS vv_registradas
+            FROM vv_pts p
+            JOIN {barrios} b ON ST_Contains(b.geometry, p.geom)
+            GROUP BY b.geocode
+        )
+        SELECT b.label AS barrio,
+            b.geocode AS barrio_code,
+            COALESCE(v.vv_registradas, 0) AS vv_registradas
+        FROM {barrios} b
+        LEFT JOIN barrio_counts v ON b.geocode = v.barrio_code
+        ORDER BY vv_registradas DESC, barrio
+    """)
 
 
 # ── Movilidad ─────────────────────────────────────────────────────────────

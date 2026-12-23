@@ -1,4 +1,4 @@
-# Consultas SQL (51)
+# Consultas SQL (53)
 
 Todas las consultas están en `sql/` y se ejecutan con `make queries`.
 
@@ -83,7 +83,7 @@ Todas las consultas están en `sql/` y se ejecutan con `make queries`.
 | 043 | `043_calidad_aire_estaciones.sql` | Media y última lectura por estación y parámetro (Gob. de Canarias) |
 | 044 | `044_calidad_aire_gemelo_mercados.sql` | Medias por mercado y sensor (sensores propios) |
 
-## Vivienda (047-051)
+## Vivienda (047-053)
 | # | Archivo | Descripción |
 |---|---------|-------------|
 | 047 | `047_serpavi_alquiler_distrito.sql` | Alquiler mediano aproximado por distrito (SERPAVI 2024) |
@@ -91,3 +91,5 @@ Todas las consultas están en `sql/` y se ejecutan con `make queries`.
 | 049 | `049_registradores_compraventas_precio.sql` | Precio €/m² de compraventa: Las Palmas vs Canarias vs España |
 | 050 | `050_viviendas_vacacionales_postal.sql` | Viviendas vacacionales registradas por código postal (top 15) |
 | 051 | `051_viviendas_vacacionales_resumen.sql` | Resumen del registro VV de LPGC (corte 2026-12-23) |
+| 052 | `052_presion_habitacional_secciones.sql` | Presión habitacional por sección censal (esfuerzo × VV/1.000 hab.; top 25) |
+| 053 | `053_viviendas_vacacionales_por_barrio.sql` | Viviendas vacacionales georreferenciadas por barrio (top 15) |

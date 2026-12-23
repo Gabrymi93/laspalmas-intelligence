@@ -5,7 +5,7 @@
   "nuts3": "ES704",
   "ultima_actualizacion": "2026-12-23",
   "total_datasets": 32,
-  "total_queries": 51,
+  "total_queries": 53,
   "total_ingest_scripts": 15,
   "catalogos_api": {
     "laspalmasgc": "http://apidatosabiertos.laspalmasgc.es/api/3/action (CKAN DataStore)",

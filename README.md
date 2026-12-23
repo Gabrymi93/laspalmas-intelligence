@@ -11,7 +11,7 @@ Repositorio OSINT para centralizar datos HVD de **Las Palmas de Gran Canaria**.
 make venv          # entorno virtual
 make refresh       # descargar datos
 make validate      # validar integridad
-make queries       # ejecutar 51 consultas
+make queries       # ejecutar 53 consultas
 make status        # resumen de datasets
 make all           # todo lo anterior
 make dashboard     # lanzar dashboard Streamlit
@@ -46,7 +46,7 @@ Dashboard interactiva con 9 páginas que exploran los datos de LPGC:
 | 👥 Demografía | Estructura de edad, envejecimiento, secciones censales |
 | 💼 Empleo | Paro por sexo/edad/barrio, brecha de género, paro juvenil |
 | 💰 Economía | Renta por distrito, empresas, autónomos, demanda coworking |
-| 🏠 Vivienda | Alquiler SERPAVI, compraventas, viviendas vacacionales |
+| 🏠 Vivienda | Alquiler SERPAVI, compraventas, VV y presión habitacional |
 | 🏨 Turismo | Ocupación hotelera, pernotaciones, gasto por país |
 | 🚌 Movilidad | Accidentes de tráfico, GTFS, Sitycleta |
 | 🌬️ Ambiente | Calidad del aire, estaciones, sensores Gemelo Digital |
@@ -64,7 +64,7 @@ make dashboard     # o: .venv/bin/streamlit run dashboard/app.py
 |-----------|----------|
 | [docs/sources.md](docs/sources.md) | Fuentes, endpoints API, scripts de ingest |
 | [docs/datasets.md](docs/datasets.md) | Cobertura, granularidad, períodos |
-| [docs/queries.md](docs/queries.md) | Catálogo completo de las 51 consultas SQL |
+| [docs/queries.md](docs/queries.md) | Catálogo completo de las 53 consultas SQL |
 | [docs/architecture.md](docs/architecture.md) | Estructura del repo, Makefile, CI/CD |
 | [meta/catalog.json](meta/catalog.json) | Inventario machine-readable de fuentes y datasets |
 | [explore/analisis-resultados.md](explore/analisis-resultados.md) | Informes de análisis exploratorio |

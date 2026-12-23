@@ -38,6 +38,8 @@ DATAFRAME_QUERIES = [
     "compraventas_precio_evolucion",
     "viviendas_vacacionales_postal",
     "viviendas_vacacionales_resumen",
+    "presion_habitacional_secciones",
+    "viviendas_vacacionales_por_barrio",
     "accidentes_evolucion",
     "accidentes_franja_horaria",
     "gtfs_paradas_map",
@@ -170,6 +172,17 @@ def test_vivienda_queries_use_new_artifacts() -> None:
     resumen = queries.viviendas_vacacionales_resumen()
     postal = queries.viviendas_vacacionales_postal()
     assert int(resumen["viviendas"].iloc[0]) == int(postal["viviendas"].sum())
+
+    presion = queries.presion_habitacional_secciones()
+    assert len(presion) == 275
+    assert {"vv_registradas", "vv_por_1000_hab", "esfuerzo_pct", "indice_presion", "geojson"} <= set(presion.columns)
+    assert presion["indice_presion"].notna().sum() >= 200
+    vv_asignadas = int(presion["vv_registradas"].sum())
+    assert 0 < vv_asignadas <= int(resumen["viviendas"].iloc[0])
+
+    barrios = queries.viviendas_vacacionales_por_barrio()
+    assert not barrios.empty
+    assert int(barrios["vv_registradas"].sum()) == vv_asignadas
 
 
 def test_autonomos_sectores_uses_latest_mart_year() -> None:
