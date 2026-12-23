@@ -392,7 +392,11 @@ def presion_habitacional_secciones() -> pd.DataFrame:
             p.renta_neta_media_hogar,
             p.esfuerzo_pct,
             s.indice_presion,
-            ST_AsGeoJSON(ST_SimplifyPreserveTopology(g.geometry, 0.0001)) AS geojson
+            ST_AsGeoJSON(ST_SimplifyPreserveTopology(g.geometry, 0.0001)) AS geojson,
+            ST_YMin(g.geometry) AS min_lat,
+            ST_YMax(g.geometry) AS max_lat,
+            ST_XMin(g.geometry) AS min_lon,
+            ST_XMax(g.geometry) AS max_lon
         FROM perfil p
         LEFT JOIN scored s ON p.seccion_code = s.seccion_code
         JOIN {secciones} g ON p.geocode = g.geocode

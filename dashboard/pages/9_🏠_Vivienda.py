@@ -5,9 +5,11 @@ import json
 import os
 import sys
 
+import folium
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from streamlit_folium import st_folium
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.queries import (
@@ -154,6 +156,7 @@ metricos = {
 metric_label = st.selectbox("Indicador del mapa", list(metricos), index=0)
 metric_col = metricos[metric_label]
 df_mapa = df_presion.dropna(subset=[metric_col]).copy()
+q1, q2, q3 = [float(df_mapa[metric_col].quantile(q)) for q in (0.25, 0.5, 0.75)]
 
 
 def _fmt_dato(valor, sufijo: str = "", decimales: int = 1) -> str:
@@ -164,54 +167,58 @@ def _fmt_dato(valor, sufijo: str = "", decimales: int = 1) -> str:
     return f"{valor:.{decimales}f}{sufijo}"
 
 
-df_mapa["Distrito"] = df_mapa["distrito_label"].str.split(" - ").str[0]
-df_mapa["Población"] = df_mapa["poblacion"].map(lambda v: _fmt_int(int(v)))
-df_mapa["VV georreferenciadas"] = df_mapa["vv_georreferenciadas"].astype(int)
-df_mapa["VV / 1.000 hab."] = df_mapa["vv_georreferenciadas_por_1000_hab"].map(lambda v: _fmt_dato(v))
-df_mapa["Alquiler mensual (€)"] = df_mapa["alquiler_mes_med"].map(lambda v: _fmt_dato(v, decimales=0))
-df_mapa["Esfuerzo (%)"] = df_mapa["esfuerzo_pct"].map(lambda v: _fmt_dato(v))
-df_mapa["Índice de presión"] = df_mapa["indice_presion"].map(lambda v: _fmt_dato(v))
+def _color_mapa(valor: float) -> str:
+    if valor <= q1:
+        return "#22c55e"
+    if valor <= q2:
+        return "#eab308"
+    if valor <= q3:
+        return "#f59e0b"
+    return "#ef4444"
 
-features = [
-    {
-        "type": "Feature",
-        "id": row["seccion_code"],
-        "properties": {"seccion_code": row["seccion_code"]},
-        "geometry": json.loads(row["geojson"]),
-    }
-    for _, row in df_mapa.iterrows()
-]
-geojson = {"type": "FeatureCollection", "features": features}
 
-fig_mapa = px.choropleth_map(
-    df_mapa,
-    geojson=geojson,
-    locations="seccion_code",
-    featureidkey="properties.seccion_code",
-    color=metric_col,
-    hover_name="seccion_label",
-    hover_data={
-        "Distrito": True,
-        "Población": True,
-        "VV georreferenciadas": True,
-        "VV / 1.000 hab.": True,
-        "Alquiler mensual (€)": True,
-        "Esfuerzo (%)": True,
-        "Índice de presión": True,
-    },
-    color_continuous_scale=["#22c55e", "#eab308", "#f59e0b", "#ef4444"],
-    opacity=0.65,
-    zoom=11.5,
-    center={"lat": 28.12, "lon": -15.43},
-    map_style="carto-darkmatter",
-    labels={metric_col: metric_label},
+m = folium.Map(
+    location=[28.12, -15.43],
+    zoom_start=12,
+    tiles="OpenStreetMap",
+    control_scale=True,
 )
-fig_mapa.update_layout(
-    margin=dict(l=0, r=0, t=0, b=0),
-    height=600,
-    coloraxis_colorbar=dict(title=metric_label),
-)
-st.plotly_chart(fig_mapa, width="stretch")
+for _, row in df_mapa.iterrows():
+    color = _color_mapa(float(row[metric_col]))
+    popup = (
+        f"<b>{row['seccion_label']}</b><br>"
+        f"Distrito: {row['distrito_label'].split(' - ')[0]}<br>"
+        f"Población: {_fmt_int(int(row['poblacion']))}<br>"
+        f"VV georreferenciadas: {int(row['vv_georreferenciadas'])}<br>"
+        f"VV / 1.000 hab.: {_fmt_dato(row['vv_georreferenciadas_por_1000_hab'])}<br>"
+        f"Alquiler mensual: {_fmt_dato(row['alquiler_mes_med'], ' €', 0)}<br>"
+        f"Esfuerzo: {_fmt_dato(row['esfuerzo_pct'], ' %')}<br>"
+        f"Índice presión: {_fmt_dato(row['indice_presion'])}"
+    )
+    folium.GeoJson(
+        json.loads(row["geojson"]),
+        style_function=lambda feature, color=color: {
+            "fillColor": color,
+            "color": color,
+            "weight": 0.6,
+            "fillOpacity": 0.6,
+        },
+        popup=folium.Popup(popup, max_width=280),
+    ).add_to(m)
+
+legend_html = f"""<div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+    background:rgba(255,255,255,0.92);padding:10px;border-radius:5px;color:#111;font-size:12px;border:1px solid #ccc;">
+    <b>{metric_label}</b><br>
+    <span style="color:#22c55e;">■</span> ≤ {q1:.1f}<br>
+    <span style="color:#eab308;">■</span> {q1:.1f} – {q2:.1f}<br>
+    <span style="color:#f59e0b;">■</span> {q2:.1f} – {q3:.1f}<br>
+    <span style="color:#ef4444;">■</span> &gt; {q3:.1f}</div>"""
+m.get_root().html.add_child(folium.Element(legend_html))
+m.fit_bounds([
+    [float(df_mapa["min_lat"].min()), float(df_mapa["min_lon"].min())],
+    [float(df_mapa["max_lat"].max()), float(df_mapa["max_lon"].max())],
+])
+st_folium(m, width="stretch", height=560, key=f"mapa_presion_{metric_col}")
 
 vv_asignadas = int(df_presion["vv_georreferenciadas"].sum())
 pct_asignadas = round(100.0 * vv_asignadas / vv_total, 1) if vv_total else 0.0
