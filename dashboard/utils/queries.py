@@ -239,6 +239,86 @@ def vivienda_vacacional_estacionalidad() -> pd.DataFrame:
         ORDER BY month""")
 
 
+# ── Vivienda (alquiler, compraventa, registro VV) ────────────────────────
+
+
+def serpavi_alquiler_evolucion() -> pd.DataFrame:
+    mart = _artifact("serpavi-alquiler", "mart", "mart_serpavi_alquiler_secciones.parquet")
+    return query(f"""SELECT year,
+        count(*) FILTER (WHERE alquiler_m2_med IS NOT NULL) AS secciones,
+        round(sum(n_testigos)) AS testigos,
+        round(median(alquiler_m2_med), 2) AS mediana_secciones,
+        round(median(alquiler_mes_med), 0) AS mediana_mes_secciones
+        FROM {mart}
+        WHERE tipo_vivienda='VC'
+        GROUP BY year ORDER BY year""")
+
+
+def serpavi_alquiler_por_distrito() -> pd.DataFrame:
+    mart = _artifact("serpavi-alquiler", "mart", "mart_serpavi_alquiler_secciones.parquet")
+    return query(f"""SELECT h.distrito_label AS distrito,
+        count(*) AS secciones,
+        sum(s.n_testigos) AS testigos,
+        round(sum(s.alquiler_m2_med * s.n_testigos) / NULLIF(sum(s.n_testigos), 0), 2) AS alquiler_m2_med_pond,
+        round(sum(s.alquiler_mes_med * s.n_testigos) / NULLIF(sum(s.n_testigos), 0), 0) AS alquiler_mes_med_pond
+        FROM {mart} s
+        JOIN {legacy_source("geografia/dim_hierarchy.parquet")} h ON s.seccion_code=h.seccion_code
+        WHERE s.year=(SELECT max(year) FROM {mart})
+          AND s.tipo_vivienda='VC'
+          AND s.alquiler_m2_med IS NOT NULL
+          AND s.n_testigos>0
+        GROUP BY h.distrito_label
+        ORDER BY alquiler_m2_med_pond DESC""")
+
+
+def esfuerzo_alquiler_secciones() -> pd.DataFrame:
+    alquiler = _artifact("serpavi-alquiler", "mart", "mart_serpavi_alquiler_secciones.parquet")
+    renta = _artifact("renta-media-secciones", "mart", "mart_renta_media_secciones.parquet")
+    return query(f"""WITH alq AS (
+            SELECT * FROM {alquiler} WHERE tipo_vivienda='VC' AND alquiler_mes_med IS NOT NULL
+        ),
+        ren AS (SELECT * FROM {renta})
+        SELECT s.seccion_code,
+            h.distrito_label AS distrito,
+            s.year,
+            s.alquiler_mes_med,
+            r.renta_neta_media_hogar,
+            round(100.0 * s.alquiler_mes_med * 12 / NULLIF(r.renta_neta_media_hogar, 0), 1) AS esfuerzo_pct
+        FROM alq s
+        JOIN ren r ON s.seccion_code=r.seccion_code AND r.year=s.year
+        JOIN {legacy_source("geografia/dim_hierarchy.parquet")} h ON s.seccion_code=h.seccion_code
+        WHERE s.year=(SELECT max(year) FROM ren)
+          AND r.renta_neta_media_hogar>0
+        ORDER BY esfuerzo_pct DESC""")
+
+
+def compraventas_precio_evolucion() -> pd.DataFrame:
+    mart = _artifact("registradores-compraventas", "mart", "mart_compraventas_residencial.parquet")
+    return query(f"""SELECT year, quarter, periodo,
+        max(CASE WHEN ambito='provincia' THEN viviendas_precio_m2 END) AS las_palmas,
+        max(CASE WHEN ambito='comunidad' THEN viviendas_precio_m2 END) AS canarias,
+        max(CASE WHEN ambito='nacional' THEN viviendas_precio_m2 END) AS espana,
+        max(CASE WHEN ambito='provincia' THEN viviendas_num END) AS las_palmas_transacciones
+        FROM {mart}
+        GROUP BY year, quarter, periodo
+        ORDER BY year, quarter""")
+
+
+def viviendas_vacacionales_postal() -> pd.DataFrame:
+    mart = _artifact("registro-viviendas-vacacionales", "mart", "mart_viviendas_vacacionales_postal.parquet")
+    return query(f"""SELECT codigo_postal, viviendas, plazas,
+        con_coordenadas, coord_en_gran_canaria, pct_con_coordenadas
+        FROM {mart}
+        ORDER BY viviendas DESC, codigo_postal""")
+
+
+def viviendas_vacacionales_resumen() -> pd.DataFrame:
+    mart = _artifact("registro-viviendas-vacacionales", "mart", "mart_viviendas_vacacionales_resumen.parquet")
+    return query(f"""SELECT viviendas, plazas, con_coordenadas,
+        coord_en_gran_canaria, pct_con_coordenadas
+        FROM {mart}""")
+
+
 # ── Movilidad ─────────────────────────────────────────────────────────────
 
 

@@ -3,9 +3,9 @@
   "municipio": "Las Palmas de Gran Canaria",
   "codigo_ine": "35016",
   "nuts3": "ES704",
-  "ultima_actualizacion": "2026-12-16",
-  "total_datasets": 28,
-  "total_queries": 46,
+  "ultima_actualizacion": "2026-12-23",
+  "total_datasets": 32,
+  "total_queries": 51,
   "total_ingest_scripts": 15,
   "catalogos_api": {
     "laspalmasgc": "http://apidatosabiertos.laspalmasgc.es/api/3/action (CKAN DataStore)",
@@ -57,6 +57,27 @@
       "type": "SDMX",
       "n_datasets": 28,
       "note": "Dati provinciali ES704 (Las Palmas). Contesto comparativo."
+    },
+    {
+      "id": "mivau",
+      "name": "Ministerio de Vivienda y Agenda Urbana",
+      "portal": "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi",
+      "type": "SERPAVI Excel/XLSX + visores",
+      "note": "Alquiler de vivienda habitual por seccion censal; datos fiscales 2011-2024."
+    },
+    {
+      "id": "registradores",
+      "name": "Colegio de Registradores de Espana",
+      "portal": "https://opendata.registradores.org/",
+      "type": "Open data CSV (ODbL)",
+      "note": "Compraventas residenciales por provincia, comunidad y nacional; serie trimestral."
+    },
+    {
+      "id": "canarias",
+      "name": "Gobierno de Canarias - datos abiertos",
+      "portal": "https://datos.canarias.es/catalogos/general/",
+      "type": "CKAN",
+      "note": "Registro General Turistico: viviendas vacacionales inscritas."
     }
   ],
   "datasets": {
@@ -525,6 +546,109 @@
         "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_mensile.parquet",
         "artifacts/mart/turismo-vivienda-vacacional/2026/mart_vivienda_vacacional_estacional.parquet"
       ]
+    },
+    "serpavi_alquiler": {
+      "source": "mivau",
+      "id": "SERPAVI 2011-2024",
+      "title": "Alquiler de vivienda habitual por seccion censal (SERPAVI)",
+      "url_csv": "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx",
+      "granularity": "seccion censal x ano x tipo de vivienda",
+      "years": "2011-2024",
+      "measures": [
+        "n_testigos",
+        "alquiler_m2_med",
+        "alquiler_m2_p25",
+        "alquiler_m2_p75",
+        "alquiler_mes_med",
+        "alquiler_mes_p25",
+        "alquiler_mes_p75",
+        "superficie_med",
+        "superficie_p25",
+        "superficie_p75"
+      ],
+      "updated": "2026-12-23",
+      "migrated": true,
+      "dataset_slug": "serpavi-alquiler",
+      "artifacts": [
+        "artifacts/clean/serpavi-alquiler/2024/serpavi_alquiler_2024_clean.parquet",
+        "artifacts/mart/serpavi-alquiler/2024/mart_serpavi_alquiler_secciones.parquet"
+      ],
+      "note": "Canones declarados de vivienda habitual (fiscal); 273 secciones en LPGC, 271 con datos; 2023 VC suma 20.438 testigos."
+    },
+    "renta_media_secciones": {
+      "source": "istac",
+      "id": "ISTAC/E30325A_000054",
+      "title": "Indicadores de renta media y mediana. Secciones de Canarias. Ano 2023",
+      "url_csv": "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000054/1.0.csv",
+      "granularity": "seccion censal x medida",
+      "years": "2023",
+      "measures": [
+        "RENTA_NETA_MEDIA_HOGAR",
+        "RENTA_NETA_MEDIA_PERSONA",
+        "RENTA_NETA_UNIDAD_CONSUMO_MEDIA",
+        "RENTA_NETA_UNIDAD_CONSUMO_MEDIANA",
+        "RENTA_BRUTA_MEDIA_HOGAR",
+        "RENTA_BRUTA_MEDIA_PERSONA"
+      ],
+      "updated": "2026-12-23",
+      "migrated": true,
+      "dataset_slug": "renta-media-secciones",
+      "artifacts": [
+        "artifacts/clean/renta-media-secciones/2023/renta_media_secciones_2023_clean.parquet",
+        "artifacts/mart/renta-media-secciones/2023/mart_renta_media_secciones.parquet"
+      ],
+      "note": "Nivel de renta en euros por seccion censal (278 secciones LPGC); complementa renta-secciones (composicion porcentual)."
+    },
+    "registradores_compraventas": {
+      "source": "registradores",
+      "id": "RP_ComprvResid_2007-2t2026",
+      "title": "Compraventas de inmuebles de uso residencial por provincia",
+      "url_csv": "https://opendata.registradores.org/data-integration/compraventas-residencial-trimestres-provincias-es/RP_ComprvResid_2007-2t2026.csv",
+      "granularity": "trimestre x ambito (provincia Las Palmas, Canarias, nacional)",
+      "years": "2007-2026",
+      "measures": [
+        "viviendas_num",
+        "viviendas_importe",
+        "viviendas_precio_m2",
+        "garajes_num",
+        "garajes_importe",
+        "garajes_precio_m2",
+        "trasteros_num",
+        "trasteros_importe",
+        "trasteros_precio_m2"
+      ],
+      "updated": "2026-12-23",
+      "migrated": true,
+      "dataset_slug": "registradores-compraventas",
+      "artifacts": [
+        "artifacts/clean/registradores-compraventas/2026/compraventas_residencial_2026_clean.parquet",
+        "artifacts/mart/registradores-compraventas/2026/mart_compraventas_residencial.parquet"
+      ],
+      "note": "Precio declarado en escritura; sin detalle municipal/barrio. Verificar semantica temporal (recuentos/importes parecen moviles 12 meses)."
+    },
+    "registro_viviendas_vacacionales": {
+      "source": "canarias",
+      "id": "9f4355a2-d086-4384-ba72-d8c99aa2d544",
+      "title": "Viviendas vacacionales inscritas en el Registro General Turistico de Canarias",
+      "url_csv": "https://datos.canarias.es/catalogos/general/dataset/9f4355a2-d086-4384-ba72-d8c99aa2d544/resource/8ff8cc43-c00b-4513-8f42-a5b961c579e1/download/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro-genera.csv",
+      "granularity": "establecimiento (corte)",
+      "years": "2026",
+      "measures": [
+        "plazas",
+        "dormitorios_individuales",
+        "dormitorios_dobles",
+        "latitud",
+        "longitud"
+      ],
+      "updated": "2026-12-23",
+      "migrated": true,
+      "dataset_slug": "registro-viviendas-vacacionales",
+      "artifacts": [
+        "artifacts/clean/registro-viviendas-vacacionales/2026/viviendas_vacacionales_registro_2026_clean.parquet",
+        "artifacts/mart/registro-viviendas-vacacionales/2026/mart_viviendas_vacacionales_postal.parquet",
+        "artifacts/mart/registro-viviendas-vacacionales/2026/mart_viviendas_vacacionales_resumen.parquet"
+      ],
+      "note": "Corte 2026-12-23: 4.735 viviendas únicas y 19.678 plazas en LPGC (8 IDs duplicados eliminados); 65,6% con coordenadas válidas. Registrada != activa."
     }
   }
 }

@@ -1,0 +1,109 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "viviendas_vacacionales_registro"
+  source_id: "canarias"
+  tags: [vivienda, turismo, vivienda-vacacional, registro, canarias, las-palmas]
+  category: vivienda
+  description: "Viviendas vacacionales inscritas en el Registro General Turistico de Canarias en Las Palmas de Gran Canaria."
+  years: [2026]
+  time_coverage:
+    start_year: 2026
+    end_year: 2026
+
+# Fuente: Gobierno de Canarias, datos abiertos (corte; actualizacion frecuente).
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "registro_viviendas_vacacionales_canarias"
+      type: "http_file"
+      client:
+        timeout: 180
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/catalogos/general/dataset/9f4355a2-d086-4384-ba72-d8c99aa2d544/resource/8ff8cc43-c00b-4513-8f42-a5b961c579e1/download/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro-genera.csv"
+        filename: "registro_viviendas_vacacionales_canarias.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "registro_viviendas_vacacionales_canarias.csv"
+    delim: ";"
+    encoding: "utf-8"
+    header: true
+    columns:
+      establecimiento_id: VARCHAR
+      nombre_comercial: VARCHAR
+      modalidad: VARCHAR
+      tipologia: VARCHAR
+      clasificacion: VARCHAR
+      direccion: VARCHAR
+      isla: VARCHAR
+      provincia: VARCHAR
+      municipio: VARCHAR
+      localidad: VARCHAR
+      codigo_postal: VARCHAR
+      dormitorios_individuales: VARCHAR
+      dormitorios_dobles: VARCHAR
+      plazas: VARCHAR
+      longitud: VARCHAR
+      latitud: VARCHAR
+  required_columns:
+    - establecimiento_id
+    - modalidad
+    - tipologia
+    - clasificacion
+    - direccion
+    - municipio
+    - localidad
+    - codigo_postal
+    - dormitorios_individuales
+    - dormitorios_dobles
+    - plazas
+    - longitud
+    - latitud
+    - tiene_coordenadas
+    - coord_en_gran_canaria
+  validate:
+    primary_key: [establecimiento_id]
+    not_null: [establecimiento_id]
+    min_rows: 4500
+
+mart:
+  tables:
+    - name: "mart_viviendas_vacacionales_postal"
+      sql: "sql/mart_viviendas_vacacionales_postal.sql"
+    - name: "mart_viviendas_vacacionales_resumen"
+      sql: "sql/mart_viviendas_vacacionales_resumen.sql"
+  required_tables:
+    - "mart_viviendas_vacacionales_postal"
+    - "mart_viviendas_vacacionales_resumen"
+  validate:
+    table_rules:
+      mart_viviendas_vacacionales_postal:
+        required_columns:
+          - codigo_postal
+          - viviendas
+          - plazas
+          - con_coordenadas
+          - coord_en_gran_canaria
+          - pct_con_coordenadas
+        primary_key: [codigo_postal]
+        not_null: [codigo_postal, viviendas]
+        min_rows: 30
+      mart_viviendas_vacacionales_resumen:
+        required_columns:
+          - viviendas
+          - plazas
+          - con_coordenadas
+          - coord_en_gran_canaria
+          - pct_con_coordenadas
+        min_rows: 1
+
+validation:
+  fail_on_error: true

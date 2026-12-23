@@ -1,0 +1,87 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "serpavi_alquiler"
+  source_id: "mivau"
+  tags: [vivienda, alquiler, serpavi, secciones-censales, mivau, las-palmas]
+  category: vivienda
+  description: "Alquiler de vivienda habitual (mediana, P25, P75, testigos, superficie) por seccion censal en Las Palmas de Gran Canaria (SERPAVI, MIVAU, 2011-2024)."
+  years: [2024]
+  time_coverage:
+    start_year: 2011
+    end_year: 2024
+
+# Fuente: Ministerio de Vivienda y Agenda Urbana (SERPAVI).
+# Workbook oficial con hojas CCAA, Provincias, Municipios, Distritos y Secciones censales.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "serpavi_bd_2011_2024"
+      type: "http_file"
+      client:
+        timeout: 300
+        retries: 2
+        user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+      args:
+        url: "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx"
+        filename: "serpavi_bd_2011_2024.xlsx"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "serpavi_bd_2011_2024.xlsx"
+    header: true
+    sheet_name: "Secciones censales"
+  required_columns:
+    - year
+    - cpro
+    - litpro
+    - cumun
+    - litmun
+    - cusec
+    - seccion_code
+    - distrito_code
+    - metrica
+    - tipo_vivienda
+    - valor
+  validate:
+    primary_key: [year, seccion_code, metrica, tipo_vivienda]
+    not_null: [year, seccion_code, metrica, tipo_vivienda]
+    min_rows: 35000
+
+mart:
+  tables:
+    - name: "mart_serpavi_alquiler_secciones"
+      sql: "sql/mart_serpavi_alquiler_secciones.sql"
+  required_tables:
+    - "mart_serpavi_alquiler_secciones"
+  validate:
+    table_rules:
+      mart_serpavi_alquiler_secciones:
+        required_columns:
+          - year
+          - seccion_code
+          - distrito_code
+          - cusec
+          - tipo_vivienda
+          - n_testigos
+          - alquiler_m2_med
+          - alquiler_m2_p25
+          - alquiler_m2_p75
+          - alquiler_mes_med
+          - alquiler_mes_p25
+          - alquiler_mes_p75
+          - superficie_med
+          - superficie_p25
+          - superficie_p75
+        primary_key: [year, seccion_code, tipo_vivienda]
+        not_null: [year, seccion_code, tipo_vivienda]
+        min_rows: 6000
+
+validation:
+  fail_on_error: true

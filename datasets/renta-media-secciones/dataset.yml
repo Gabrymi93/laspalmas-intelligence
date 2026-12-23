@@ -1,0 +1,80 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "renta_media_secciones"
+  source_id: "istac"
+  tags: [economia, renta, secciones-censales, istac, las-palmas]
+  category: economia
+  description: "Indicadores de renta media y mediana por seccion censal de Las Palmas de Gran Canaria (ISTAC E30325A_000054, ano 2023)."
+  years: [2023]
+  time_coverage:
+    start_year: 2023
+    end_year: 2023
+
+# Fuente: ISTAC, Indicadores de renta media y mediana. Secciones de Canarias. Ano 2023.
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "renta_media_secciones_2023"
+      type: "http_file"
+      inject_column: {year: "2023"}
+      client:
+        timeout: 120
+        retries: 2
+      args:
+        url: "https://datos.canarias.es/api/estadisticas/statistical-resources/v1.0/datasets/ISTAC/E30325A_000054/1.0.csv"
+        filename: "renta_media_secciones_2023.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "renta_media_secciones_2023.csv"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - year
+    - territorio
+    - territorio_code
+    - seccion_code
+    - medida
+    - medida_code
+    - valor
+    - confidencialidad_observacion
+    - estado_observacion
+    - unidad_medida
+    - multiplicador_unidad
+  validate:
+    primary_key: [year, seccion_code, medida_code]
+    not_null: [year, seccion_code, medida_code]
+    min_rows: 1600
+
+mart:
+  tables:
+    - name: "mart_renta_media_secciones"
+      sql: "sql/mart_renta_media_secciones.sql"
+  required_tables:
+    - "mart_renta_media_secciones"
+  validate:
+    table_rules:
+      mart_renta_media_secciones:
+        required_columns:
+          - year
+          - seccion_code
+          - renta_neta_media_hogar
+          - renta_neta_media_persona
+          - renta_neta_uc_media
+          - renta_neta_uc_mediana
+          - renta_bruta_media_hogar
+          - renta_bruta_media_persona
+        primary_key: [year, seccion_code]
+        not_null: [year, seccion_code, renta_neta_media_hogar]
+        min_rows: 270
+
+validation:
+  fail_on_error: true

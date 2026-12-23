@@ -32,6 +32,12 @@ DATAFRAME_QUERIES = [
     "spesa_per_paese",
     "vivienda_vacacional_trend",
     "vivienda_vacacional_estacionalidad",
+    "serpavi_alquiler_evolucion",
+    "serpavi_alquiler_por_distrito",
+    "esfuerzo_alquiler_secciones",
+    "compraventas_precio_evolucion",
+    "viviendas_vacacionales_postal",
+    "viviendas_vacacionales_resumen",
     "accidentes_evolucion",
     "accidentes_franja_horaria",
     "gtfs_paradas_map",
@@ -142,6 +148,28 @@ def test_dashboard_queries_use_migrated_artifacts() -> None:
         "ORDER BY year DESC, month DESC LIMIT 1"
     )
     assert queries.vivienda_vacacional_trend()["periodo"].iloc[-1] == latest_vivienda
+
+
+def test_vivienda_queries_use_new_artifacts() -> None:
+    evol = queries.serpavi_alquiler_evolucion()
+    assert int(evol["year"].max()) == int(sources.latest_period("serpavi-alquiler"))
+    assert evol["mediana_secciones"].notna().all()
+
+    distritos = queries.serpavi_alquiler_por_distrito()
+    assert len(distritos) == 5
+    assert {"distrito", "alquiler_m2_med_pond", "testigos"} <= set(distritos.columns)
+
+    esfuerzo = queries.esfuerzo_alquiler_secciones()
+    assert not esfuerzo.empty
+    assert {"seccion_code", "distrito", "alquiler_mes_med", "renta_neta_media_hogar", "esfuerzo_pct"} <= set(esfuerzo.columns)
+
+    compra = queries.compraventas_precio_evolucion()
+    assert compra["periodo"].max() == sources.latest_period("registradores-compraventas")
+    assert {"las_palmas", "canarias", "espana"} <= set(compra.columns)
+
+    resumen = queries.viviendas_vacacionales_resumen()
+    postal = queries.viviendas_vacacionales_postal()
+    assert int(resumen["viviendas"].iloc[0]) == int(postal["viviendas"].sum())
 
 
 def test_autonomos_sectores_uses_latest_mart_year() -> None:

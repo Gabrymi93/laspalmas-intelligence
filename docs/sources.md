@@ -6,6 +6,9 @@
 | **Ayuntamiento LPGC** (datosabiertos.laspalmasgc.es) | WordPress/Viavansi | ~200 datasets | DCAT RDF + CKAN DataStore API |
 | **SITCAN** (opendata.sitcan.es) | CKAN geo | 174 datasets | Descarga ZIP (SHP) |
 | **Eurostat** | SDMX | 28 datasets NUTS-3 | MCP connector |
+| **MIVAU** (SERPAVI) | Excel/XLSX + visores | Alquiler por sección censal | Workbook 2011-2024 (68 MB) |
+| **Colegio de Registradores** (opendata.registradores.org) | Open data CSV (ODbL) | Compraventas residenciales | CSV trimestral por provincia/CCAA/país |
+| **Gobierno de Canarias** (datos.canarias.es) | CKAN | Registro General Turístico | CSV/XLSX/JSON |
 
 ## Endpoints API
 
@@ -22,6 +25,24 @@
 
 ### SITCAN
 - **CKAN**: `https://opendata.sitcan.es/api/3/action`
+
+### MIVAU — SERPAVI
+- **Portal**: `https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi`
+- **Workbook**: `https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx`
+- Hoja `Secciones censales` (formato ancho; unpivot en `datasets/serpavi-alquiler/sql/clean.sql`).
+
+### Colegio de Registradores
+- **Portal open data**: `https://opendata.registradores.org/`
+- **CSV**: `https://opendata.registradores.org/data-integration/compraventas-residencial-trimestres-provincias-es/RP_ComprvResid_2007-2t2026.csv`
+- Requiere User-Agent de navegador (WAF); el CSV está separado por `;`.
+
+### Gobierno de Canarias — Registro General Turístico
+- **Dataset**: `https://datos.canarias.es/catalogos/general/dataset/establecimientos-extrahoteleros-de-tipologia-vivienda-vacacional-inscritos-en-el-registro`
+- Corte de viviendas vacacionales inscritas, con latitud/longitud.
+
+### Nuevos datasets (pipeline toolkit)
+Los cuatro datasets de vivienda usan `datasets/<slug>/dataset.yml` y se ejecutan
+con `make run/<slug>` (no tienen script en `ingest/`).
 
 ## Scripts de ingest
 

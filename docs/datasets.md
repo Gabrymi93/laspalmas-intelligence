@@ -19,6 +19,10 @@
 | Turismo | Vivienda vacacional | 540 | 2019-2026 | LPGC, mensual | ISTAC |
 | Economía | Renta bruta por municipio | 45 | 2015-2023 | LPGC por fuente | ISTAC |
 | Economía | Renta bruta por sección censal | 12.395 | 2015-2023 | 281 secciones LPGC | ISTAC |
+| Economía | Renta media y mediana por sección censal | 278 | 2023 | 278 secciones LPGC | ISTAC |
+| Vivienda | Alquiler SERPAVI por sección censal | 7.528 (mart) | 2011-2024 | sección × año × tipo | MIVAU |
+| Vivienda | Compraventas residenciales (Las Palmas, Canarias, España) | 234 | 2007-2026-T2 | trimestre × ámbito | Registradores |
+| Vivienda | Viviendas vacacionales registradas | 4.735 | corte 2026-12-23 | establecimiento | Gob. Canarias |
 | Economía | Empresas por estrato asalariados | 605 | 2012-2026 | LPGC, mensual | ISTAC |
 | Economía | Autónomos (cuenta propia) | 114 | 2011-2026 | LPGC, trimestral | ISTAC |
 | Seguridad | Atestados accidentes | 76.178 | 1998-2016 | LPGC, calle | Ayto LPGC |
@@ -35,6 +39,6 @@
 | Ambiente | Calidad aire: estaciones Gob. de Canarias | 118.840 | 2025-07 → 2026-05 | estación × parámetro | Ayto LPGC |
 | Ambiente | Ubicación estaciones calidad del aire | 4 | 2026 | estación (lat/lon) | Ayto LPGC |
 
-**Total**: 30 datasets, ~575K registros.
+**Total**: 36 filas de cobertura (32 datasets en el catálogo), ~630K registros.
 
 > Nota: los valores numéricos son lecturas crudas del sensor (sin factor de escala, pueden incluir negativos).

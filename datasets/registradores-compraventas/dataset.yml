@@ -1,0 +1,107 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "compraventas_residencial"
+  source_id: "registradores"
+  tags: [vivienda, compraventas, precios, registradores, las-palmas]
+  category: vivienda
+  description: "Compraventas de inmuebles de uso residencial por provincia (Las Palmas), comunidad (Canarias) y Espana (Colegio de Registradores)."
+  years: [2026]
+  time_coverage:
+    start_year: 2007
+    end_year: 2026
+
+# Fuente: Colegio de Registradores, open data (ODbL).
+# Serie trimestral; ver notas sobre la semantica de los valores (ultimos doce meses).
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "registradores_compraventas_residencial"
+      type: "http_file"
+      client:
+        timeout: 120
+        retries: 2
+        user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+      args:
+        url: "https://opendata.registradores.org/data-integration/compraventas-residencial-trimestres-provincias-es/RP_ComprvResid_2007-2t2026.csv"
+        filename: "registradores_compraventas_residencial.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "config_only"
+    mode: "explicit"
+    include:
+      - "registradores_compraventas_residencial.csv"
+    delim: ";"
+    encoding: "utf-8"
+    header: true
+    columns:
+      ano: VARCHAR
+      trim: VARCHAR
+      geo: VARCHAR
+      cod_ca: VARCHAR
+      ca: VARCHAR
+      cod_prv: VARCHAR
+      prv: VARCHAR
+      viv_num: VARCHAR
+      viv_imp: VARCHAR
+      viv_pm2: VARCHAR
+      gar_num: VARCHAR
+      gar_imp: VARCHAR
+      gar_pm2: VARCHAR
+      tras_num: VARCHAR
+      tras_imp: VARCHAR
+      tras_pm2: VARCHAR
+      extra: VARCHAR
+  required_columns:
+    - year
+    - quarter
+    - ambito
+    - cod_ca
+    - ca
+    - cod_prv
+    - prv
+    - viviendas_num
+    - viviendas_importe
+    - viviendas_precio_m2
+    - garajes_num
+    - garajes_importe
+    - garajes_precio_m2
+    - trasteros_num
+    - trasteros_importe
+    - trasteros_precio_m2
+  validate:
+    primary_key: [year, quarter, ambito]
+    not_null: [year, quarter, ambito, viviendas_num, viviendas_precio_m2]
+    min_rows: 200
+
+mart:
+  tables:
+    - name: "mart_compraventas_residencial"
+      sql: "sql/mart_compraventas_residencial.sql"
+  required_tables:
+    - "mart_compraventas_residencial"
+  validate:
+    table_rules:
+      mart_compraventas_residencial:
+        required_columns:
+          - year
+          - quarter
+          - periodo
+          - ambito
+          - cod_ca
+          - ca
+          - cod_prv
+          - prv
+          - viviendas_num
+          - viviendas_importe
+          - viviendas_precio_m2
+        primary_key: [year, quarter, ambito]
+        not_null: [year, quarter, ambito, viviendas_num, viviendas_precio_m2]
+        min_rows: 230
+
+validation:
+  fail_on_error: true
