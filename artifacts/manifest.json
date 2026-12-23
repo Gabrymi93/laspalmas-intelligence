@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T12:44:48.222428+00:00",
-  "git_commit": "14fefa3",
+  "generated_at": "2026-12-23T12:59:37.231059+00:00",
+  "git_commit": "f7e534d",
   "git_dirty": false,
   "coverage": {
     "poblacion-serie-historica": {
@@ -600,17 +600,17 @@
         "cod_prv",
         "prv",
         "viviendas_num",
-        "viviendas_importe",
+        "viviendas_importe_medio",
         "viviendas_precio_m2",
         "garajes_num",
-        "garajes_importe",
+        "garajes_importe_medio",
         "garajes_precio_m2",
         "trasteros_num",
-        "trasteros_importe",
+        "trasteros_importe_medio",
         "trasteros_precio_m2"
       ],
-      "bytes": 9636,
-      "sha256": "6abf722f3ace8edb114c29933b6831b5ed663880f4ec48bccc0d03ff1eab4759"
+      "bytes": 9672,
+      "sha256": "6d6f974547d9bcc8e3f95b6f744d1c34ba043d44066d374c77e4f3e0ed82f56f"
     },
     {
       "dataset": "registradores-compraventas",
@@ -630,17 +630,17 @@
         "cod_prv",
         "prv",
         "viviendas_num",
-        "viviendas_importe",
+        "viviendas_importe_medio",
         "viviendas_precio_m2",
         "garajes_num",
-        "garajes_importe",
+        "garajes_importe_medio",
         "garajes_precio_m2",
         "trasteros_num",
-        "trasteros_importe",
+        "trasteros_importe_medio",
         "trasteros_precio_m2"
       ],
-      "bytes": 9912,
-      "sha256": "0304ccc4b891f90b6521498733c3bad794ec4467ff99a26002a270057fe3c079"
+      "bytes": 9948,
+      "sha256": "d6f92333af567d6f50b31e2dfa4be88732abca6b8dcb5a1fbf3a20e790423ddc"
     },
     {
       "dataset": "registro-viviendas-vacacionales",
