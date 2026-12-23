@@ -44,6 +44,14 @@
 Los cuatro datasets de vivienda usan `datasets/<slug>/dataset.yml` y se ejecutan
 con `make run/<slug>` (no tienen script en `ingest/`).
 
+### Geocodificación de viviendas vacacionales
+- `ingest/geocode_viviendas_vacacionales.py` completa las VV sin coordenadas con
+  **CartoCiudad (IGN)**: `https://www.cartociudad.es/geocoder/api/geocoder/`
+- Salida: `parquet/vivienda/viviendas_vacacionales_geocodificadas.parquet` (una
+  fila por establecimiento, con coordenadas finales, origen y precisión).
+- Ejecutar con `make geocode_vv`; es incremental (reutiliza resultados previos).
+- Se usa `direccion` + `codigo_postal` y se valida `muniCode=35016` / `provinceCode=35`.
+
 ## Scripts de ingest
 
 Cada script en `ingest/` descarga de una fuente y produce archivos Parquet en `parquet/`.
@@ -64,3 +72,4 @@ Cada script en `ingest/` descarga de una fuente y produce archivos Parquet en `p
 | `fetch_sitycleta.py` | Ayto LPGC | Estaciones Sitycleta |
 | `fetch_callejero.py` | Ayto LPGC | Callejero municipal |
 | `fetch_calidad_aire.py` | Ayto LPGC | Calidad del aire (Gemelo Digital: sensores propios + estaciones Gob. de Canarias) |
+| `geocode_viviendas_vacacionales.py` | IGN CartoCiudad | Coordenadas geocodificadas de VV sin lat/lon |

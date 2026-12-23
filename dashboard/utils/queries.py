@@ -315,15 +315,25 @@ def viviendas_vacacionales_postal() -> pd.DataFrame:
 
 def viviendas_vacacionales_resumen() -> pd.DataFrame:
     mart = _artifact("registro-viviendas-vacacionales", "mart", "mart_viviendas_vacacionales_resumen.parquet")
-    return query(f"""SELECT viviendas, plazas, con_coordenadas,
-        coord_en_gran_canaria, pct_con_coordenadas
-        FROM {mart}""")
+    geocod = legacy_source("vivienda/viviendas_vacacionales_geocodificadas.parquet")
+    return query(f"""WITH resumen AS (SELECT viviendas, plazas FROM {mart}),
+        geo AS (
+            SELECT count(*) AS total,
+                count(*) FILTER (WHERE latitud_final IS NOT NULL) AS con_coordenadas,
+                count(*) FILTER (WHERE coord_en_gran_canaria) AS coord_en_gran_canaria,
+                count(*) FILTER (WHERE origen_coordenada='geocodificada') AS geocodificadas,
+                count(*) FILTER (WHERE origen_coordenada='sin_coordenada') AS sin_coordenada
+            FROM {geocod}
+        )
+        SELECT r.viviendas, r.plazas, g.con_coordenadas, g.coord_en_gran_canaria,
+            g.geocodificadas, g.sin_coordenada,
+            round(100.0 * g.con_coordenadas / NULLIF(g.total, 0), 1) AS pct_con_coordenadas,
+            round(100.0 * g.coord_en_gran_canaria / NULLIF(g.total, 0), 1) AS pct_en_gran_canaria
+        FROM resumen r CROSS JOIN geo g""")
 
 
 def presion_habitacional_secciones() -> pd.DataFrame:
-    vv_clean = _artifact(
-        "registro-viviendas-vacacionales", "clean", "viviendas_vacacionales_registro_2026_clean.parquet"
-    )
+    vv_geocod = legacy_source("vivienda/viviendas_vacacionales_geocodificadas.parquet")
     alquiler = _artifact("serpavi-alquiler", "mart", "mart_serpavi_alquiler_secciones.parquet")
     renta = _artifact("renta-media-secciones", "mart", "mart_renta_media_secciones.parquet")
     secciones = legacy_source("geografia/secciones_lpgc.parquet")
@@ -332,9 +342,9 @@ def presion_habitacional_secciones() -> pd.DataFrame:
     poblacion = legacy_source("poblacion/poblacion_secciones.parquet")
     return query(f"""
         WITH vv_pts AS (
-            SELECT establecimiento_id, ST_Point(longitud, latitud) AS geom
-            FROM {vv_clean}
-            WHERE tiene_coordenadas AND coord_en_gran_canaria
+            SELECT establecimiento_id, ST_Point(longitud_final, latitud_final) AS geom
+            FROM {vv_geocod}
+            WHERE latitud_final IS NOT NULL AND longitud_final IS NOT NULL AND coord_en_gran_canaria
         ),
         vv_sec AS (
             SELECT ds.seccion_code, count(*) AS vv_georreferenciadas
@@ -405,15 +415,13 @@ def presion_habitacional_secciones() -> pd.DataFrame:
 
 
 def viviendas_vacacionales_por_barrio() -> pd.DataFrame:
-    vv_clean = _artifact(
-        "registro-viviendas-vacacionales", "clean", "viviendas_vacacionales_registro_2026_clean.parquet"
-    )
+    vv_geocod = legacy_source("vivienda/viviendas_vacacionales_geocodificadas.parquet")
     barrios = legacy_source("geografia/barrios_lpgc.parquet")
     return query(f"""
         WITH vv_pts AS (
-            SELECT establecimiento_id, ST_Point(longitud, latitud) AS geom
-            FROM {vv_clean}
-            WHERE tiene_coordenadas AND coord_en_gran_canaria
+            SELECT establecimiento_id, ST_Point(longitud_final, latitud_final) AS geom
+            FROM {vv_geocod}
+            WHERE latitud_final IS NOT NULL AND longitud_final IS NOT NULL AND coord_en_gran_canaria
         ),
         barrio_counts AS (
             SELECT b.geocode AS barrio_code, count(*) AS vv_georreferenciadas

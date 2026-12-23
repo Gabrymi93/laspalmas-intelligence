@@ -2,12 +2,12 @@
 -- Componentes: esfuerzo de alquiler (SERPAVI 2023 × renta neta del hogar ISTAC 2023)
 -- y viviendas vacacionales georreferenciadas por 1.000 habitantes (registro VV corte 2026-12-23
 -- + población 2022). El índice es la media de percentiles de ambos componentes entre las
--- secciones con datos. Las VV solo incluyen registros con coordenadas dentro de LPGC:
--- es un mínimo territorial, no el total del registro.
+-- secciones con datos. Las VV incluyen coordenadas del registro o geocodificadas
+-- (CartoCiudad) dentro de LPGC: las que siguen sin coordenada no se reparten.
 WITH vv_pts AS (
-    SELECT establecimiento_id, ST_Point(longitud, latitud) AS geom
-    FROM read_parquet('artifacts/clean/registro-viviendas-vacacionales/2026/viviendas_vacacionales_registro_2026_clean.parquet')
-    WHERE tiene_coordenadas AND coord_en_gran_canaria
+    SELECT establecimiento_id, ST_Point(longitud_final, latitud_final) AS geom
+    FROM read_parquet('parquet/vivienda/viviendas_vacacionales_geocodificadas.parquet')
+    WHERE latitud_final IS NOT NULL AND longitud_final IS NOT NULL AND coord_en_gran_canaria
 ),
 vv_sec AS (
     SELECT ds.seccion_code, count(*) AS vv_georreferenciadas
