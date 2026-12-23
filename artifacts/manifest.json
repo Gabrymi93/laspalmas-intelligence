@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T14:47:10.072588+00:00",
-  "git_commit": "969437a",
+  "generated_at": "2026-12-23T12:44:48.222428+00:00",
+  "git_commit": "14fefa3",
   "git_dirty": false,
   "coverage": {
     "poblacion-serie-historica": {
@@ -120,6 +120,40 @@
       "partial_years": [
         2016
       ]
+    },
+    "serpavi-alquiler": {
+      "name": "serpavi_alquiler",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal x tipo de vivienda",
+      "frequency": "annual",
+      "latest_period": "2024",
+      "partial_years": []
+    },
+    "renta-media-secciones": {
+      "name": "renta_media_secciones",
+      "scope": "Las Palmas de Gran Canaria (35016), secciones censales",
+      "grain": "anio x seccion censal",
+      "frequency": "annual",
+      "latest_period": "2023",
+      "partial_years": []
+    },
+    "registradores-compraventas": {
+      "name": "compraventas_residencial",
+      "scope": "Las Palmas (provincia), Canarias, Espana",
+      "grain": "trimestre x ambito",
+      "frequency": "quarterly",
+      "latest_period": "2026-Q2",
+      "partial_years": [
+        2026
+      ]
+    },
+    "registro-viviendas-vacacionales": {
+      "name": "viviendas_vacacionales_registro",
+      "scope": "Las Palmas de Gran Canaria (35016)",
+      "grain": "establecimiento",
+      "frequency": "snapshot",
+      "latest_period": "2026-12-23",
+      "partial_years": []
     }
   },
   "artifacts": [
@@ -550,6 +584,175 @@
       "sha256": "382bdb463a32d8463198ced106a37eeef337ca0044b91fdd59a330b7acbc5e59"
     },
     {
+      "dataset": "registradores-compraventas",
+      "name": "compraventas_residencial",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/registradores-compraventas/2026/compraventas_residencial_2026_clean.parquet",
+      "source_file": "data/clean/compraventas_residencial/2026/compraventas_residencial_2026_clean.parquet",
+      "rows": 234,
+      "columns": [
+        "year",
+        "quarter",
+        "ambito",
+        "cod_ca",
+        "ca",
+        "cod_prv",
+        "prv",
+        "viviendas_num",
+        "viviendas_importe",
+        "viviendas_precio_m2",
+        "garajes_num",
+        "garajes_importe",
+        "garajes_precio_m2",
+        "trasteros_num",
+        "trasteros_importe",
+        "trasteros_precio_m2"
+      ],
+      "bytes": 9636,
+      "sha256": "6abf722f3ace8edb114c29933b6831b5ed663880f4ec48bccc0d03ff1eab4759"
+    },
+    {
+      "dataset": "registradores-compraventas",
+      "name": "compraventas_residencial",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/registradores-compraventas/2026/mart_compraventas_residencial.parquet",
+      "source_file": "data/mart/compraventas_residencial/2026/mart_compraventas_residencial.parquet",
+      "rows": 234,
+      "columns": [
+        "year",
+        "quarter",
+        "periodo",
+        "ambito",
+        "cod_ca",
+        "ca",
+        "cod_prv",
+        "prv",
+        "viviendas_num",
+        "viviendas_importe",
+        "viviendas_precio_m2",
+        "garajes_num",
+        "garajes_importe",
+        "garajes_precio_m2",
+        "trasteros_num",
+        "trasteros_importe",
+        "trasteros_precio_m2"
+      ],
+      "bytes": 9912,
+      "sha256": "0304ccc4b891f90b6521498733c3bad794ec4467ff99a26002a270057fe3c079"
+    },
+    {
+      "dataset": "registro-viviendas-vacacionales",
+      "name": "viviendas_vacacionales_registro",
+      "layer": "clean",
+      "year": "2026",
+      "file": "artifacts/clean/registro-viviendas-vacacionales/2026/viviendas_vacacionales_registro_2026_clean.parquet",
+      "source_file": "data/clean/viviendas_vacacionales_registro/2026/viviendas_vacacionales_registro_2026_clean.parquet",
+      "rows": 4735,
+      "columns": [
+        "establecimiento_id",
+        "modalidad",
+        "tipologia",
+        "clasificacion",
+        "direccion",
+        "municipio",
+        "localidad",
+        "codigo_postal",
+        "dormitorios_individuales",
+        "dormitorios_dobles",
+        "plazas",
+        "longitud",
+        "latitud",
+        "tiene_coordenadas",
+        "coord_en_gran_canaria"
+      ],
+      "bytes": 97375,
+      "sha256": "4bd090bd1a9d4c711bf316cf7482e799f10da1d8f46ed6b3f20d24b16acebb2a"
+    },
+    {
+      "dataset": "registro-viviendas-vacacionales",
+      "name": "viviendas_vacacionales_registro",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/registro-viviendas-vacacionales/2026/mart_viviendas_vacacionales_postal.parquet",
+      "source_file": "data/mart/viviendas_vacacionales_registro/2026/mart_viviendas_vacacionales_postal.parquet",
+      "rows": 79,
+      "columns": [
+        "codigo_postal",
+        "viviendas",
+        "plazas",
+        "con_coordenadas",
+        "coord_en_gran_canaria",
+        "pct_con_coordenadas"
+      ],
+      "bytes": 1812,
+      "sha256": "902933dad77ba42aec64174c2855bf837f24cf71697f1362292822a3bc2c8ef2"
+    },
+    {
+      "dataset": "registro-viviendas-vacacionales",
+      "name": "viviendas_vacacionales_registro",
+      "layer": "mart",
+      "year": "2026",
+      "file": "artifacts/mart/registro-viviendas-vacacionales/2026/mart_viviendas_vacacionales_resumen.parquet",
+      "source_file": "data/mart/viviendas_vacacionales_registro/2026/mart_viviendas_vacacionales_resumen.parquet",
+      "rows": 1,
+      "columns": [
+        "viviendas",
+        "plazas",
+        "con_coordenadas",
+        "coord_en_gran_canaria",
+        "pct_con_coordenadas"
+      ],
+      "bytes": 800,
+      "sha256": "c96a560643b037e771087dc755a858606c173c09b9ce0a8b432ab714bda402e4"
+    },
+    {
+      "dataset": "renta-media-secciones",
+      "name": "renta_media_secciones",
+      "layer": "clean",
+      "year": "2023",
+      "file": "artifacts/clean/renta-media-secciones/2023/renta_media_secciones_2023_clean.parquet",
+      "source_file": "data/clean/renta_media_secciones/2023/renta_media_secciones_2023_clean.parquet",
+      "rows": 1668,
+      "columns": [
+        "year",
+        "territorio",
+        "territorio_code",
+        "seccion_code",
+        "medida",
+        "medida_code",
+        "valor",
+        "confidencialidad_observacion",
+        "estado_observacion",
+        "unidad_medida",
+        "multiplicador_unidad"
+      ],
+      "bytes": 11281,
+      "sha256": "15226bc0fafceee67abce513cfc399210ac3ffb8250dba77d1c086e2c6436e73"
+    },
+    {
+      "dataset": "renta-media-secciones",
+      "name": "renta_media_secciones",
+      "layer": "mart",
+      "year": "2023",
+      "file": "artifacts/mart/renta-media-secciones/2023/mart_renta_media_secciones.parquet",
+      "source_file": "data/mart/renta_media_secciones/2023/mart_renta_media_secciones.parquet",
+      "rows": 278,
+      "columns": [
+        "year",
+        "seccion_code",
+        "renta_neta_media_hogar",
+        "renta_neta_media_persona",
+        "renta_neta_uc_media",
+        "renta_neta_uc_mediana",
+        "renta_bruta_media_hogar",
+        "renta_bruta_media_persona"
+      ],
+      "bytes": 6191,
+      "sha256": "d818f20668528a9a69fe1a6840cd8c22c4c9bb14d7661fcbb7a4279a901e4904"
+    },
+    {
       "dataset": "renta-municipio",
       "name": "renta_municipio",
       "layer": "clean",
@@ -633,6 +836,58 @@
       ],
       "bytes": 22297,
       "sha256": "1f43102f9dab674db4aac21ca18c215ba92c3e97e114553c72e45d8c88a2a9dc"
+    },
+    {
+      "dataset": "serpavi-alquiler",
+      "name": "serpavi_alquiler",
+      "layer": "clean",
+      "year": "2024",
+      "file": "artifacts/clean/serpavi-alquiler/2024/serpavi_alquiler_2024_clean.parquet",
+      "source_file": "data/clean/serpavi_alquiler/2024/serpavi_alquiler_2024_clean.parquet",
+      "rows": 41341,
+      "columns": [
+        "year",
+        "cpro",
+        "litpro",
+        "cumun",
+        "litmun",
+        "cusec",
+        "seccion_code",
+        "distrito_code",
+        "metrica",
+        "tipo_vivienda",
+        "valor"
+      ],
+      "bytes": 156517,
+      "sha256": "b2809e29a02382d55ff8e2d4192de6d1e72b422fb68c6c76d65c0971805f1b48"
+    },
+    {
+      "dataset": "serpavi-alquiler",
+      "name": "serpavi_alquiler",
+      "layer": "mart",
+      "year": "2024",
+      "file": "artifacts/mart/serpavi-alquiler/2024/mart_serpavi_alquiler_secciones.parquet",
+      "source_file": "data/mart/serpavi_alquiler/2024/mart_serpavi_alquiler_secciones.parquet",
+      "rows": 7528,
+      "columns": [
+        "year",
+        "seccion_code",
+        "distrito_code",
+        "cusec",
+        "tipo_vivienda",
+        "n_testigos",
+        "alquiler_m2_med",
+        "alquiler_m2_p25",
+        "alquiler_m2_p75",
+        "alquiler_mes_med",
+        "alquiler_mes_p25",
+        "alquiler_mes_p75",
+        "superficie_med",
+        "superficie_p25",
+        "superficie_p75"
+      ],
+      "bytes": 80268,
+      "sha256": "f191cec9635792ae3aeb35359d7df81092f2594bdb3f6ad13de464d9495be6de"
     },
     {
       "dataset": "turismo-ocupacion-hotel",
